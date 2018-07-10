@@ -20,9 +20,9 @@ public class ListeningMonitor {
     public void Listener()
     {}
     
-    @Pointcut("execution(* cern.RequestListener*(..))" + " && args(rqdata, ..) && Listener()")
-    public void RequestLogging(RequestData rqdata)
-    {}
+//    @Pointcut("execution(* cern.RequestListener*(..))" + " && args(rqdata, ..) && Listener()")
+ //   public void RequestLogging(RequestData rqdata)
+ //   {}
     
    // @Around("RequestLogging(rqdata)")
    // public Object doBasicProfiling(ProceedingJoinPoint pjp, ListeningMonitorInfo info)
