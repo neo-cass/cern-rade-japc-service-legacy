@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+	xmlns:context="http://www.springframework.org/schema/context"
+	xmlns:aop="http://www.springframework.org/schema/aop"
+	xsi:schemaLocation="http://www.springframework.org/schema/beans	
+		http://www.springframework.org/schema/beans/spring-beans.xsd
+		http://www.springframework.org/schema/context
+        http://www.springframework.org/schema/context/spring-context.xsd
+		http://www.springframework.org/schema/aop 
+		http://www.springframework.org/schema/aop/spring-aop.xsd">
+	
+	<!-- Auto scan spring components -->
+	<context:component-scan base-package="cern"/>
+	
+	<bean id="concurrentQueueBean" class="java.util.concurrent.ConcurrentLinkedQueue"
+		scope="prototype" />
+	<bean id="arrayListBean" class="java.util.ArrayList" scope="prototype" />
+
+	<bean id="dataListenerFactoryBean" class="cern.japc.japc2lv.multisub.DataListenerFactory">
+		<property name="propertiesComparator" ref="propertiesComparatorBean" />
+		<property name="fesaListenerFactory" ref="fesaListenerFactoryBean" />
+	</bean>
+	
+	<bean id="propertiesComparatorBean"
+		class="cern.japc.japc2lv.multisub.SubscriberPropertiesComparator" />
+	<bean id="fesaListenerFactoryBean"
+		class="cern.japc.japc2lv.multisub.rdasub.fesaclassgeneratedsub.FesaListenerFactory" />
+
+	<bean id="listenersManagerBean" class="cern.japc.japc2lv.multisub.ListenersManager">
+		<property name="japcListeners" ref="concurrentQueueBean" />
+	</bean>
+
+	<bean id="lvClientsManagerBean" class="cern.japc.japc2lv.multisub.LvClientsManager">
+		<property name="lvClients" ref="concurrentQueueBean" />
+	</bean>
+
+	<bean id="subscriptionManagerBean" class="cern.japc.japc2lv.multisub.SubscriptionManager">
+		<property name="listenersManager" ref="listenersManagerBean" />
+		<property name="lvClientsManager" ref="lvClientsManagerBean" />
+		<property name="dataListenerFactory" ref="dataListenerFactoryBean" />
+	</bean>
+
+	<bean id="subscriberFactoryBean" class="cern.japc.japc2lv.multisub.SubscriberFactory">
+	</bean>
+
+	<bean id="apvObtainerBean" class="cern.japc.japc2lv.apvobtainer.ApvObtainer" />
+
+	<bean id="java2LvCallerBean" class="cern.japc.japc2lv.japcService.Java2LvCaller">
+		<property name="subscriptionManager" ref="subscriptionManagerBean" />
+		<property name="subscriberFactory" ref="subscriberFactoryBean" />
+		<property name="apvObtainer" ref="apvObtainerBean" />
+	</bean>
+
+	<bean id="blmManagerBean" class="cern.japc.japc2lv.multisub.blm.BlmExpertModelManager"
+		scope="prototype">
+		<property name="expertNamesRecivierTimeout" value="5000" />
+		<property name="expertMask1" value="BLMQI" />
+		<property name="expertMask2" value="BLMEI" />
+		<property name="expertMask3" value="BLMBI" />
+		<property name="expertMask4" value="BLMTI" />
+
+		<property name="expertNames" ref="arrayListBean" />
+		<property name="needGenerateBML" value="true" />
+
+		<property name="expertModelGenerated" value="/WEB-INF/expertModelGenerated.txt" />
+		<property name="standardExpertModel" value="/WEB-INF/standartExpertModel.txt" />
+	</bean>
+
+	<bean id="rbacCallerBean" class="cern.rbac.RbacCaller" />
+
+	<bean id="tgmCallerBean" class="cern.tgm.TgmLvCaller" />
+
+	<bean id="alarmCallerBean" class="cern.laser.alarm.AlarmCaller" />
+
+	<bean id="lvsLoggerAnnotatedBean" class="cern.rade.logging.LVSLoggerAnnotated" />
+	<aop:aspectj-autoproxy />
+
+
+	<bean id="exporter" class="org.springframework.jmx.export.MBeanExporter"
+		lazy-init="false">
+		<property name="autodetect" value="true" />
+		<property name="namingStrategy" ref="namingStrategy" />
+		<property name="assembler" ref="assembler" />
+		<property name="registrationBehaviorName" value="REGISTRATION_REPLACE_EXISTING" />
+	</bean>
+	
+	<bean id="attributeSource"
+		class="org.springframework.jmx.export.annotation.AnnotationJmxAttributeSource" />
+		
+	<bean id="assembler"
+		class="org.springframework.jmx.export.assembler.MetadataMBeanInfoAssembler">
+		<property name="attributeSource" ref="attributeSource" />
+	</bean>
+	
+	<bean id="namingStrategy"
+		class="org.springframework.jmx.export.naming.MetadataNamingStrategy">
+		<property name="attributeSource" ref="attributeSource" />
+	</bean>
+</beans>

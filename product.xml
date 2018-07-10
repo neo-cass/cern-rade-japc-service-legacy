@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<products>
+	<product name="RADE_JAPC_RDA_BLM" version="1.0.2" directory="lhc">
+		<desc>LVservices</desc>
+		<href></href>
+		<dependencies>
+			<dep product="accsoft-commons-cache" version="PRO" />
+			<dep product="accsoft-security-rba" version="PRO" />
+			<dep product="accsoft-security-rba-util" version="PRO" />
+			<dep product="accsoft-commons-testing" version="PRO" />			
+		    <dep product="accsoft-timing-tgmserver" version="PRO"/>
+        	<dep product="accsoft-timing-cbcmgserver" version="PRO"/>		
+        	<dep product="accsoft-cals-extr-client" version="PRO" />
+			
+			<dep product="commons-beanutils" version="PRO" />
+			<dep product="commons-codec" version="PRO" />
+			<dep product="commons-collections" version="PRO" />
+			<dep product="configdb-dirservice-client" version="PRO" />
+			
+			<!--  For testing RDA3 for servers running still RDA2 but also for RDA3 Servers -->
+			<dep product="cmw-rda3-cern" version="PRO" />
+			
+			<dep product="japc" version="PRO" />
+
+			<dep product="japc-ext-remote" version="PRO" />
+			
+			<dep product="japc-ext-cmwrda" version="PRO" />
+			<dep product="japc-ext-cmwrda3" version="PRO" />
+			<dep product="japc-servlet" version="PRO" />
+			<dep product="japc-ext-tgm" version="PRO" />
+			<dep product="fesa-japc-core" version="PRO"/>
+			<dep product="japc-ext-dirservice" version="PRO"/>
+			<dep product="japc-value" version="PRO"/>
+			<dep product="lhc-concentration-blm-client" version="PRO" />
+			<dep product="lhc-concentration-client" version="PRO"/>
+			<dep product="jta" version="PRO" />		
+			<dep product="spring-aop" version="PRO" />
+			<dep product="spring-context" version="PRO" />
+			<dep product="spring-beans" version="PRO" />
+			<dep product="spring-aspects" version="PRO" />
+			<dep product="spring-webmvc" version="PRO" />
+			<dep product="commons-logging" version="PRO" />
+			<dep product="ojdbc" version="PRO" />
+			<dep product="orai18n" version="PRO" />
+			<dep product="logkit" version="PRO" />
+			<dep product="log4j" version="PRO" />
+			<dep product="junit" version="PRO" />
+			<dep product="laser-source-ext" version="PRO" />
+			<dep product="mockito-core" version="PRO" />
+			<dep product="javamail" version="PRO" />
+			<dep product="cglib2" version="PRO" />
+
+			<dep product="slf4j-api" version="PRO" />   
+			<dep product="slf4j-log4j12" version="PRO"/>			
+			
+			<!-- for spring AOP -->
+			<dep product="asm" version="PRO" />
+
+		</dependencies>
+	</product>
+</products>
