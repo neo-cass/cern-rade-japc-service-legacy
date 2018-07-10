@@ -43,7 +43,6 @@ public class ParameterValuesExtractor
 		DataContainer result = new DataContainer(ContainerType.CLUSTER);
 		List<DataCluster> dataClusters = dataType.getDataClusters();
 		
-		System.out.println("getPArameterValues");
 
 		for (int i = 0; i < dataClusters.size(); i++)
 		{
@@ -227,7 +226,6 @@ public class ParameterValuesExtractor
     			
     		case ENUM_SET:
     		    EnumItemSet enumItemSet = (EnumItemSet)data;
-    		    System.out.println("enum set");
     		    //   ArrayList<String> valuesStrings = (ArrayList<String>) enumItemSet.getEnumType().valueStrings();
     		    long valueCode = enumItemSet.asLong();
     		    container.writeInt(fieldName,(int)valueCode );

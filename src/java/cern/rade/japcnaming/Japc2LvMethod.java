@@ -67,8 +67,8 @@ public enum Japc2LvMethod
 	FIELD_NAMES("field names"),
 	FIELD_TYPES("field types"),
     LOCATION_NAME("locationName"), //added for the rbac token by location functionality
-	ERROR ("error"),
-    CLIENT_UNIQUE_ID ("clientJavaId");
+	ERROR("error"),
+    CLIENT_UNIQUE_ID("clientJavaId");
 
 	
 	

@@ -50,7 +50,7 @@ public class JapcInfoService extends HttpServlet
 		DataOutputStream dos = null;
 		
 		
-//		System.out.println("here- japcInfo");
+		
 		try 
 		{
 			String statusChecker = request.getParameter("servletStatus");

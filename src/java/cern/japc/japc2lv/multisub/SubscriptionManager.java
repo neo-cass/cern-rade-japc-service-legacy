@@ -172,7 +172,7 @@ public class SubscriptionManager
 			throw new IllegalArgumentException("Subscription wasn't created, check type of subscription");
 		} 
 		else 
-		{
+		{ 
 
 			DataListenerAbstract listener = listenersManager.findListener(subscriber);
 			if (listener == null) 
@@ -188,6 +188,7 @@ public class SubscriptionManager
 			} 
 			else 
 			{
+
 				listener.addObserver(subscriber);
 			}
 
@@ -196,7 +197,6 @@ public class SubscriptionManager
 			
 
 			String connectionId = subscriber.getConnectionId();
-
 
 			lvClient = lvClientsManager.getLvClientActivated(connectionId);
 

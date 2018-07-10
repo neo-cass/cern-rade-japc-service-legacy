@@ -4,6 +4,7 @@ import java.io.DataInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
+import java.util.List;
 import java.util.concurrent.ConcurrentLinkedQueue;
 
 import javax.servlet.ServletException;
@@ -18,6 +19,8 @@ import org.springframework.beans.factory.access.BeanFactoryLocator;
 import org.springframework.beans.factory.access.BeanFactoryReference;
 import org.springframework.beans.factory.access.SingletonBeanFactoryLocator;
 import cern.japc.ParameterException;
+import cern.laserlw.base.message.AlarmCacheStatus;
+import cern.laserlw.source.AlarmSource;
 import cern.rade.datacoding.DataContainer;
 import cern.rade.datacoding.encoderdecoder.DataContainerDecoder;
 import cern.rade.japcnaming.Japc2LvMethod;
@@ -35,6 +38,7 @@ public class AlarmService extends HttpServlet
 	private static final Logger LOGGER = LoggerFactory.getLogger(AlarmService.class);
 	private static ConcurrentLinkedQueue<AlarmWrapper> alarmWrapperList = new ConcurrentLinkedQueue<AlarmWrapper>();
 	private static AlarmCaller alarmCaller;
+	private static SourceManager sourceMan;
 
 	public static ConcurrentLinkedQueue<AlarmWrapper> getAlarmWrapperList()
 	{
@@ -48,6 +52,7 @@ public class AlarmService extends HttpServlet
 		BeanFactoryReference bfr = bfl.useBeanFactory("cern.myapp");
 		BeanFactory beanFactory = bfr.getFactory();
 		alarmCaller = (AlarmCaller) beanFactory.getBean("alarmCallerBean");
+		sourceMan = new SourceManager();
 	}
 
 /**
@@ -80,34 +85,53 @@ public class AlarmService extends HttpServlet
                             + " method wasn't defined in "
                             + AlarmService.class.getSimpleName() + " class");
                 }
-				else 
+ 				else 
 				{
-    				switch(methodName)
-    				{
-    				    case ACTIVATE_ALARM: 
-        				{
-        					alarmCaller.loggedActivateAlarm(containerWrapper);
-        					break;
-        				} 
-    				    case TERMINATE_ALARM:
-        				{
-        					alarmCaller.loggedTerminateAlarm(containerWrapper);
-        					break;
-        				}
-    				    case TERMINATE_ALL:
-        				{
-        					alarmCaller.loggedTerminateAll(containerWrapper);
-        					break;
-        				}
-        				default:
-        				{
-        					throw new ServletException(methodNameStr
-        							+ " method wasn't defined for "
-        							+ this.getClass().getSimpleName());
+			        DataContainer container = containerWrapper.getDataContainer();
+			        String alarmSource = container.getString(Alarm2LvMethods.ALARM_SOURCE.getMethodName());
+			        String problemKey = container.getString(Alarm2LvMethods.PROBLEM_KEY.getMethodName());
+			        
+			        if(alarmSource != null)
+			        {    
+			            sourceMan.initSource(alarmSource);
+			      
+			            AlarmSource source = sourceMan.getSourceByName(alarmSource);
+			            
+			            if(source != null)
+			            {
+			                AlarmWrapper alarmWrapper = sourceMan.getAlarmWrapper();
+			                AlarmCacheStatus alarm = alarmWrapper.init(source, problemKey);
+
+        			        switch(methodName)
+            				{
+                				    case ACTIVATE_ALARM: 
+                    				{
+                    					alarmCaller.loggedActivateAlarm(source, alarm);
+                    					break;
+                    				} 
+                				    case TERMINATE_ALARM:
+                    				{
+                    					alarmCaller.loggedTerminateAlarm(source, alarm);
+                    					alarmWrapper.removeAlarm(alarm);
+                    					break;
+                    				}
+                				    case TERMINATE_ALL:
+                    				{
+                    				    List<AlarmCacheStatus> alarmList = alarmWrapper.getAlarmList();
+                    					alarmCaller.loggedTerminateAll(source, alarmList);
+                    					break;
+                    				}
+                    				default:
+                    				{
+                    					throw new ServletException(methodNameStr
+                    							+ " method wasn't defined for "
+                    							+ this.getClass().getSimpleName());
+                    				}
+            				    }
         				}
     				}
-				}
-			} 
+    			} 
+			}
 			else
 			{
 				os.write("OK dblvserv".getBytes());
@@ -164,6 +188,5 @@ public class AlarmService extends HttpServlet
                 }
             }
         }
-        
 	}
 }

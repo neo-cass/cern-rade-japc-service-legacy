@@ -56,7 +56,6 @@ public class TgmService extends HttpServlet {
 		DataOutputStream dos = null;
 		
 		
-//		System.out.println("here!!!!");
 		try
 		{
 			String statusChecker = request.getParameter("servletStatus");

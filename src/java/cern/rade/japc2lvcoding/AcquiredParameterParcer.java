@@ -131,7 +131,7 @@ public class AcquiredParameterParcer
 	       
             EnumItemSet eis = simpleParameterValue.getEnumItemSet();
             EnumTypeBitSize enumBitSize = eis.getEnumType().getBitSize();
-            System.out.println("EnumType type = " +  eis.getEnumType().toString() +" size = " + enumBitSize);
+
 
 
 

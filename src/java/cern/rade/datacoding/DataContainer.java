@@ -78,7 +78,7 @@ public class DataContainer
 		if ((dataCluster!=null)&&
 				(dataCluster.getTypeDescriptor().getType()==fieldType))
 		{
-			ByteArrayInputStream bis = new ByteArrayInputStream(dataCluster.getData());
+			ByteArrayInputStream bis = new ByteArrayInputStream(dataCluster.getData());; 
 			DataInputStream dis = new DataInputStream(bis);
 			return dis;
 		}

@@ -61,6 +61,7 @@ public abstract class Subscription implements Observer, Comparable<SubscriptionP
         this.dataInfo = subPrototype.getDataInfo();
         this.oldVersion = subPrototype.isOldVersion();
         this.connectionId = subPrototype.getConnectionId();
+
     }
 
     public String getDataInfo()

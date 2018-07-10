@@ -170,7 +170,6 @@ public class JapcService extends HttpServlet
         DataOutputStream dos = null;
         String paramName = "";      
         
-        
      
         try
         {                       
@@ -185,6 +184,7 @@ public class JapcService extends HttpServlet
 
                 //Decoding information from LabVIEW
                 DataContainer dataInput = DataContainerDecoder.decodeAsArray(dis);
+
 
                 //Method name contains the operation to execute
                 String methodNameStr = dataInput.getString(Japc2LvMethod.METHOD_NAME.getMethodName());
@@ -233,7 +233,6 @@ public class JapcService extends HttpServlet
                         case GET_SECURE_PARAMETER:
                         case GET_SECURE_BY_LOCATION_PARAMETER:
                         {        
-                            
                             paramName = dataInput.getString(Japc2LvMethod.URL.getMethodName()) + " + "
                                     + dataInput.getString(Japc2LvMethod.SELECTOR.getMethodName());
                             java2LvCaller.loggedGetJParameter(containerWrapper, dataOutput);

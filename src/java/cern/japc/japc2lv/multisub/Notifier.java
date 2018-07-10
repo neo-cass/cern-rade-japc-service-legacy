@@ -44,6 +44,7 @@ public class Notifier implements Runnable
 
 	public void setRun(boolean run) 
 	{
+
 		if (!run) 
 		{
 		    //to stop also the thread where the request from the REAL labview clients(non java) are sent.
@@ -70,8 +71,11 @@ public class Notifier implements Runnable
 			{
 			    try
 			    {
+
     				Socket socket = serverSocket.accept();
+
     				socket.setSoTimeout(SOCKET_TIMEOUT); 
+
     				if (clientThread != null) 
     				{
     					LOGGER.info("Notifier: already a NotifierClient, should be closed");
@@ -84,7 +88,7 @@ public class Notifier implements Runnable
 			    }
 			    catch(SocketTimeoutException e)
 			    {
-			        
+
 			    }
 			}
 		}

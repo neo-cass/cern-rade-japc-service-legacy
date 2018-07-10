@@ -66,6 +66,7 @@ public class LVSLoggerAnnotated
 	public Object doBasicProfiling(ProceedingJoinPoint pjp, LVSActionInfo action)
 			throws Throwable 
 	{
+	    System.out.println("dupa2");
 		Date myDate = new Date();
 		SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss.SSS");
 		String dateFormated = sdf.format(myDate);
@@ -81,6 +82,7 @@ public class LVSLoggerAnnotated
 					+ actionName + "]" + "\t" + "[" + actionMessage + "]"
 					+ "\t" + "[" + clientMachineName + "]" + "\t" + "["
 					+ userName + "]" + "\t" + "[" + appName + "]");
+			System.out.println("acion: " + actionName + "client " + clientMachineName);
 			return pjpVal;
 		} 
 		catch (Throwable e)

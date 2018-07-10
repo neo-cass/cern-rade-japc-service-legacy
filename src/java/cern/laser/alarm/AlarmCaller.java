@@ -1,8 +1,10 @@
 package cern.laser.alarm;
 
 import java.io.IOException;
-import cern.rade.datacoding.DataContainer;
-import cern.rade.logging.ContainerLoggingWrapper;
+import java.util.List;
+
+import cern.laserlw.base.message.AlarmCacheStatus;
+import cern.laserlw.source.AlarmSource;
 
 /**
  * Executing Alarms commands
@@ -18,16 +20,15 @@ public class AlarmCaller
      * @param containerWrapper
      * @throws IOException
      */
-	public void loggedActivateAlarm(ContainerLoggingWrapper containerWrapper) 
+	public void loggedActivateAlarm(AlarmSource source, AlarmCacheStatus alarm) 
 	        throws IOException
 	{
-
-		DataContainer container = containerWrapper.getDataContainer();
-		String alarmSource = container.getString(Alarm2LvMethods.ALARM_SOURCE.getMethodName());
-		String problemKey = container.getString(Alarm2LvMethods.PROBLEM_KEY.getMethodName());
-
-		AlarmManager alarmManager = new AlarmManager();
-		alarmManager.activateAlarm(alarmSource, problemKey);
+          
+        try {
+            source.activate(alarm);
+        } catch (Exception e) {
+           System.out.println("Not able to active alarm: " + alarm.getAlarmId() + " of the source: " + source.getId());
+        }
 	}
 
 	/**
@@ -35,14 +36,18 @@ public class AlarmCaller
 	 * @param containerWrapper
 	 * @throws IOException
 	 */
-	public void loggedTerminateAlarm(ContainerLoggingWrapper containerWrapper) 
+	public void loggedTerminateAlarm(AlarmSource source, AlarmCacheStatus alarm) 
 	        throws IOException 
 	{
-		DataContainer container = containerWrapper.getDataContainer();
-		String alarmSource = container.getString(Alarm2LvMethods.ALARM_SOURCE.getMethodName());
-		String problemKey = container.getString(Alarm2LvMethods.PROBLEM_KEY.getMethodName());
-		AlarmManager alarmManager = new AlarmManager();
-		alarmManager.terminateAlarm(alarmSource, problemKey);
+
+        try {
+            source.terminate(alarm);
+        } catch (Exception e) {
+            // TODO Auto-generated catch block
+            System.out.println("Not able to terminate alarm: " + alarm.getAlarmId() + " of the source: " + source.getId());
+        }
+        //alarmList, check if empty and kill
+        
 	}
 	
 	/**
@@ -50,13 +55,17 @@ public class AlarmCaller
 	 * @param containerWrapper
 	 * @throws IOException
 	 */
-	public void loggedTerminateAll(ContainerLoggingWrapper containerWrapper)
+	public void loggedTerminateAll(AlarmSource source, List<AlarmCacheStatus> alarmList) 
 	        throws IOException
 	{
-		DataContainer container = containerWrapper.getDataContainer();
-		String alarmSource = container.getString(Alarm2LvMethods.ALARM_SOURCE.getMethodName());
-
-		AlarmManager alarmManager = new AlarmManager();
-		alarmManager.terminateAllAlarms(alarmSource);
-	}
+        for(AlarmCacheStatus alarm : alarmList)
+        {
+            source.terminate(alarm);
+        }
+        if(alarmList.isEmpty())
+        {
+            source.stop();
+        }
+        
+    }
 }

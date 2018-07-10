@@ -136,7 +136,8 @@ public class Java2LvCaller
 
         //if it is the first connection -> connection id =-1
         String clientMachineName = container.getString(Japc2LvMethod.CLIENT_MACHINE.getMethodName());
-        String connectionId = "-1";
+//        String connectionId = "-1";
+        String connectionId = container.getString(Japc2LvMethod.CLIENT_UNIQUE_ID.getMethodName());
         
         if (!container.exist(Japc2LvMethod.CLIENT_UNIQUE_ID.getMethodName())){
             connectionId = container.getString(Japc2LvMethod.CLIENT_MACHINE.getMethodName());
@@ -146,6 +147,8 @@ public class Java2LvCaller
         }
         
         LvClientsManager lvClientsManager = subscriptionManager.getLvClientsManager();
+
+        
         LvClient lvClient = lvClientsManager.getLvClient(connectionId,clientMachineName);
 
         connectionId = lvClient.getConnectionId();
@@ -177,11 +180,9 @@ public class Java2LvCaller
     {
 
         // you can start a subscription only if you have an active connectionId for the labviewClient
-        String connectionId = "-1";
-        if (dataInput.exist(Japc2LvMethod.CLIENT_UNIQUE_ID.getMethodName())){
-            connectionId = dataInput.getString(Japc2LvMethod.CLIENT_UNIQUE_ID.getMethodName());
-        }
-        else {
+        //String connectionId = "-1";
+        String connectionId = dataInput.getString(Japc2LvMethod.CLIENT_UNIQUE_ID.getMethodName());
+        if (!dataInput.exist(Japc2LvMethod.CLIENT_UNIQUE_ID.getMethodName())){
             connectionId = dataInput.getString(Japc2LvMethod.CLIENT_MACHINE.getMethodName());
         }
         //TODO: implement this!
@@ -363,7 +364,6 @@ public class Java2LvCaller
             } 
             else if (dataInput.isFieldSingleValue(Japc2LvMethod.DATA_TYPE.getMethodName()))
             {
-           System.out.println("getByName!!! " + Japc2LvMethod.DATA_TYPE.getMethodName());
                 DataCluster data = dataInput.getByName(Japc2LvMethod.DATA_TYPE.getMethodName());
                 DataType fieldType = data.getType();
                 String fieldName = data.getTypeDescriptor().getFieldNameDecoded();

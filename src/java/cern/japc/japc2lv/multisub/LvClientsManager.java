@@ -82,10 +82,12 @@ public class LvClientsManager
 	 */
 	   public synchronized LvClient findClientNew(String  connectionId) {
 	       
+	        
 	        for (LvClient lvClient : lvClients) {            
-	          
-	            if (lvClient.getConnectionId().compareTo(connectionId) == 0) return lvClient;
-	            
+	            if (lvClient.getConnectionId().compareTo(connectionId) == 0) 
+	                {
+	                    return lvClient;
+	                }
 	        }
 
 	       return null;
@@ -159,7 +161,7 @@ public class LvClientsManager
 		{
 			throw new IllegalStateException(
 					"A Client for a subscription wasn't found, a new one was created "
-							+ "what violates a LvClient creation contract. The client must be assigned to the listener "
+							+ "that violates the LvClient creation contract. The client must be assigned to the listener "
 							+ "after launching the listener");
 		}
 		if (!lvClient.isActivated())

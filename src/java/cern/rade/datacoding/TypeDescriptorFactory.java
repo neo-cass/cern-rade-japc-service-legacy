@@ -28,7 +28,6 @@ public class TypeDescriptorFactory
 	{
 		if ((type==DataType.ENUM8)||(type==DataType.ENUM16)||(type==DataType.ENUM32))
 		{
-		    System.out.println("Enum type: " + type.getStringName());
 			return new TypeDescriptor(type, enumItems, name);
 		} 
 		else 

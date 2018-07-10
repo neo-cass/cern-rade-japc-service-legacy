@@ -3,16 +3,34 @@ package cern.laser.alarm;
 import java.util.ArrayList;
 import java.util.List;
 
-import cern.laser.source.ext.AlarmInstance;
-import cern.laser.source.ext.AlarmInstanceManager;
-import cern.laser.source.ext.AlarmSourceManager;
+import cern.laserlw.base.message.AlarmCacheStatus;
+import cern.laserlw.source.AlarmSource;
+
 
 public class AlarmWrapper
 {
 	private String alarmSourceName;
-	private AlarmSourceManager alarmSourceManager;
-	private List<AlarmInstance> alarmList = new ArrayList<AlarmInstance>();
-	private AlarmInstanceManager instanceManager;
+	private String problemKey;
+
+	private List<AlarmCacheStatus> alarmList = new ArrayList<AlarmCacheStatus>();
+
+	public AlarmCacheStatus init(AlarmSource source, String problemKey)
+	{
+	    AlarmCacheStatus alarm = source.getHandle(problemKey);
+	    alarmList.add(alarm);
+	    setProblemKey(problemKey);
+	    setAlarmSourceName(source.getId());
+	    System.out.println("Alarm id: " + alarm.getAlarmId() +" " + getAlarmSourceName());
+	    return alarm;
+	}
+	public void removeAlarm(AlarmCacheStatus alarm)
+	{
+	    alarmList.remove(alarm);
+	}
+	public String getProblemKey()
+	{
+	    return problemKey;
+	}
 
 	public String getAlarmSourceName()
 	{
@@ -24,34 +42,18 @@ public class AlarmWrapper
 		this.alarmSourceName = alarmSourceName;
 	}
 
-	public AlarmSourceManager getAlarmSourceManager() 
+	public void setProblemKey(String problemKey)
 	{
-		return alarmSourceManager;
+	    this.problemKey = problemKey;
 	}
-
-	public void setAlarmSourceManager(AlarmSourceManager alarmSourcesManager)
-	{
-		this.alarmSourceManager = alarmSourcesManager;
-	}
-
-	public void setAlarmList(List<AlarmInstance> alarmList)
+	public void setAlarmList(List<AlarmCacheStatus> alarmList)
 	{
 		this.alarmList = alarmList;
 	}
 
-	public List<AlarmInstance> getAlarmList()
+	public List<AlarmCacheStatus> getAlarmList()
 	{
 		return alarmList;
-	}
-
-	public AlarmInstanceManager getInstanceManager() 
-	{
-		return instanceManager;
-	}
-
-	public void setInstanceManager(AlarmInstanceManager instanceManager) 
-	{
-		this.instanceManager = instanceManager;
 	}
 
 }

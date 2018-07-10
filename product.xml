@@ -45,7 +45,6 @@
 			<dep product="logkit" version="PRO" />
 			<dep product="log4j" version="PRO" />
 			<dep product="junit" version="PRO" />
-			<dep product="laser-source-ext" version="PRO" />
 			<dep product="mockito-core" version="PRO" />
 			<dep product="javamail" version="PRO" />
 			<dep product="cglib2" version="PRO" />
@@ -55,6 +54,9 @@
 			
 			<!-- for spring AOP -->
 			<dep product="asm" version="PRO" />
+			<dep product="laser-lw-source-java" version="CTX" />
+  			<dep product="spring-jms" />
+			<dep product="activemq-client" /> 
 
 		</dependencies>
 	</product>
