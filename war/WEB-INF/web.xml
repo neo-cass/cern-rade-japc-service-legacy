@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://java.sun.com/xml/ns/j2ee" xmlns:web="http://xmlns.jcp.org/xml/ns/javaee" xsi:schemaLocation="http://java.sun.com/xml/ns/j2ee http://java.sun.com/xml/ns/j2ee/web-app_2_4.xsd http://xmlns.jcp.org/xml/ns/javaee http://java.sun.com/xml/ns/javaee/web-app_2_5.xsd" id="WebApp_ID" version="2.4">
+  <display-name>JAPC_RDA_BLM_1_0_0</display-name>
+  <welcome-file-list>
+    <welcome-file>index.html</welcome-file>
+    <welcome-file>index.htm</welcome-file>
+    <welcome-file>index.jsp</welcome-file>
+    <welcome-file>default.html</welcome-file>
+    <welcome-file>default.htm</welcome-file>
+    <welcome-file>default.jsp</welcome-file>
+  </welcome-file-list>
+  <servlet>
+    <display-name>JAPC information service</display-name>
+    <servlet-name>JAPCInfo</servlet-name>
+    <servlet-class>cern.japc.japc2lv.japcinformation.JapcInfoService</servlet-class>
+    <load-on-startup>3</load-on-startup>
+  </servlet>
+  <servlet>
+    <display-name>TGM service</display-name>
+    <servlet-name>TGM</servlet-name>
+    <servlet-class>cern.tgm.TgmService</servlet-class>
+    <load-on-startup>4</load-on-startup>
+  </servlet>
+  <servlet>
+    <display-name>RBAC service</display-name>
+    <servlet-name>RBAC</servlet-name>
+    <servlet-class>cern.rbac.RbacService</servlet-class>
+    <load-on-startup>5</load-on-startup>
+  </servlet>
+  <servlet>
+    <display-name>LASER ALARM</display-name>
+    <servlet-name>LASER_ALARM</servlet-name>
+    <servlet-class>cern.laser.alarm.AlarmService</servlet-class>
+    <load-on-startup>6</load-on-startup>
+  </servlet>
+  <servlet>
+    <display-name>JAPC</display-name>
+    <servlet-name>JAPC</servlet-name>
+    <servlet-class>cern.japc.japc2lv.japcService.JapcService</servlet-class>
+    <load-on-startup>1</load-on-startup>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>JAPCInfo</servlet-name>
+    <url-pattern>/japcInfo</url-pattern>
+  </servlet-mapping>
+  <servlet-mapping>
+    <servlet-name>TGM</servlet-name>
+    <url-pattern>/tgm</url-pattern>
+  </servlet-mapping>
+  <servlet-mapping>
+    <servlet-name>RBAC</servlet-name>
+    <url-pattern>/rbac</url-pattern>
+  </servlet-mapping>
+  <servlet-mapping>
+    <servlet-name>LASER_ALARM</servlet-name>
+    <url-pattern>/alarm</url-pattern>
+  </servlet-mapping>
+  <servlet-mapping>
+    <servlet-name>JAPC</servlet-name>
+    <url-pattern>/japc</url-pattern>
+  </servlet-mapping>
+  <listener>
+    <listener-class>cern.japc.servlet.JapcServletContextListener</listener-class>
+  </listener>
+  <context-param>
+    <param-name>app.id</param-name>
+    <param-value>JAPC_RDA_BLM_1_0_0</param-value>
+  </context-param>
+</web-app>

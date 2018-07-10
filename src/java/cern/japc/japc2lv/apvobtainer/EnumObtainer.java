@@ -1,0 +1,70 @@
+package cern.japc.japc2lv.apvobtainer;
+
+import java.util.ArrayList;
+import java.util.List;
+import cern.japc.ValueDescriptor;
+import cern.japc.EnumItem;
+import cern.japc.EnumType;
+import cern.japc.Parameter;
+import cern.japc.ParameterException;
+import cern.japc.factory.ParameterFactory;
+import cern.japc.spi.value.EnumValueDescriptor;
+
+/**
+ * Obtains data from Enum
+ */
+public class EnumObtainer 
+{
+
+    /**
+     * Returns Enum item index
+     * @param url
+     * @param enumItemValue
+     * @return
+     * @throws ParameterException
+     */
+	public EnumItem getEnumItem(String url, String enumItemValue)
+			throws ParameterException
+	{
+		Parameter p = ParameterFactory.newInstance().newParameter(url);
+		EnumValueDescriptor enumValueDescriptor = (EnumValueDescriptor) p.getValueDescriptor();
+		EnumType enumType = enumValueDescriptor.getEnumType();
+		return enumType.valueOf(enumItemValue);
+	}
+
+	/**
+	 * Returns enum items
+	 * @param url
+	 * @return
+	 * @throws ParameterException
+	 */
+	public List<String> getAllEnumItems(String url)
+			throws ParameterException 
+	{
+		Parameter p = ParameterFactory.newInstance().newParameter(url);
+		ValueDescriptor valueDescr = p.getValueDescriptor();
+		// inject
+		ArrayList<String> enumItems = new ArrayList<String>();
+		if (valueDescr instanceof EnumValueDescriptor)
+		{
+			EnumValueDescriptor evd = (EnumValueDescriptor) valueDescr;
+			for (int i = 0; i < evd.getBitPattern().size(); i++) 
+			{
+				String[] items = evd.getBitPattern().getFieldItems(i);
+				for (String item : items) 
+				{
+					enumItems.add(item);
+				}
+			}
+		}
+		if (enumItems.isEmpty())
+		{
+			return null;
+		} 
+		else 
+		{
+			return enumItems;
+		}
+	}
+
+}

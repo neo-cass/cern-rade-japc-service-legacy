@@ -1,0 +1,144 @@
+package cern.japc.japc2lv.multisub;
+
+import java.util.concurrent.ConcurrentLinkedQueue;
+
+import junit.framework.Assert;
+
+import org.junit.After;
+import org.junit.Before;
+import org.junit.Test;
+import org.junit.runner.RunWith;
+import org.mockito.MockitoAnnotations;
+import org.mockito.runners.MockitoJUnitRunner;
+
+import cern.japc.AcquiredParameterValue;
+import cern.japc.ParameterException;
+import cern.japc.japc2lv.mode.Mode;
+import cern.japc.japc2lv.multisub.blm.BlmIntegrationTime;
+import cern.japc.japc2lv.multisub.blm.BlmSubscription;
+import cern.japc.japc2lv.multisub.rdasub.RdaSecureSubscription;
+import cern.japc.japc2lv.multisub.rdasub.RdaSubscription;
+import cern.japc.japc2lv.multisub.rdasub.fesaclassgeneratedsub.FesaListenerFactory;
+import cern.japc.japc2lv.multisub.rdasub.fesaclassgeneratedsub.FesaSecureSubscription;
+import cern.japc.japc2lv.multisub.rdasub.fesaclassgeneratedsub.FesaUrl;
+import cern.rade.datacoding.DataCluster;
+import cern.rade.datacoding.DataContainer;
+
+@RunWith(MockitoJUnitRunner.class)
+public class DataListenerFactoryTest{
+	private static DataListenerFactory dataListenerFactory = new DataListenerFactory();
+	private String url = "device/property#field";
+	private String selector = "selector";
+	private Mode mode = Mode.UNKNOWN;
+	private int subId = 1;
+	private String clientMachineName = "clientMachneName";
+	private String applicationName = "appName";
+	private String userName = "userName";
+	private ConcurrentLinkedQueue<AcquiredParameterValue> dataToSend = new ConcurrentLinkedQueue<AcquiredParameterValue>();
+	private String subInitTime = String.valueOf(System.currentTimeMillis());
+	private int requiredTokenId = 846287;
+	private SubscriptionPrototype prototype;
+	private String connectionId = "-1";
+
+	private SubscriptionPrototype createPrototype(){
+		DataContainer dataTypeCluster = null;
+		DataCluster dataTypeSimple = null;
+		String dataInfo = "all";
+		SubscriptionPrototype subPrototype = new SubscriptionPrototype(url, selector, mode , clientMachineName, subId, applicationName, 
+				userName, subInitTime , dataTypeCluster , dataTypeSimple, dataInfo, true,connectionId);
+		return subPrototype;
+	}
+
+	@Before
+	public void setUpBeforeClass() throws Exception {
+		MockitoAnnotations.initMocks(DataListenerFactory.class);
+		SubscriberPropertiesComparator propertiesComparator = new SubscriberPropertiesComparator();
+		FesaListenerFactory fesaListenerFactory = new FesaListenerFactory();
+		dataListenerFactory.setPropertiesComparator(propertiesComparator);
+		dataListenerFactory.setFesaListenerFactory(fesaListenerFactory);
+		prototype = createPrototype();
+	}
+
+	@After
+	public void tearDownAfterClass() throws Exception {
+	}
+
+	@Before
+	public void setUp() throws Exception {
+	}
+
+	@After
+	public void tearDown() throws Exception {
+	}
+
+	@Test
+	public void JapcListenerTest() throws ParameterException {
+		Subscription japcSubscriber = new RdaSubscription(prototype, dataToSend);
+
+		DataListenerAbstract dataListener = dataListenerFactory
+				.getDataListener(japcSubscriber);
+		boolean belongingToDataListener = dataListener
+				.checkBelongingToDataListener(japcSubscriber);
+		Assert.assertEquals(true, belongingToDataListener);
+	}
+
+	@Test
+	public void JapcSecureListenerTest() throws ParameterException {
+		Subscription subscriber = new RdaSecureSubscription (prototype, dataToSend, userName, requiredTokenId);
+
+		DataListenerAbstract dataListener = dataListenerFactory
+				.getDataListener(subscriber);
+		boolean belongingToDataListener = dataListener
+				.checkBelongingToDataListener(subscriber);
+		Assert.assertEquals(true, belongingToDataListener);
+	}
+
+	@Test
+	public void JapcSecureFesaListenerTest() throws ParameterException {
+/*		url = FesaUrl.TEST.getUrl();
+		Subscription subscriber = new FesaSecureSubscription(createPrototype(),	dataToSend, 
+				"filterName", "filterStrValue", "password", 567);
+
+		DataListenerAbstract dataListener = dataListenerFactory
+				.getDataListener(subscriber);
+		boolean belongingToDataListener = dataListener
+				.checkBelongingToDataListener(subscriber);
+		Assert.assertEquals(true, belongingToDataListener);
+*/
+	}
+
+	@Test
+	public void JapcBlmListenerTest() throws ParameterException {
+		selector = BlmIntegrationTime.MS_10.name(); 
+		Subscription subscriber = new BlmSubscription(createPrototype(), dataToSend);
+
+		DataListenerAbstract dataListener = dataListenerFactory
+				.getDataListener(subscriber);
+		boolean belongingToDataListener = dataListener
+				.checkBelongingToDataListener(subscriber);
+		Assert.assertEquals(true, belongingToDataListener);
+	}
+
+	@Test
+	public void JapcDipListenerTest() throws ParameterException {
+		//TODO move to dip
+/*		SubscriberAbstract subscriber = new DipSubscriber(url, subId,
+				clientMachineName, applicationName, userName, dataToSend,
+				subInitTime);
+
+		DataListenerAbstract dataListener = dataListenerFactory
+				.getDataListener(subscriber);
+		boolean belongingToDataListener = dataListener
+				.checkBelongingToDataListener(subscriber);
+		Assert.assertEquals(true, belongingToDataListener);*/
+	}
+
+	@Test(expected = IllegalArgumentException.class)
+	public void getDataListenerIllegalArgumentExceptionTest()
+			throws ParameterException {
+		Subscription subscriberAbstract = new Subscription (createPrototype(), dataToSend) {
+		};
+		dataListenerFactory.getDataListener(subscriberAbstract);
+	}
+	
+}

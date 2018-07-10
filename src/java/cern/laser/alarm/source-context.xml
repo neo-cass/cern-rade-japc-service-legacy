@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://www.springframework.org/schema/beans  http://abwww.cern.ch/ap/dist/__3rd_PARTY__/spring/2.0.6/spring-beans-2.0.xsd">
+
+	<!-- bean definitions: -->
+	<bean id="faultStateResolver" class="cern.laser.source.ext.impl.MapFaultStateResolverImpl">
+		<property name="mapping">
+			<map>
+				<entry key="source_2_err_1" value="LASER_TEST:SOURCE_TEST_2A:1" />
+				<entry key="source_2_err_2" value="LASER_TEST:SOURCE_TEST_2A:2" />
+			</map>
+
+		</property>
+		<!--
+			<property name="defaultTriplet" value="LASER_TEST:GENERAL_TEST:1"/>
+		-->
+	</bean>
+</beans>
