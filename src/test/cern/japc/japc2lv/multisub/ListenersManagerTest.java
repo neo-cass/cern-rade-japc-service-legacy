@@ -18,7 +18,7 @@ import org.springframework.beans.factory.access.BeanFactoryLocator;
 import org.springframework.beans.factory.access.BeanFactoryReference;
 import org.springframework.beans.factory.access.SingletonBeanFactoryLocator;
 
-import cern.japc.AcquiredParameterValue;
+import cern.japc.core.AcquiredParameterValue;
 import cern.japc.japc2lv.mode.Mode;
 import cern.japc.japc2lv.multisub.blm.BlmIntegrationTime;
 import cern.japc.japc2lv.multisub.blm.BlmListener;

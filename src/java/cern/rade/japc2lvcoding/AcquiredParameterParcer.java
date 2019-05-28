@@ -5,21 +5,21 @@ import java.util.ArrayList;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Component;
 
-import cern.japc.AcquiredParameterValue;
-import cern.japc.EnumItem;
-import cern.japc.EnumItemSet;
-import cern.japc.EnumType;
-import cern.japc.EnumTypeBitSize;
-import cern.japc.MapParameterValue;
-import cern.japc.ParameterException;
-import cern.japc.ParameterValue;
-import cern.japc.Selector;
-import cern.japc.SimpleParameterValue;
-import cern.japc.Type;
-import cern.japc.ValueDescriptor;
-import cern.japc.ValueHeader;
-import cern.japc.ValueStatus;
-import cern.japc.ValueType;
+import cern.japc.core.AcquiredParameterValue;
+import cern.japc.value.EnumItem;
+import cern.japc.value.EnumItemSet;
+import cern.japc.value.EnumType;
+import cern.japc.value.EnumTypeBitSize;
+import cern.japc.value.MapParameterValue;
+import cern.japc.core.ParameterException;
+import cern.japc.value.ParameterValue;
+import cern.japc.core.Selector;
+import cern.japc.value.SimpleParameterValue;
+import cern.japc.value.Type;
+import cern.japc.value.ValueDescriptor;
+import cern.japc.core.ValueHeader;
+import cern.japc.value.ValueStatus;
+import cern.japc.value.ValueType;
 import cern.rade.datacoding.DataType;
 
 /**
@@ -361,7 +361,7 @@ public class AcquiredParameterParcer
 		}
 		else if (vt.equals(ValueType.DISCRETE_FUNCTION))
 		{
-		     cern.japc.DiscreteFunction df = simpleParameterValue.getDiscreteFunction();	    
+		     cern.japc.value.DiscreteFunction df = simpleParameterValue.getDiscreteFunction();	    
 		   		     
 		     int values = df.toXArray().length;
 		     double[][] arr2D = null;

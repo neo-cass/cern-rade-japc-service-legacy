@@ -8,7 +8,7 @@ import java.io.IOException;
 import org.junit.Before;
 import org.junit.Test;
 
-import cern.japc.ParameterException;
+import cern.japc.core.ParameterException;
 import cern.japc.japc2lv.multisub.blm.BlmIntegrationTime;
 import cern.japc.japc2lv.multisub.blm.BlmSubscription;
 import cern.japc.japc2lv.multisub.rdasub.RdaSecureSubscription;

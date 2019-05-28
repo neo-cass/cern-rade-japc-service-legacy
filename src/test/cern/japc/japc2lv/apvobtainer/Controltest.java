@@ -9,20 +9,19 @@ package cern.japc.japc2lv.apvobtainer;
 import javax.security.auth.login.LoginException;
 
 
-import cern.japc.MapParameterValue;
-import cern.japc.Parameter;
-import cern.japc.ParameterException;
-import cern.japc.Selector;
-import cern.japc.SimpleParameterValue;
+import cern.japc.value.MapParameterValue;
+import cern.japc.core.Parameter;
+import cern.japc.core.ParameterException;
+import cern.japc.core.Selector;
+import cern.japc.value.SimpleParameterValue;
 
-import cern.japc.factory.MapParameterValueFactory;
-import cern.japc.factory.ParameterFactory;
-import cern.japc.factory.ParameterValueFactory;
-import cern.japc.factory.SelectorFactory;
-import cern.japc.factory.SimpleParameterValueFactory;
-import cern.japc.spi.AcquiredParameterValueImpl;
-import cern.japc.spi.value.simple.DiscreteFunctionValue;
-import cern.japc.transaction.TransactionalParameter;
+import cern.japc.core.factory.MapParameterValueFactory;
+import cern.japc.core.factory.ParameterFactory;
+import cern.japc.core.factory.SelectorFactory;
+import cern.japc.core.factory.SimpleParameterValueFactory;
+import cern.japc.core.spi.AcquiredParameterValueImpl;
+import cern.japc.value.spi.value.simple.DiscreteFunctionValue;
+import cern.japc.core.transaction.TransactionalParameter;
 import cern.rba.util.holder.MiddleTierRBATokenHolder;
 import cern.rbac.Token;
 
@@ -286,7 +285,7 @@ public class Controltest {
 //           System.out.println(p.getParameterDescriptor());
             
             mpv.setStrings("STRING", tempString);
-            Selector sl = ParameterValueFactory.newSelector(null);  
+            Selector sl = SelectorFactory.newSelector("");  
             p.setValue(sl, mpv);
             
         } catch (ParameterException e) {
@@ -315,7 +314,7 @@ public class Controltest {
         
 
 
-        Selector sl = ParameterValueFactory.newSelector(null);     
+        Selector sl = SelectorFactory.newSelector("");     
         AcquiredParameterValueImpl apv = new AcquiredParameterValueImpl(url, o);
         
         

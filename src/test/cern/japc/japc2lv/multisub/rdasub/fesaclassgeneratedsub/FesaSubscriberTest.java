@@ -13,8 +13,8 @@ import org.mockito.Mock;
 import org.mockito.runners.MockitoJUnitRunner;
 
 import cern.fesa.japc.ofsulhc.bean.OfsulhcOrbitBean;
-import cern.japc.AcquiredParameterValue;
-import cern.japc.ObjectParameterValue;
+import cern.japc.core.AcquiredParameterValue;
+import cern.japc.core.ObjectParameterValue;
 import cern.japc.japc2lv.mode.Mode;
 import cern.japc.japc2lv.multisub.SubscriptionPrototype;
 import cern.rade.datacoding.DataCluster;

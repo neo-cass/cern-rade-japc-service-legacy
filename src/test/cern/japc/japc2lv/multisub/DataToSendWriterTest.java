@@ -12,12 +12,12 @@ import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
 
-import cern.japc.AcquiredParameterValue;
-import cern.japc.Parameter;
-import cern.japc.ParameterException;
-import cern.japc.Selector;
-import cern.japc.factory.ParameterFactory;
-import cern.japc.factory.ParameterValueFactory;
+import cern.japc.core.AcquiredParameterValue;
+import cern.japc.core.Parameter;
+import cern.japc.core.ParameterException;
+import cern.japc.core.Selector;
+import cern.japc.core.factory.ParameterFactory;
+import cern.japc.core.factory.SelectorFactory;
 import cern.japc.japc2lv.mode.Mode;
 import cern.japc.japc2lv.multisub.rdasub.RdaSubscription;
 import cern.rade.datacoding.ContainerType;
@@ -98,7 +98,7 @@ public class DataToSendWriterTest {
 		Parameter p;
 		try {
 			p = ParameterFactory.newInstance().newParameter(url);
-			Selector sl = ParameterValueFactory.newSelector("");
+			Selector sl = SelectorFactory.newSelector("");
 			AcquiredParameterValue apv = p.getValue(sl);
 			ConcurrentLinkedQueue<Subscription> subs = new ConcurrentLinkedQueue<Subscription>();
 			ConcurrentLinkedQueue<AcquiredParameterValue> apvs = new ConcurrentLinkedQueue<AcquiredParameterValue>();
@@ -127,7 +127,7 @@ public class DataToSendWriterTest {
 		Parameter p;
 		try {
 			p = ParameterFactory.newInstance().newParameter(url);
-			Selector sl = ParameterValueFactory.newSelector("");
+			Selector sl = SelectorFactory.newSelector("");
 			AcquiredParameterValue apv = p.getValue(sl);
 
 			ConcurrentLinkedQueue<Subscription> subs = new ConcurrentLinkedQueue<Subscription>();

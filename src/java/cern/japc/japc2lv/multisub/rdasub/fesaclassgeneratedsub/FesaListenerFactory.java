@@ -1,6 +1,6 @@
 package cern.japc.japc2lv.multisub.rdasub.fesaclassgeneratedsub;
 
-import cern.japc.ParameterException;
+import cern.japc.core.ParameterException;
 import cern.japc.japc2lv.multisub.SubscriberPropertiesComparable;
 
 /**

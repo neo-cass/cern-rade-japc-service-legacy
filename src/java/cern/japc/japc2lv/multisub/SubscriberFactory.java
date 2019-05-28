@@ -3,8 +3,8 @@ package cern.japc.japc2lv.multisub;
 import java.io.IOException;
 import java.util.concurrent.ConcurrentLinkedQueue;
 
-import cern.japc.AcquiredParameterValue;
-import cern.japc.ParameterException;
+import cern.japc.core.AcquiredParameterValue;
+import cern.japc.core.ParameterException;
 import cern.japc.japc2lv.japcService.Java2LvCaller;
 import cern.japc.japc2lv.mode.Mode;
 import cern.japc.japc2lv.multisub.blm.BlmSubscription;

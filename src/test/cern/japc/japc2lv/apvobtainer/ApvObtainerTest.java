@@ -9,9 +9,9 @@ import javax.security.auth.login.LoginException;
 
 import org.junit.Test;
 
-import cern.japc.AcquiredParameterValue;
-import cern.japc.ParameterException;
-import cern.japc.Type;
+import cern.japc.core.AcquiredParameterValue;
+import cern.japc.core.ParameterException;
+import cern.japc.value.Type;
 import cern.rbac.RbacService;
 import cern.rbac.RbacUser;
 import cern.rbac.RbacUserManager;

@@ -3,17 +3,17 @@ package cern.util.japcrda;
 import java.util.HashMap;
 import java.util.Map;
 
-import cern.japc.AcquiredParameterValue;
-import cern.japc.Parameter;
-import cern.japc.ParameterCharacteristics;
-import cern.japc.ParameterException;
-import cern.japc.ParameterValueListener;
-import cern.japc.Selector;
-import cern.japc.SubscriptionHandle;
-import cern.japc.spi.arraycall.ParameterArrayCallerManager;
-import cern.japc.factory.ParameterCharacteristicsFactory;
-import cern.japc.factory.ParameterFactory;
-import cern.japc.factory.ParameterValueFactory;
+import cern.japc.core.AcquiredParameterValue;
+import cern.japc.core.Parameter;
+import cern.japc.core.ParameterCharacteristics;
+import cern.japc.core.ParameterException;
+import cern.japc.core.ParameterValueListener;
+import cern.japc.core.Selector;
+import cern.japc.core.SubscriptionHandle;
+import cern.japc.core.spi.arraycall.ParameterArrayCallerManager;
+import cern.japc.core.factory.ParameterCharacteristicsFactory;
+import cern.japc.core.factory.ParameterFactory;
+import cern.japc.core.factory.SelectorFactory;
 
 public class ArrayCallSub implements ParameterValueListener
 {
@@ -26,7 +26,7 @@ public class ArrayCallSub implements ParameterValueListener
 		//create special parameter characteristics containing the ArrayCallerId
 		Map<String, Object> addInfo = new HashMap<String, Object>();
 		addInfo.put(ParameterCharacteristics.PARAMETER_CHARACTERISTIC_ARRAY_CALL_ID, arCallId);
-		ParameterCharacteristics parChar = ParameterCharacteristicsFactory.getParameterCharacteristics(false, false, addInfo);
+		ParameterCharacteristics parChar = ParameterCharacteristicsFactory.getParameterCharacteristics(false, addInfo);
 		//create parameters
 		Parameter tp1;
 		try 
@@ -35,7 +35,7 @@ public class ArrayCallSub implements ParameterValueListener
 			Parameter tp2 = fact.newParameter("Random-abcopm01/RandomP#Offset", parChar);
 			Parameter tp3 = fact.newParameter("Random-abcopm01/RandomP#Gain", parChar);
 
-			Selector selector = ParameterValueFactory.newSelector("ALL");
+			Selector selector = SelectorFactory.newSelector("ALL");
 
 
 			//using different parameter value listener

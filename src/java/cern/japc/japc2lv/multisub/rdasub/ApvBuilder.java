@@ -1,13 +1,14 @@
 package cern.japc.japc2lv.multisub.rdasub;
 
-import cern.japc.AcquiredParameterValue;
-import cern.japc.ParameterValue;
-import cern.japc.Selector;
-import cern.japc.SimpleParameterValue;
-import cern.japc.ValueHeader;
-import cern.japc.factory.ParameterValueFactory;
-import cern.japc.spi.AcquiredParameterValueImpl;
-import cern.japc.spi.ValueHeaderImpl;
+import cern.japc.core.AcquiredParameterValue;
+import cern.japc.value.ParameterValue;
+import cern.japc.core.Selector;
+import cern.japc.value.SimpleParameterValue;
+import cern.japc.core.ValueHeader;
+import cern.japc.core.factory.SelectorFactory;
+import cern.japc.core.factory.SimpleParameterValueFactory;
+import cern.japc.core.spi.AcquiredParameterValueImpl;
+import cern.japc.core.spi.ValueHeaderImpl;
 /**
  * 
  * @author vshaipov
@@ -25,14 +26,14 @@ public class ApvBuilder<T> {
 	public AcquiredParameterValue buildApv(T value, String fieldName, String url, String selector, long acqStamp, long cycleStamp) {
 		SimpleParameterValue[] sps = new SimpleParameterValue[1];
 		String[] fieldNames = new String[1];
-		SimpleParameterValue spv = ParameterValueFactory
-				.newParameterValue(value);
+		SimpleParameterValue spv = SimpleParameterValueFactory
+				.newSimpleParameterValue(value);
 		fieldNames[0] = fieldName;
 		sps[0] = spv;
 		ParameterValue pv = ParameterValueFactory.newParameterValue(fieldNames,
 				sps);
 		AcquiredParameterValueImpl apv = new AcquiredParameterValueImpl(url, pv);
-		Selector sl = ParameterValueFactory.newSelector(selector); 
+		Selector sl = SelectorFactory.newSelector(selector); 
 		ValueHeader vh = new ValueHeaderImpl(acqStamp, cycleStamp, sl);
 		apv.setHeader(vh);
 		return apv;

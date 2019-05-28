@@ -1,9 +1,9 @@
 package cern.japc.japc2lv.multisub.rdasub.fesaclassgeneratedsub;
 
 import cern.fesa.japc.ofsulhc.bean.OfsulhcOrbitBean;
-import cern.japc.AcquiredParameterValue;
-import cern.japc.Array2D;
-import cern.japc.ObjectParameterValue;
+import cern.japc.core.AcquiredParameterValue;
+import cern.japc.value.Array2D;
+import cern.japc.core.ObjectParameterValue;
 import cern.japc.japc2lv.multisub.rdasub.ApvBuilder;
 
 /**

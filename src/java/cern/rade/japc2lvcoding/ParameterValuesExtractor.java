@@ -8,9 +8,9 @@ import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Component;
 
 import cern.accsoft.commons.value.DiscreteFunction;
-import cern.japc.EnumItem;
-import cern.japc.EnumItemSet;
-import cern.japc.ParameterException;
+import cern.japc.value.EnumItem;
+import cern.japc.value.EnumItemSet;
+import cern.japc.core.ParameterException;
 import cern.rade.datacoding.ContainerType;
 import cern.rade.datacoding.DataCluster;
 import cern.rade.datacoding.DataContainer;

@@ -1,7 +1,7 @@
 package cern.japc.japc2lv.multisub.rdasub;
 
 import java.util.concurrent.ConcurrentLinkedQueue;
-import cern.japc.AcquiredParameterValue;
+import cern.japc.core.AcquiredParameterValue;
 import cern.japc.japc2lv.multisub.Subscription;
 import cern.japc.japc2lv.multisub.SubscriptionPrototype;
 

@@ -10,9 +10,9 @@ import org.mockito.MockitoAnnotations;
 import org.mockito.runners.MockitoJUnitRunner;
 
 
-import cern.japc.AcquiredParameterValue;
-import cern.japc.SimpleParameterValue;
-import cern.japc.ValueType;
+import cern.japc.core.AcquiredParameterValue;
+import cern.japc.value.SimpleParameterValue;
+import cern.japc.value.ValueType;
 import cern.rade.datacoding.DataType;
 import static org.mockito.Mockito.*;
 

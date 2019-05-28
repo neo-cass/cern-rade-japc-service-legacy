@@ -5,7 +5,7 @@ import java.io.DataInputStream;
 import java.io.IOException;
 import java.util.ArrayList;
 
-import cern.japc.ParameterException;
+import cern.japc.core.ParameterException;
 import cern.rade.datacoding.DataType;
 import cern.rade.datacoding.LVDataType;
 import cern.rade.datacoding.TypeDescriptor;

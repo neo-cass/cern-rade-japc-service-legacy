@@ -2,13 +2,13 @@ package cern.japc.japc2lv.apvobtainer;
 
 import java.util.ArrayList;
 import java.util.List;
-import cern.japc.ValueDescriptor;
-import cern.japc.EnumItem;
-import cern.japc.EnumType;
-import cern.japc.Parameter;
-import cern.japc.ParameterException;
-import cern.japc.factory.ParameterFactory;
-import cern.japc.spi.value.EnumValueDescriptor;
+import cern.japc.value.ValueDescriptor;
+import cern.japc.value.EnumItem;
+import cern.japc.value.EnumType;
+import cern.japc.core.Parameter;
+import cern.japc.core.ParameterException;
+import cern.japc.core.factory.ParameterFactory;
+import cern.japc.core.spi.value.EnumValueDescriptor;
 
 /**
  * Obtains data from Enum

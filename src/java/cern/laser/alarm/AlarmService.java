@@ -17,7 +17,7 @@ import org.springframework.beans.factory.BeanFactory;
 import org.springframework.beans.factory.access.BeanFactoryLocator;
 import org.springframework.beans.factory.access.BeanFactoryReference;
 import org.springframework.beans.factory.access.SingletonBeanFactoryLocator;
-import cern.japc.ParameterException;
+import cern.japc.core.ParameterException;
 import cern.rade.datacoding.DataContainer;
 import cern.rade.datacoding.encoderdecoder.DataContainerDecoder;
 import cern.rade.japcnaming.Japc2LvMethod;

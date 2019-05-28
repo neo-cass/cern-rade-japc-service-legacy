@@ -12,18 +12,18 @@ import cern.rbac.RbacUser;
 import cern.rbac.RbacUserManager;
 import cern.rbac.Token;
 import cern.servicetools.ExceptionSender;
-import cern.japc.Parameter;
-import cern.japc.ParameterCharacteristics;
-import cern.japc.ParameterException;
-import cern.japc.Selector;
-import cern.japc.SubscriptionConfigurator;
-import cern.japc.SubscriptionHandle;
-import cern.japc.factory.ParameterCharacteristicsFactory;
-import cern.japc.factory.ParameterFactory;
-import cern.japc.factory.ParameterValueFactory;
+import cern.japc.core.Parameter;
+import cern.japc.core.ParameterCharacteristics;
+import cern.japc.core.ParameterException;
+import cern.japc.core.Selector;
+import cern.japc.core.SubscriptionConfigurator;
+import cern.japc.core.SubscriptionHandle;
+import cern.japc.core.factory.ParameterCharacteristicsFactory;
+import cern.japc.core.factory.ParameterFactory;
+import cern.japc.core.factory.SelectorFactory;
 import cern.rba.util.holder.MiddleTierRBATokenHolder;
 import cern.rba.util.login.RbaAuthenticator;
-import cern.japc.spi.arraycall.ParameterArrayCallerManager;
+import cern.japc.core.spi.arraycall.ParameterArrayCallerManager;
 
 public class RdaJapcManager
 {
@@ -63,7 +63,7 @@ public class RdaJapcManager
 
 		Parameter p = ParameterFactory.newInstance().newParameter(url);
 
-		Selector sl = ParameterValueFactory.newSelector(selector);
+		Selector sl = SelectorFactory.newSelector(selector);
 
 		SubscriptionHandle sh = p.createSubscription(sl, valueListener);
 		setDataDeliveryMode(mode, sh);
@@ -80,10 +80,10 @@ public class RdaJapcManager
 				.generateArrayCallerId();
 		Map<String, Object> addInfo = new HashMap<String, Object>();
 		addInfo.put(ParameterCharacteristics.PARAMETER_CHARACTERISTIC_ARRAY_CALL_ID,arCallId);
-		ParameterCharacteristics parChar = ParameterCharacteristicsFactory.getParameterCharacteristics(false, false, addInfo);
+		ParameterCharacteristics parChar = ParameterCharacteristicsFactory.getParameterCharacteristics(false, addInfo);
 		T firstSub = subs.get(0);
 		String selector = firstSub.getSelector();
-		Selector sl = ParameterValueFactory.newSelector(selector);
+		Selector sl = SelectorFactory.newSelector(selector);
 		ArrayList<Parameter> params = new ArrayList<Parameter>();
 		for (Subscription sub : subs) 
 		{

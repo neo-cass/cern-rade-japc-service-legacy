@@ -3,7 +3,7 @@ package cern.japc.japc2lv.multisub;
 import org.junit.Assert;
 import org.junit.Test;
 
-import cern.japc.ParameterException;
+import cern.japc.core.ParameterException;
 
 public class DataListenerAbstractTest {
 	public DataListenerAbstract getDataListener(){

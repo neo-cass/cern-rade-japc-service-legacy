@@ -1,6 +1,6 @@
 package cern.japc.japc2lv.multisub;
 
-import cern.japc.ParameterException;
+import cern.japc.core.ParameterException;
 import cern.japc.japc2lv.multisub.blm.BlmListener;
 import cern.japc.japc2lv.multisub.blm.BlmSubscription;
 import cern.japc.japc2lv.multisub.rdasub.RdaListener;

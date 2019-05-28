@@ -7,7 +7,7 @@ import java.util.concurrent.ConcurrentLinkedQueue;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import cern.japc.ParameterException;
+import cern.japc.core.ParameterException;
 import cern.japc.japc2lv.multisub.rdasub.RdaJapcManager;
 import cern.japc.japc2lv.multisub.rdasub.RdaListener;
 import cern.japc.japc2lv.multisub.rdasub.RdaSecureListener;

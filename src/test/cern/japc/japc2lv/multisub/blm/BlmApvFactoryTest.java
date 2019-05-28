@@ -9,7 +9,7 @@ import org.junit.runner.RunWith;
 import org.mockito.Mock;
 import org.mockito.runners.MockitoJUnitRunner;
 
-import cern.japc.AcquiredParameterValue;
+import cern.japc.core.AcquiredParameterValue;
 import cern.lhc.concentration.blm.transform.MessageValue;
 import cern.lhc.concentration.blm.transform.MonitorData;
 

@@ -13,9 +13,9 @@ import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
 import org.mockito.runners.MockitoJUnitRunner;
 
-import cern.japc.EnumItemSet;
-import cern.japc.ParameterException;
-import cern.japc.spi.value.EnumItemSetImpl;
+import cern.japc.value.EnumItemSet;
+import cern.japc.core.ParameterException;
+import cern.japc.value.spi.value.EnumItemSetImpl;
 import cern.rade.datacoding.ContainerType;
 import cern.rade.datacoding.DataContainer;
 import cern.rade.datacoding.DataType;

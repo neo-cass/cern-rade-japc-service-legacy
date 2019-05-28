@@ -1,6 +1,6 @@
 package cern.japc.japc2lv.apvobtainer;
 
-import cern.japc.Type;
+import cern.japc.value.Type;
 
 /**
  * JapcParameter properties container used for ParamDescription.vi

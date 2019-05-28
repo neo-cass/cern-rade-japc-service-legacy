@@ -3,7 +3,7 @@ package cern.rade.datacoding;
 import java.io.IOException;
 import java.util.ArrayList;
 
-import cern.japc.ParameterException;
+import cern.japc.core.ParameterException;
 import cern.rade.datacoding.encoderdecoder.TypeDescriptorDecoder;
 import cern.rade.datacoding.encoderdecoder.TypeDescriptorEncoder;
 

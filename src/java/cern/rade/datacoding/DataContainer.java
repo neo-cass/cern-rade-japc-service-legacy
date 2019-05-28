@@ -11,7 +11,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
-import cern.japc.ParameterException;
+import cern.japc.core.ParameterException;
 import cern.rade.datacoding.encoderdecoder.DataContainerDecoder;
 import cern.rade.datacoding.encoderdecoder.DataContainerEncoder;
 import cern.rade.datacoding.encoderdecoder.DataDecoder;

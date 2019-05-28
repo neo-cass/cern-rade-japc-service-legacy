@@ -3,15 +3,15 @@ package cern.util.japcrda;
 import java.util.HashMap;
 import java.util.Map;
 
-import cern.japc.AcquiredParameterValue;
-import cern.japc.Parameter;
-import cern.japc.ParameterCharacteristics;
-import cern.japc.ParameterException;
-import cern.japc.Selector;
-import cern.japc.spi.arraycall.ParameterArrayCallerManager;
-import cern.japc.factory.ParameterCharacteristicsFactory;
-import cern.japc.factory.ParameterFactory;
-import cern.japc.factory.ParameterValueFactory;
+import cern.japc.core.AcquiredParameterValue;
+import cern.japc.core.Parameter;
+import cern.japc.core.ParameterCharacteristics;
+import cern.japc.core.ParameterException;
+import cern.japc.core.Selector;
+import cern.japc.core.spi.arraycall.ParameterArrayCallerManager;
+import cern.japc.core.factory.ParameterCharacteristicsFactory;
+import cern.japc.core.factory.ParameterFactory;
+import cern.japc.core.factory.SelectorFactory;
 
 public class ArrayCallGet {
 	public static void main(String[] args) {
@@ -21,14 +21,14 @@ public class ArrayCallGet {
 		//create special parameter characteristics containing the ArrayCallerId
 		Map<String, Object> addInfo = new HashMap<String, Object>();
 		addInfo.put(ParameterCharacteristics.PARAMETER_CHARACTERISTIC_ARRAY_CALL_ID, arCallId);
-		ParameterCharacteristics parChar = ParameterCharacteristicsFactory.getParameterCharacteristics(false, false, addInfo);
+		ParameterCharacteristics parChar = ParameterCharacteristicsFactory.getParameterCharacteristics(false, addInfo);
 		//create parameters
 		try {
 			Parameter tp1 = fact.newParameter("BXFISC_0101/Acquisition", parChar);
 			Parameter tp2 = fact.newParameter("BXFISC_0102/Acquisition", parChar);
 		//	Parameter tp3 = fact.newParameter("Japc2Lv_T2-abcopm02/Mixed#C", parChar);
 			
-			Selector selector = ParameterValueFactory.newSelector("ALL");
+			Selector selector = SelectorFactory.newSelector("ALL");
 			AcquiredParameterValue apv1 = tp1.getValue(selector);    //actual array get is done here
 //			System.out.println(apv1);
 			AcquiredParameterValue apv2 = tp2.getValue(selector);    //returns the value fetched before

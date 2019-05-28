@@ -11,21 +11,20 @@ import cern.accsoft.security.rba.login.RBALoginContext;
 import cern.fesa.japc.ofsulhc.bean.OfsulhcOrbitBean;
 import cern.fesa.japc.ofsulhc.dm.impl.OfsulhcDmImpl;
 import cern.fesa.japc.ofsulhc.enums.Averaging;
-import cern.japc.AcquiredParameterValue;
-import cern.japc.EnumItem;
-import cern.japc.EnumType;
-import cern.japc.EnumTypeBitSize;
-import cern.japc.ObjectParameterValue;
-import cern.japc.ParameterException;
-import cern.japc.ParameterValue;
-import cern.japc.ParameterValueListener;
-import cern.japc.Selector;
-import cern.japc.SimpleParameterValue;
-import cern.japc.SubscriptionHandle;
-import cern.japc.factory.ParameterValueFactory;
-
-import cern.japc.spi.value.EnumItemData;
-import cern.japc.spi.value.EnumerationRegistry;
+import cern.japc.core.AcquiredParameterValue;
+import cern.japc.core.ObjectParameterValue;
+import cern.japc.value.EnumItem;
+import cern.japc.value.EnumType;
+import cern.japc.value.EnumTypeBitSize;
+import cern.japc.core.ParameterException;
+import cern.japc.value.ParameterValue;
+import cern.japc.core.ParameterValueListener;
+import cern.japc.core.Selector;
+import cern.japc.core.SubscriptionHandle;
+import cern.japc.value.SimpleParameterValue;
+import cern.japc.core.factory.SelectorFactory;
+import cern.japc.value.spi.value.EnumItemData;
+import cern.japc.value.spi.value.EnumerationRegistry;
 import cern.rba.util.holder.MiddleTierRBATokenHolder;
 
 public class RdaFilterSub implements ParameterValueListener
@@ -52,7 +51,7 @@ public class RdaFilterSub implements ParameterValueListener
 			RdaFilterSub rdaFilterSub = new RdaFilterSub();
 			
 			Averaging itemValue = Averaging.valueOf(filterStrValue);
-			Set<EnumItemData> enumItems = new HashSet<EnumItemData>();
+			Set<cern.japc.value.spi.value.EnumItemData> enumItems = new HashSet<EnumItemData>();
 	        enumItems.add(new EnumItemData(itemValue.getFesaValue(), itemValue.name()));
 	        EnumTypeBitSize bitRepresentation = EnumTypeBitSize.INT;
 	        EnumType enumType = EnumerationRegistry.registerEnumType("ENUM_TYPE", bitRepresentation, enumItems);
@@ -61,7 +60,7 @@ public class RdaFilterSub implements ParameterValueListener
 			ParameterValue parameterValue = ParameterValueFactory.newParameterValue(new String[]{filterName}, 
 					new SimpleParameterValue[]{ParameterValueFactory.newParameterValue(item)});
 			
-			Selector sl = ParameterValueFactory.newSelector(selector, parameterValue);
+			Selector sl = SelectorFactory.newSelector(selector, parameterValue);
 			SubscriptionHandle sh = dm.createSubscription(OfsulhcDmImpl.ORBIT_PROPERTY_NAME, sl, rdaFilterSub);
 			sh.startMonitoring();
 		} 

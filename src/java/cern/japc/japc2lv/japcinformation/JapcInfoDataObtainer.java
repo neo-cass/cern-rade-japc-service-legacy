@@ -9,9 +9,9 @@ import cern.accsoft.timing.tgm.TgmException;
 import cern.configdb.codir.BadConnectionException;
 import cern.configdb.codir.ControlDevice;
 import cern.configdb.codir.NoSuchDataException;
-import cern.japc.DeviceDescriptor;
+import cern.japc.core.DeviceDescriptor;
 import cern.japc.ext.tgm.TgmUtil;
-import cern.japc.factory.ParameterFactory;
+import cern.japc.core.factory.ParameterFactory;
 
 /**
  * Extracts data from TgmUtil

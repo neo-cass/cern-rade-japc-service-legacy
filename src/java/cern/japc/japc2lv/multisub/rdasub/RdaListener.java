@@ -1,7 +1,7 @@
 package cern.japc.japc2lv.multisub.rdasub;
 
 import java.util.Observer;
-import cern.japc.ParameterException;
+import cern.japc.core.ParameterException;
 import cern.japc.japc2lv.mode.Mode;
 import cern.japc.japc2lv.multisub.SubscriberPropertiesComparable;
 import cern.japc.japc2lv.multisub.Subscription;

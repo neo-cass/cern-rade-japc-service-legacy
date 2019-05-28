@@ -5,10 +5,10 @@ import java.util.ArrayList;
 
 import org.springframework.beans.factory.annotation.Autowired;
 
-import cern.japc.AcquiredParameterValue;
-import cern.japc.MapParameterValue;
-import cern.japc.ParameterException;
-import cern.japc.factory.MapParameterValueFactory;
+import cern.japc.core.AcquiredParameterValue;
+import cern.japc.value.MapParameterValue;
+import cern.japc.core.ParameterException;
+import cern.japc.core.factory.MapParameterValueFactory;
 import cern.japc.japc2lv.mode.Mode;
 import cern.japc.japc2lv.apvobtainer.ApvObtainer;
 import cern.japc.japc2lv.apvobtainer.JapcParameterDescriptor;

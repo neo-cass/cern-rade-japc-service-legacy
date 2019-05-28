@@ -2,7 +2,7 @@ package cern.japc.japc2lv.multisub.blm;
 
 import java.util.Observable;
 import java.util.concurrent.ConcurrentLinkedQueue;
-import cern.japc.AcquiredParameterValue;
+import cern.japc.core.AcquiredParameterValue;
 import cern.japc.japc2lv.multisub.Subscription;
 import cern.japc.japc2lv.multisub.SubscriptionPrototype;
 import cern.lhc.concentration.blm.transform.MessageValue;

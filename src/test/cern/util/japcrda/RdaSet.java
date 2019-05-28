@@ -1,11 +1,11 @@
 package cern.util.japcrda;
 
-import cern.japc.AcquiredParameterValue;
-import cern.japc.Parameter;
-import cern.japc.ParameterException;
-import cern.japc.Selector;
-import cern.japc.factory.ParameterFactory;
-import cern.japc.factory.ParameterValueFactory;
+import cern.japc.core.AcquiredParameterValue;
+import cern.japc.core.Parameter;
+import cern.japc.core.ParameterException;
+import cern.japc.core.Selector;
+import cern.japc.core.factory.ParameterFactory;
+import cern.japc.core.factory.SelectorFactory;
 
 public class RdaSet
 {
@@ -17,7 +17,7 @@ public class RdaSet
         Parameter p = null;
         Selector sl = null;
         p = ParameterFactory.newInstance().newParameter(url);
-        sl = ParameterValueFactory.newSelector(selector);
+        sl = SelectorFactory.newSelector(selector);
         AcquiredParameterValue apv;
         p.setValue(sl, ParameterValueFactory.newParameterValue(2.55));
         apv = p.getValue(sl);

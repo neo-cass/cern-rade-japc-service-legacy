@@ -5,12 +5,12 @@
 package cern.util;
 
 import static java.lang.System.setProperty;
-import cern.japc.AcquiredParameterValue;
-import cern.japc.Parameter;
-import cern.japc.ParameterException;
-import cern.japc.Selector;
-import cern.japc.factory.ParameterFactory;
-import cern.japc.factory.ParameterValueFactory;
+import cern.japc.core.AcquiredParameterValue;
+import cern.japc.core.Parameter;
+import cern.japc.core.ParameterException;
+import cern.japc.core.Selector;
+import cern.japc.core.factory.ParameterFactory;
+import cern.japc.core.factory.SelectorFactory;
 
 /**
  * Util for testing JAPC-GET operation.
@@ -42,7 +42,7 @@ public class JapcGet {
         {
             
             p = ParameterFactory.newInstance().newParameter(url);        
-            Selector sl = ParameterValueFactory.newSelector(selector);
+            Selector sl = SelectorFactory.newSelector(selector);
             ap = p.getValue(sl);
 //            System.out.println(ap);
             

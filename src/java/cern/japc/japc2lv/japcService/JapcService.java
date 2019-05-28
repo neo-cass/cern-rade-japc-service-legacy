@@ -17,7 +17,7 @@ import org.springframework.beans.factory.BeanFactory;
 import org.springframework.beans.factory.access.BeanFactoryLocator;
 import org.springframework.beans.factory.access.BeanFactoryReference;
 import org.springframework.beans.factory.access.SingletonBeanFactoryLocator;
-import cern.japc.ParameterException;
+import cern.japc.core.ParameterException;
 import cern.japc.japc2lv.multisub.SubscriberTimeoutChecker;
 import cern.japc.japc2lv.multisub.SubscriptionManager;
 import cern.japc.japc2lv.multisub.blm.BlmExpertModelManager;

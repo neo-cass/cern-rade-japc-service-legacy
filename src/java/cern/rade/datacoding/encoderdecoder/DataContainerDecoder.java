@@ -5,7 +5,7 @@ import java.io.DataInputStream;
 import java.io.IOException;
 import java.util.ArrayList;
 
-import cern.japc.ParameterException;
+import cern.japc.core.ParameterException;
 import cern.rade.datacoding.ContainerType;
 import cern.rade.datacoding.DataCluster;
 import cern.rade.datacoding.DataContainer;

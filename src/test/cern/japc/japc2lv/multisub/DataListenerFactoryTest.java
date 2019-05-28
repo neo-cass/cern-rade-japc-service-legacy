@@ -11,8 +11,8 @@ import org.junit.runner.RunWith;
 import org.mockito.MockitoAnnotations;
 import org.mockito.runners.MockitoJUnitRunner;
 
-import cern.japc.AcquiredParameterValue;
-import cern.japc.ParameterException;
+import cern.japc.core.AcquiredParameterValue;
+import cern.japc.core.ParameterException;
 import cern.japc.japc2lv.mode.Mode;
 import cern.japc.japc2lv.multisub.blm.BlmIntegrationTime;
 import cern.japc.japc2lv.multisub.blm.BlmSubscription;

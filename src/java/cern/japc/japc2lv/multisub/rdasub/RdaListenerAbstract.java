@@ -5,10 +5,10 @@ import java.util.Observer;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import cern.japc.AcquiredParameterValue;
-import cern.japc.ParameterException;
-import cern.japc.ParameterValueListener;
-import cern.japc.SubscriptionHandle;
+import cern.japc.core.AcquiredParameterValue;
+import cern.japc.core.ParameterException;
+import cern.japc.core.ParameterValueListener;
+import cern.japc.core.SubscriptionHandle;
 import cern.japc.japc2lv.mode.Mode;
 import cern.japc.japc2lv.multisub.DataListenerAbstract;
 import cern.japc.japc2lv.multisub.SubscriberPropertiesComparable;

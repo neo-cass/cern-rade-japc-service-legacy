@@ -3,7 +3,7 @@ package cern.japc.japc2lv.multisub.blm;
 import java.util.List;
 import java.util.Observer;
 
-import cern.japc.ParameterException;
+import cern.japc.core.ParameterException;
 import cern.japc.japc2lv.multisub.DataListenerAbstract;
 import cern.japc.japc2lv.multisub.SubscriberPropertiesComparable;
 import cern.japc.japc2lv.multisub.Subscription;

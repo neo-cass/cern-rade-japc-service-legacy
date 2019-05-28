@@ -1,14 +1,14 @@
 package cern.util.japcrda;
 
-import cern.japc.AcquiredParameterValue;
-import cern.japc.Parameter;
-import cern.japc.ParameterException;
-import cern.japc.ParameterValueListener;
-import cern.japc.Selector;
-import cern.japc.SubscriptionConfigurator;
-import cern.japc.SubscriptionHandle;
-import cern.japc.factory.ParameterFactory;
-import cern.japc.factory.ParameterValueFactory;
+import cern.japc.core.AcquiredParameterValue;
+import cern.japc.core.Parameter;
+import cern.japc.core.ParameterException;
+import cern.japc.core.ParameterValueListener;
+import cern.japc.core.Selector;
+import cern.japc.core.SubscriptionConfigurator;
+import cern.japc.core.SubscriptionHandle;
+import cern.japc.core.factory.ParameterFactory;
+import cern.japc.core.factory.SelectorFactory;
 
 public class RdaSub implements ParameterValueListener
 {
@@ -25,7 +25,7 @@ public class RdaSub implements ParameterValueListener
 		{
 			SubscriptionHandle sh = null;
 			Parameter p = ParameterFactory.newInstance().newParameter(url);
-			Selector sl = ParameterValueFactory.newSelector(selector);
+			Selector sl = SelectorFactory.newSelector(selector);
 			RdaSub subTest = new RdaSub();
 			sh = p.createSubscription(sl, subTest);
 			sh.setDataDeliveryMode(SubscriptionConfigurator.PUSH_MODE);

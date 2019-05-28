@@ -1,6 +1,6 @@
 package cern.japc.japc2lv.multisub;
 
-import cern.japc.ParameterException;
+import cern.japc.core.ParameterException;
 
 public interface Activable
 {

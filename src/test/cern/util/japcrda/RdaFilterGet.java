@@ -13,18 +13,18 @@ import cern.fesa.japc.ofsulhc.bean.OfsulhcOpticsBean;
 import cern.fesa.japc.ofsulhc.bean.OfsulhcOrbitBean;
 import cern.fesa.japc.ofsulhc.dm.impl.OfsulhcDmImpl;
 import cern.fesa.japc.ofsulhc.enums.Averaging;
-import cern.japc.Array2D;
-import cern.japc.EnumItem;
-import cern.japc.EnumType;
-import cern.japc.EnumTypeBitSize;
-import cern.japc.ParameterException;
-import cern.japc.ParameterValue;
-import cern.japc.SimpleParameterValue;
-import cern.japc.factory.ParameterValueFactory;
+import cern.japc.value.Array2D;
+import cern.japc.value.EnumItem;
+import cern.japc.value.EnumType;
+import cern.japc.value.EnumTypeBitSize;
+import cern.japc.core.ParameterException;
+import cern.japc.core.factory.SelectorFactory;
+import cern.japc.value.ParameterValue;
+import cern.japc.value.SimpleParameterValue;
 
 
-import cern.japc.spi.value.EnumItemData;
-import cern.japc.spi.value.EnumerationRegistry;
+import cern.japc.value.spi.value.EnumItemData;
+import cern.japc.value.spi.value.EnumerationRegistry;
 import cern.rba.util.holder.MiddleTierRBATokenHolder;
 
 public class RdaFilterGet
@@ -49,7 +49,7 @@ public class RdaFilterGet
 			//obtaining the bean
 			OfsulhcDmImpl dm = new OfsulhcDmImpl(deviceName);
 			
-			OfsulhcOpticsBean opticsBean = dm.getOptics(ParameterValueFactory.newSelector("ALL"));
+			OfsulhcOpticsBean opticsBean = dm.getOptics(SelectorFactory.newSelector("ALL"));
 			long acqStamp = opticsBean.getAcqStamp();
 //			System.out.println(acqStamp);
 			
@@ -63,7 +63,7 @@ public class RdaFilterGet
 			ParameterValue parameterValue = ParameterValueFactory.newParameterValue(new String[]{filterName}, 
 					new SimpleParameterValue[]{ParameterValueFactory.newParameterValue(item)});
 			
-			OfsulhcOrbitBean bean = dm.getOrbit(ParameterValueFactory.newSelector(selector, parameterValue));
+			OfsulhcOrbitBean bean = dm.getOrbit(SelectorFactory.newSelector(selector, parameterValue));
 			Array2D defValue = bean.getDeflections();
 //			System.out.println(defValue);
 		} 

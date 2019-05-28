@@ -10,7 +10,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 
-import cern.japc.ParameterException;
+import cern.japc.core.ParameterException;
 
 /**
  * Class to connect to the Labview clients(non java clients) to send the data.

@@ -13,8 +13,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Component;
 
-import cern.japc.AcquiredParameterValue;
-import cern.japc.ParameterException;
+import cern.japc.core.AcquiredParameterValue;
+import cern.japc.core.ParameterException;
 import cern.rade.datacoding.ContainerType;
 import cern.rade.datacoding.DataCluster;
 import cern.rade.datacoding.DataContainer;

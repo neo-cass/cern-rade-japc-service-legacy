@@ -11,7 +11,7 @@ import org.junit.runner.RunWith;
 import org.mockito.Mock;
 import org.mockito.runners.MockitoJUnitRunner;
 
-import cern.japc.AcquiredParameterValue;
+import cern.japc.core.AcquiredParameterValue;
 import cern.japc.japc2lv.mode.Mode;
 import cern.japc.japc2lv.multisub.SubscriptionPrototype;
 import cern.lhc.concentration.blm.transform.MessageValue;

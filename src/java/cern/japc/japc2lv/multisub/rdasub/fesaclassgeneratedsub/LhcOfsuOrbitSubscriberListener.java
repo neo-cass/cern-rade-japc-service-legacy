@@ -5,21 +5,20 @@ import java.util.Set;
 
 import cern.fesa.japc.ofsulhc.dm.impl.OfsulhcDmImpl;
 import cern.fesa.japc.ofsulhc.enums.Averaging;
-import cern.japc.EnumItem;
-import cern.japc.EnumType;
-import cern.japc.EnumTypeBitSize;
-import cern.japc.Parameter;
-import cern.japc.ParameterException;
-import cern.japc.ParameterValue;
-import cern.japc.Selector;
-import cern.japc.SimpleParameterValue;
-import cern.japc.SubscriptionHandle;
-import cern.japc.factory.ParameterValueFactory;
-
+import cern.japc.value.EnumItem;
+import cern.japc.value.EnumType;
+import cern.japc.value.EnumTypeBitSize;
+import cern.japc.core.Parameter;
+import cern.japc.core.ParameterException;
+import cern.japc.value.ParameterValue;
+import cern.japc.core.Selector;
+import cern.japc.value.SimpleParameterValue;
+import cern.japc.core.SubscriptionHandle;
+import cern.japc.core.factory.SelectorFactory;
 import cern.japc.japc2lv.multisub.SubscriberPropertiesComparable;
 import cern.japc.japc2lv.multisub.rdasub.RdaJapcManager;
-import cern.japc.spi.value.EnumItemData;
-import cern.japc.spi.value.EnumerationRegistry;
+import cern.japc.value.spi.value.EnumItemData;
+import cern.japc.value.spi.value.EnumerationRegistry;
 import cern.rba.util.holder.MiddleTierRBATokenHolder;
 import cern.rbac.RbacService;
 import cern.rbac.RbacUserManager;
@@ -139,7 +138,7 @@ public class LhcOfsuOrbitSubscriberListener extends FesaSecureListenerAbstract
 		EnumItem item = enumType.valueOf(averagingCurrItem.getFesaValue());
 		parameterValue = ParameterValueFactory.newParameterValue(new String[] { filterName },
 		        new SimpleParameterValue[] { ParameterValueFactory.newParameterValue(item) });
-		Selector sl = ParameterValueFactory.newSelector(selector,
+		Selector sl = SelectorFactory.newSelector(selector,
 				parameterValue);
 		SubscriptionHandle sh = dm.createSubscription(beanName, sl, this);
 		RdaJapcManager.setDataDeliveryMode(mode, sh);

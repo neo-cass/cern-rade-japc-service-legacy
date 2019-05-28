@@ -20,7 +20,7 @@ import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
 import org.mockito.runners.MockitoJUnitRunner;
 
-import cern.japc.AcquiredParameterValue;
+import cern.japc.core.AcquiredParameterValue;
 import cern.japc.japc2lv.multisub.DataToSendWriter;
 import cern.japc.japc2lv.multisub.Sender;
 import cern.rade.japc2lvcoding.AcquiredParameterParcer;

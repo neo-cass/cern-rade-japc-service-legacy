@@ -28,7 +28,7 @@ import cern.servicetools.ExceptionSender;
 import cern.configdb.codir.BadConnectionException;
 import cern.configdb.codir.BadQueryException;
 import cern.configdb.codir.NoSuchDataException;
-import cern.japc.ParameterException;
+import cern.japc.core.ParameterException;
 
 public class TgmService extends HttpServlet {
 	private static final long serialVersionUID = 3197579448555183091L;

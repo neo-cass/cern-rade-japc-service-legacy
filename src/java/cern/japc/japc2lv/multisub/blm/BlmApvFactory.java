@@ -2,11 +2,10 @@ package cern.japc.japc2lv.multisub.blm;
 
 import java.sql.Timestamp;
 
-import cern.japc.AcquiredParameterValue;
-import cern.japc.ParameterValue;
-import cern.japc.SimpleParameterValue;
-import cern.japc.factory.ParameterValueFactory;
-import cern.japc.spi.AcquiredParameterValueImpl;
+import cern.japc.core.AcquiredParameterValue;
+import cern.japc.value.ParameterValue;
+import cern.japc.value.SimpleParameterValue;
+import cern.japc.core.spi.AcquiredParameterValueImpl;
 import cern.lhc.concentration.blm.transform.MessageValue;
 
 public class BlmApvFactory

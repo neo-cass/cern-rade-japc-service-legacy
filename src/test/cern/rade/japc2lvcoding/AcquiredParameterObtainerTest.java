@@ -8,10 +8,10 @@ import java.util.ArrayList;
 import org.junit.Before;
 import org.junit.Test;
 
-import cern.japc.MapParameterValue;
-import cern.japc.ParameterException;
-import cern.japc.SimpleParameterValue;
-import cern.japc.factory.MapParameterValueFactory;
+import cern.japc.value.MapParameterValue;
+import cern.japc.core.ParameterException;
+import cern.japc.value.SimpleParameterValue;
+import cern.japc.core.factory.MapParameterValueFactory;
 import cern.rade.datacoding.ContainerType;
 import cern.rade.datacoding.DataCluster;
 import cern.rade.datacoding.DataContainer;

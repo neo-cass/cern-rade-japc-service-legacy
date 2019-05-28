@@ -7,7 +7,7 @@ import org.junit.Assert;
 import org.junit.Before;
 import org.junit.Test;
 
-import cern.japc.AcquiredParameterValue;
+import cern.japc.core.AcquiredParameterValue;
 import cern.japc.japc2lv.mode.Mode;
 import cern.japc.japc2lv.multisub.SubscriptionPrototype;
 import cern.rade.datacoding.DataCluster;

@@ -3,7 +3,7 @@ package cern.rade.datacoding;
 import java.util.ArrayList;
 import java.util.List;
 
-import cern.japc.ParameterException;
+import cern.japc.core.ParameterException;
 
 public class TypeDescriptorFactory 
 {
