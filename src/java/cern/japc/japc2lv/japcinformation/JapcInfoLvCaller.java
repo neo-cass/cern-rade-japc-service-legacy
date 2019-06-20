@@ -42,13 +42,11 @@ public class JapcInfoLvCaller {
 	 * Returns list of properties for device. Decode init data from containerWrapper. Encode data to outputData.
 	 * @param containerWrapper
 	 * @param outputData
-	 * @throws IOException
-	 * @throws BadConnectionException
-	 * @throws NoSuchDataException
+	 * @throws Exception 
 	 */
 	public void readDevicePopertyNames(ContainerLoggingWrapper containerWrapper,
 			DataContainer outputData)
-			throws IOException, BadConnectionException, NoSuchDataException {
+			throws Exception {
 
 		DataContainer dataContainer = containerWrapper.getDataContainer();
 		String deviceName = dataContainer.getString(Japc2LvMethod.DEVICE_NAME.getMethodName());

@@ -2,6 +2,8 @@ package cern.japc.japc2lv.apvobtainer;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
+
 import cern.japc.value.ValueDescriptor;
 import cern.japc.value.EnumItem;
 import cern.japc.value.EnumType;
@@ -48,12 +50,12 @@ public class EnumObtainer
 		if (valueDescr instanceof EnumValueDescriptor)
 		{
 			EnumValueDescriptor evd = (EnumValueDescriptor) valueDescr;
-			for (int i = 0; i < evd.getBitPattern().size(); i++) 
+			for (int i = 0; i < evd.getEnumType().values().size(); i++) 
 			{
-				String[] items = evd.getBitPattern().getFieldItems(i);
-				for (String item : items) 
+				Set<EnumItem> items = evd.getEnumType().values();
+				for (EnumItem item : items) 
 				{
-					enumItems.add(item);
+					enumItems.add(item.toString());
 				}
 			}
 		}

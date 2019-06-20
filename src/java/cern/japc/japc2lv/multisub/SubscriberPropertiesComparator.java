@@ -8,10 +8,10 @@ import cern.japc.japc2lv.multisub.rdasub.RdaListener;
 import cern.japc.japc2lv.multisub.rdasub.RdaSecureListener;
 import cern.japc.japc2lv.multisub.rdasub.RdaSecureSubscription;
 import cern.japc.japc2lv.multisub.rdasub.RdaSubscription;
-import cern.japc.japc2lv.multisub.rdasub.fesaclassgeneratedsub.FesaListenerAbstract;
-import cern.japc.japc2lv.multisub.rdasub.fesaclassgeneratedsub.FesaSecureListenerAbstract;
-import cern.japc.japc2lv.multisub.rdasub.fesaclassgeneratedsub.FesaSecureSubscription;
-import cern.japc.japc2lv.multisub.rdasub.fesaclassgeneratedsub.FesaSubscription;
+//import cern.japc.japc2lv.multisub.rdasub.fesaclassgeneratedsub.FesaListenerAbstract;
+//import cern.japc.japc2lv.multisub.rdasub.fesaclassgeneratedsub.FesaSecureListenerAbstract;
+//import cern.japc.japc2lv.multisub.rdasub.fesaclassgeneratedsub.FesaSecureSubscription;
+//import cern.japc.japc2lv.multisub.rdasub.fesaclassgeneratedsub.FesaSubscription;
 
 
 public class SubscriberPropertiesComparator implements	SubscriberPropertiesComparable 
@@ -85,81 +85,81 @@ public class SubscriberPropertiesComparator implements	SubscriberPropertiesCompa
         }
     }
 	
-	@Override
-	public boolean checkBelongingToFesaSecureSubscriberListener(
-			FesaSecureListenerAbstract listener,
-			FesaSecureSubscription subscriber) {
-		String listenerLogin = listener.getLogin();
-		String listenerPassword = listener.getPassword();
-		long listenerRequiredTokenId = listener.getRequiredTokenId();
-		String login = subscriber.getUserName();
-		String password = subscriber.getPassword();
-		long requiredTokenId = subscriber.getRequiredTokenId();
-		boolean belongigToFesaSubListener = checkBelongingToFesaSubscriberListener(
-				listener, subscriber);
-		if (belongigToFesaSubListener && listenerLogin.equals(login)
-				&& listenerPassword.equals(password)
-				&& listenerRequiredTokenId == requiredTokenId) {
-			return true;
-		} else {
-			return false;
-		}
-	}
+//	@Override
+//	public boolean checkBelongingToFesaSecureSubscriberListener(
+//			FesaSecureListenerAbstract listener,
+//			FesaSecureSubscription subscriber) {
+//		String listenerLogin = listener.getLogin();
+//		String listenerPassword = listener.getPassword();
+//		long listenerRequiredTokenId = listener.getRequiredTokenId();
+//		String login = subscriber.getUserName();
+//		String password = subscriber.getPassword();
+//		long requiredTokenId = subscriber.getRequiredTokenId();
+//		boolean belongigToFesaSubListener = checkBelongingToFesaSubscriberListener(
+//				listener, subscriber);
+//		if (belongigToFesaSubListener && listenerLogin.equals(login)
+//				&& listenerPassword.equals(password)
+//				&& listenerRequiredTokenId == requiredTokenId) {
+//			return true;
+//		} else {
+//			return false;
+//		}
+//	}
 
 	/**
      * Check if the subscription belongs to the listener specified. 
      * In this case, it is check the location name instead the password.
      */
-    @Override
-    public boolean checkBelongingToFesaSecureByLocationSubscriberListener(FesaSecureListenerAbstract listener,
-            FesaSecureSubscription subscriber) 
-    {
-        String listenerLogin = listener.getLogin();
-        String listenerLocationName = listener.getLocationName();
-        long listenerRequiredTokenId = listener.getRequiredTokenId();
-        String login = subscriber.getUserName();
-        String locationName = subscriber.getLocationName();
-        long requiredTokenId = subscriber.getRequiredTokenId();
-        boolean belongigToFesaSubListener = checkBelongingToFesaSubscriberListener(
-                listener, subscriber);
-        if (belongigToFesaSubListener && listenerLogin.equals(login)
-                && listenerLocationName.equals(locationName)&& listenerRequiredTokenId == requiredTokenId)
-        {
-            return true;
-        }
-        else
-        {
-            return false;
-        }
-    }
+//    @Override
+//    public boolean checkBelongingToFesaSecureByLocationSubscriberListener(FesaSecureListenerAbstract listener,
+//            FesaSecureSubscription subscriber) 
+//    {
+//        String listenerLogin = listener.getLogin();
+//        String listenerLocationName = listener.getLocationName();
+//        long listenerRequiredTokenId = listener.getRequiredTokenId();
+//        String login = subscriber.getUserName();
+//        String locationName = subscriber.getLocationName();
+//        long requiredTokenId = subscriber.getRequiredTokenId();
+//        boolean belongigToFesaSubListener = checkBelongingToFesaSubscriberListener(
+//                listener, subscriber);
+//        if (belongigToFesaSubListener && listenerLogin.equals(login)
+//                && listenerLocationName.equals(locationName)&& listenerRequiredTokenId == requiredTokenId)
+//        {
+//            return true;
+//        }
+//        else
+//        {
+//            return false;
+//        }
+//    }
 	
-	@Override
-	public boolean checkBelongingToFesaSubscriberListener(FesaListenerAbstract listener, FesaSubscription subscriber)
-	{
-		String listenerFilterName = listener.getFilterName();
-		String listenerFilterStrValue = listener.getFilterStrValue();
-		Mode listenerMode = listener.getMode();
-		String listenerSelector = listener.getSelector();
-		String listenerUrl = listener.getUrl();
-
-		String filterName = subscriber.getFilterName();
-		String filterStrValue = subscriber.getFilterStrValue();
-		Mode mode = subscriber.getMode();
-		String selector = subscriber.getSelector();
-		String url = subscriber.getUrl();
-
-		if (listenerFilterName.equals(filterName)
-				&& listenerFilterStrValue.equals(filterStrValue)
-				&& listenerMode.equals(mode)
-				&& listenerSelector.equals(selector) && listenerUrl.equals(url)) 
-		{
-			return true;
-		}
-		else
-		{
-			return false;
-		}
-	}
+//	@Override
+//	public boolean checkBelongingToFesaSubscriberListener(FesaListenerAbstract listener, FesaSubscription subscriber)
+//	{
+//		String listenerFilterName = listener.getFilterName();
+//		String listenerFilterStrValue = listener.getFilterStrValue();
+//		Mode listenerMode = listener.getMode();
+//		String listenerSelector = listener.getSelector();
+//		String listenerUrl = listener.getUrl();
+//
+//		String filterName = subscriber.getFilterName();
+//		String filterStrValue = subscriber.getFilterStrValue();
+//		Mode mode = subscriber.getMode();
+//		String selector = subscriber.getSelector();
+//		String url = subscriber.getUrl();
+//
+//		if (listenerFilterName.equals(filterName)
+//				&& listenerFilterStrValue.equals(filterStrValue)
+//				&& listenerMode.equals(mode)
+//				&& listenerSelector.equals(selector) && listenerUrl.equals(url)) 
+//		{
+//			return true;
+//		}
+//		else
+//		{
+//			return false;
+//		}
+//	}
 
 	@Override
 	public boolean checkBelongingToBlmSubscriberListener(BlmListener listener, BlmSubscription subscriber) 

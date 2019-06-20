@@ -34,11 +34,11 @@
 			<dep product="lhc-concentration-blm-client" version="PRO" />
 			<dep product="lhc-concentration-client" version="PRO"/>
 			<dep product="jta" version="PRO" />		
-			<dep product="spring-aop" version="PRO" />
-			<dep product="spring-context" version="PRO" />
-			<dep product="spring-beans" version="PRO" />
-			<dep product="spring-aspects" version="PRO" />
-			<dep product="spring-webmvc" version="PRO" />
+			<dep product="spring-aop" version="4.3.4.RELEASE" />
+			<dep product="spring-context" version="4.3.4.RELEASE" />
+			<dep product="spring-beans" version="4.3.4.RELEASE" />
+			<dep product="spring-aspects" version="4.3.4.RELEASE" />
+			<dep product="spring-webmvc" version="4.3.4.RELEASE" />
 			<dep product="commons-logging" version="PRO" />
 			<dep product="ojdbc6" version="11.2.0.3" />
 			<dep product="orai18n" version="PRO" />
@@ -51,7 +51,7 @@
 
 			<dep product="slf4j-api" version="PRO" />   
 			<dep product="slf4j-log4j12" version="PRO"/>	
-			
+			<dep product="accsoft-ccs-ccda-client" version="PRO" />
 			<!-- for spring AOP -->
 			<dep product="asm" version="3.3.1" />
 

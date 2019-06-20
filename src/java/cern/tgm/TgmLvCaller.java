@@ -15,13 +15,10 @@ public class TgmLvCaller{
 	 * Returns list of device for given device mask
 	 * @param containerWrapper
 	 * @param dataOutput
-	 * @throws IOException
-	 * @throws NoSuchDataException
-	 * @throws BadConnectionException
-	 * @throws BadQueryException
+	 * @throws Exception 
 	 */
 	public void loggedGetTriggerNames(ContainerLoggingWrapper containerWrapper,
-			DataContainer dataOutput) throws IOException, NoSuchDataException, BadConnectionException, BadQueryException {
+			DataContainer dataOutput) throws Exception {
 		DataContainer dataContainer = containerWrapper.getDataContainer();
 		
 		String deviceMask = dataContainer.getString(Tgm2LvMethods.DEVICE_MASK.getMethodName()); 

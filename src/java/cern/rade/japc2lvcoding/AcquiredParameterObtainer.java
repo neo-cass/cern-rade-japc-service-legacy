@@ -679,7 +679,7 @@ public class AcquiredParameterObtainer
             {
                 spvs[i] = spvList.get(i);
             }
-            pv = ParameterValueFactory.newParameterValue(fieldNameArr, spvs);
+            pv = MapParameterValueFactory.newMapParameterValue(fieldNameArr, spvs);
         }
 
         AcquiredParameterValueImpl apv = new AcquiredParameterValueImpl(url, pv);

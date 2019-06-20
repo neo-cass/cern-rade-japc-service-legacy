@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- FESA design document. Empty template -->
-<!-- Last update: 2006-01-19 Tomasz Kokoszka -->
+<!-- FESA design document. Empty template 
+Last update: 2006-01-19 Tomasz Kokoszka  -->
 <equipment-model xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://wwwpsco.cern.ch/private/java/fesa/2.10/xml/FESA_metamodel.xsd">
     <information fwk-version="2.10" name="OFSULHC" version="210" description="Empty template"/>    
     <ownership>
@@ -903,7 +903,7 @@
                             <disabling-alarm alarm-field-name-ref="afOFCDown"/>
                         </server-action-ref>
                         <server-action-ref get-set-type="set" server-action-name-ref="SetCODLatencies">
-                            <partial-setting>allowed</partial-setting>
+                            <partial-setting>allowed</partial-setting> -->
                             <disabling-alarm alarm-field-name-ref="afOFCDown"/>
                         </server-action-ref>
                     </complex>
@@ -1164,7 +1164,7 @@
                         </value-item>
                         <value-item name="singularValueSpectra" multiplexing-criterion="NONE">
                             <description>[get] Diagonal of W matrix for every optics used (absulute values of eigenvalues). Values are ordered from largest to smallest</description>
-                            <array2D type="double">
+                            <array2D type="double"> -->
                                 <custom-constant-dim1 constant-name-ref="N_MAX_OPTICS_BY_PLANES"/>
                                 <custom-constant-dim2 constant-name-ref="N_MAX_CODS_PER_PLANE"/>
                             </array2D>

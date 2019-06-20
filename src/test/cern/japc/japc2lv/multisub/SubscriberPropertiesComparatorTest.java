@@ -19,8 +19,8 @@ import cern.japc.japc2lv.multisub.rdasub.RdaListener;
 import cern.japc.japc2lv.multisub.rdasub.RdaSecureListener;
 import cern.japc.japc2lv.multisub.rdasub.RdaSecureSubscription;
 import cern.japc.japc2lv.multisub.rdasub.RdaSubscription;
-import cern.japc.japc2lv.multisub.rdasub.fesaclassgeneratedsub.FesaSecureSubscription;
-import cern.japc.japc2lv.multisub.rdasub.fesaclassgeneratedsub.LhcOfsuOrbitSubscriberListener;
+//import cern.japc.japc2lv.multisub.rdasub.fesaclassgeneratedsub.FesaSecureSubscription;
+//import cern.japc.japc2lv.multisub.rdasub.fesaclassgeneratedsub.LhcOfsuOrbitSubscriberListener;
 
 /**
  * 
@@ -34,8 +34,8 @@ public class SubscriberPropertiesComparatorTest{
 	@Mock private RdaSubscription rdaSubscriber;
 	@Mock private RdaSecureListener rdaSecureListener;
 	@Mock private RdaSecureSubscription rdaSecureSubscriber;
-	@Mock private LhcOfsuOrbitSubscriberListener fesaSecureListener;
-	@Mock private FesaSecureSubscription fesaSecureSubscriber;
+	//@Mock private LhcOfsuOrbitSubscriberListener fesaSecureListener;
+	//@Mock private FesaSecureSubscription fesaSecureSubscriber;
 	@Mock private BlmListener blmListener;
 	@Mock private BlmSubscription blmSubscriber;
 	
@@ -78,14 +78,14 @@ public class SubscriberPropertiesComparatorTest{
 		Assert.assertEquals(false, actual);
 	}
 	
-	@Test
-	public void checkBelongingToFesaSecureSubscriberListenerTest(){
-		when(fesaSecureListener.getFilterName()).thenReturn("filterName1");
-		when(fesaSecureSubscriber.getFilterName()).thenReturn("filterName2");
-		boolean actual = spc.checkBelongingToFesaSecureSubscriberListener(fesaSecureListener, fesaSecureSubscriber);
-		Assert.assertEquals(false, actual);
-	}
-	
+//	@Test
+//	public void checkBelongingToFesaSecureSubscriberListenerTest(){
+//		when(fesaSecureListener.getFilterName()).thenReturn("filterName1");
+//		when(fesaSecureSubscriber.getFilterName()).thenReturn("filterName2");
+//		boolean actual = spc.checkBelongingToFesaSecureSubscriberListener(fesaSecureListener, fesaSecureSubscriber);
+//		Assert.assertEquals(false, actual);
+//	}
+//	
 	@Test
 	public void checkBelongingToBlmSubscriberListenerTest(){
 		when(blmListener.getUrl()).thenReturn("url1");

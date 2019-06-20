@@ -13,8 +13,8 @@ import cern.japc.japc2lv.multisub.blm.BlmIntegrationTime;
 import cern.japc.japc2lv.multisub.blm.BlmSubscription;
 import cern.japc.japc2lv.multisub.rdasub.RdaSecureSubscription;
 import cern.japc.japc2lv.multisub.rdasub.RdaSubscription;
-import cern.japc.japc2lv.multisub.rdasub.fesaclassgeneratedsub.FesaSecureSubscription;
-import cern.japc.japc2lv.multisub.rdasub.fesaclassgeneratedsub.FesaSubscription;
+//import cern.japc.japc2lv.multisub.rdasub.fesaclassgeneratedsub.FesaSecureSubscription;
+//import cern.japc.japc2lv.multisub.rdasub.fesaclassgeneratedsub.FesaSubscription;
 import cern.rade.datacoding.ContainerType;
 import cern.rade.datacoding.DataContainer;
 import cern.rade.japcnaming.Japc2LvMethod;
@@ -78,27 +78,27 @@ public class SubscriberFactoryTest {
 		assertEquals(sub.getRequiredTokenId(), tokenId);		
 	}
 
-	@Test
-	public void testCreateJapcFesaSecureSubscriber() throws IOException, ParameterException {
-		dataInput.writeString(Japc2LvMethod.PASSWORD.getMethodName(), password);		
-		dataInput.writeInt(Japc2LvMethod.TOKEN_ID.getMethodName(), tokenId);		
-		dataInput.writeString(Japc2LvMethod.FILTER_NAME.getMethodName(), filterName);
-		dataInput.writeString(Japc2LvMethod.FILTER_VALUE.getMethodName(), filterValue);
-		FesaSecureSubscription sub = factory.createJapcFesaSecureSubscriber(dataInput,connectionId);
-		assertEquals(sub.getFilterName(), filterName);		
-		assertEquals(sub.getFilterStrValue(), filterValue);
-		assertEquals(sub.getPassword(), password);
-		assertEquals(sub.getRequiredTokenId(), tokenId);
-	}
-
-	@Test
-	public void testCreateJapcFesaSubscriber() throws IOException, ParameterException {
-		dataInput.writeString(Japc2LvMethod.FILTER_NAME.getMethodName(), filterName);
-		dataInput.writeString(Japc2LvMethod.FILTER_VALUE.getMethodName(), filterValue);
-		FesaSubscription sub = factory.createJapcFesaSubscriber(dataInput);
-		assertEquals(sub.getFilterName(), filterName);
-		assertEquals(sub.getFilterStrValue(), filterValue);
-	}
+//	@Test
+//	public void testCreateJapcFesaSecureSubscriber() throws IOException, ParameterException {
+//		dataInput.writeString(Japc2LvMethod.PASSWORD.getMethodName(), password);		
+//		dataInput.writeInt(Japc2LvMethod.TOKEN_ID.getMethodName(), tokenId);		
+//		dataInput.writeString(Japc2LvMethod.FILTER_NAME.getMethodName(), filterName);
+//		dataInput.writeString(Japc2LvMethod.FILTER_VALUE.getMethodName(), filterValue);
+//		//FesaSecureSubscription sub = factory.createJapcFesaSecureSubscriber(dataInput,connectionId);
+//		assertEquals(sub.getFilterName(), filterName);		
+//		assertEquals(sub.getFilterStrValue(), filterValue);
+//		assertEquals(sub.getPassword(), password);
+//		assertEquals(sub.getRequiredTokenId(), tokenId);
+//	}
+//
+//	@Test
+//	public void testCreateJapcFesaSubscriber() throws IOException, ParameterException {
+//		dataInput.writeString(Japc2LvMethod.FILTER_NAME.getMethodName(), filterName);
+//		dataInput.writeString(Japc2LvMethod.FILTER_VALUE.getMethodName(), filterValue);
+//		FesaSubscription sub = factory.createJapcFesaSubscriber(dataInput);
+//		assertEquals(sub.getFilterName(), filterName);
+//		assertEquals(sub.getFilterStrValue(), filterValue);
+//	}
 
 	@Test
 	public void testCreateBlmSubscriber() throws IOException, ParameterException {

@@ -3,6 +3,9 @@ package cern.japc.japc2lv.multisub.blm;
 import java.sql.Timestamp;
 
 import cern.japc.core.AcquiredParameterValue;
+import cern.japc.core.factory.MapParameterValueFactory;
+import cern.japc.core.factory.SimpleParameterValueFactory;
+import cern.japc.value.MapParameterValue;
 import cern.japc.value.ParameterValue;
 import cern.japc.value.SimpleParameterValue;
 import cern.japc.core.spi.AcquiredParameterValueImpl;
@@ -19,19 +22,19 @@ public class BlmApvFactory
 		if (url.equals(BlmUrl.LOSS_URL.getBlmUrl()))
 		{
 			double[] lossData = BlmDataObtainer.getCompleteLoss(messageValue, integrationTime);
-			spv = ParameterValueFactory.newParameterValue(lossData);
+			spv = SimpleParameterValueFactory.newSimpleParameterValue(lossData);
 			fieldNames[0] = BlmField.LOSS_FIELD_NAME.getBlmfieldName();
 		} 
 		else if (url.equals(BlmUrl.THRESHOLD_URL.getBlmUrl()))
 		{
 			double[] tresholdData = BlmDataObtainer.getTreshold(messageValue, integrationTime);
-			spv = ParameterValueFactory.newParameterValue(tresholdData);
+			spv = SimpleParameterValueFactory.newSimpleParameterValue(tresholdData);
 			fieldNames[0] = BlmField.THRESHOLD_FIELD_NAME.getBlmfieldName();
 		}
 		else if (url.equals(BlmUrl.EXPERT_NAMES_URL.getBlmUrl()))
 		{
 			String[] expertNames = BlmDataObtainer.getExpertNames(messageValue);
-			spv = ParameterValueFactory.newParameterValue(expertNames);
+			spv = SimpleParameterValueFactory.newSimpleParameterValue(expertNames);
 			fieldNames[0] = BlmField.EXPERT_NAMES_FIELD_NAME.getBlmfieldName();
 		}
 		else
@@ -41,11 +44,11 @@ public class BlmApvFactory
 		long blmLongTimestamp = messageValue.getTimestamp();
 		Timestamp blmTimestamp = new Timestamp(blmLongTimestamp);
 		String blmStrTimestamp = blmTimestamp.toString();
-		SimpleParameterValue spvBlmTimestamp = ParameterValueFactory.newParameterValue(blmStrTimestamp);
+		SimpleParameterValue spvBlmTimestamp = SimpleParameterValueFactory.newSimpleParameterValue(blmStrTimestamp);
 		sps[0] = spv;
 		sps[1] = spvBlmTimestamp;
 		fieldNames[1] = BlmField.BLM_TIMESTAMP_FIELD_NAME.getBlmfieldName();
-		ParameterValue pv = ParameterValueFactory.newParameterValue(fieldNames,	sps);
+		ParameterValue pv = MapParameterValueFactory.newMapParameterValue(fieldNames,	sps);
 		AcquiredParameterValueImpl apv = new AcquiredParameterValueImpl(BlmUrl.BLM_URL.getBlmUrl(), pv);
 		return apv;
 	}
@@ -60,28 +63,28 @@ public class BlmApvFactory
 	{
 		SimpleParameterValue[] sps = new SimpleParameterValue[5];
 
-		SimpleParameterValue coldMagnetsParamValue = ParameterValueFactory.newParameterValue(lossGraph.getColdMagnets());
+		SimpleParameterValue coldMagnetsParamValue = SimpleParameterValueFactory.newSimpleParameterValue(lossGraph.getColdMagnets());
 		sps[0] = coldMagnetsParamValue;
 
-		SimpleParameterValue warmMagnetsParamValue = ParameterValueFactory.newParameterValue(lossGraph.getWarmMagnets());
+		SimpleParameterValue warmMagnetsParamValue = SimpleParameterValueFactory.newSimpleParameterValue(lossGraph.getWarmMagnets());
 		sps[1] = warmMagnetsParamValue;
 
-		SimpleParameterValue yellowParamValue = ParameterValueFactory.newParameterValue(lossGraph.getYellow());
+		SimpleParameterValue yellowParamValue = SimpleParameterValueFactory.newSimpleParameterValue(lossGraph.getYellow());
 		sps[2] = yellowParamValue;
 
-		SimpleParameterValue redParamValue = ParameterValueFactory.newParameterValue(lossGraph.getRed());
+		SimpleParameterValue redParamValue = SimpleParameterValueFactory.newSimpleParameterValue(lossGraph.getRed());
 		sps[3] = redParamValue;
 
 		Timestamp timestmp = new Timestamp(blmTimestamp);
 		String blmStrTimestamp = timestmp.toString();
-		SimpleParameterValue blmTimestampParamValue = ParameterValueFactory.newParameterValue(blmStrTimestamp);
+		SimpleParameterValue blmTimestampParamValue = SimpleParameterValueFactory.newSimpleParameterValue(blmStrTimestamp);
 		sps[4] = blmTimestampParamValue;
 
 		String[] fieldsNames = { LossGraph.COLD_MAGNETS_PART_NAME,
 				LossGraph.WARM_MAGNETS_PART_NAME, LossGraph.YELLOW_PART_NAME,
 				LossGraph.RED_PART_NAME, BlmField.BLM_TIMESTAMP_FIELD_NAME.getBlmfieldName()};
 		
-		ParameterValue pv = ParameterValueFactory.newParameterValue(fieldsNames, sps);
+		ParameterValue pv = MapParameterValueFactory.newMapParameterValue(fieldsNames, sps);
 		AcquiredParameterValueImpl apv = new AcquiredParameterValueImpl(BlmUrl.BLM_URL.getBlmUrl(), pv);
 		return apv;
 	}
@@ -91,17 +94,17 @@ public class BlmApvFactory
 
 		SimpleParameterValue[] sps = new SimpleParameterValue[3];
 
-		SimpleParameterValue lossParamValue = ParameterValueFactory.newParameterValue(lossArray);
+		SimpleParameterValue lossParamValue = SimpleParameterValueFactory.newSimpleParameterValue(lossArray);
 		sps[0] = lossParamValue;
-		SimpleParameterValue tresholdParamValue = ParameterValueFactory.newParameterValue(tresholdArray);
+		SimpleParameterValue tresholdParamValue = SimpleParameterValueFactory.newSimpleParameterValue(tresholdArray);
 		sps[1] = tresholdParamValue;
 
 		Timestamp blmTimest = new Timestamp(blmTimestamp);
 		String blmStrTimestamp = blmTimest.toString();
-		SimpleParameterValue blmTimestampParamValue = ParameterValueFactory.newParameterValue(blmStrTimestamp);
+		SimpleParameterValue blmTimestampParamValue = SimpleParameterValueFactory.newSimpleParameterValue(blmStrTimestamp);
 		sps[2] = blmTimestampParamValue;
 
-		ParameterValue pv = ParameterValueFactory.newParameterValue(fieldsNames, sps);
+		ParameterValue pv = MapParameterValueFactory.newMapParameterValue(fieldsNames, sps);
 		AcquiredParameterValueImpl apv = new AcquiredParameterValueImpl(BlmUrl.BLM_URL.getBlmUrl(), pv);
 		return apv;
 	}

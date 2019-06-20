@@ -6,6 +6,7 @@ import cern.japc.core.ParameterException;
 import cern.japc.core.Selector;
 import cern.japc.core.factory.ParameterFactory;
 import cern.japc.core.factory.SelectorFactory;
+import cern.japc.core.factory.SimpleParameterValueFactory;
 
 public class RdaSet
 {
@@ -19,7 +20,7 @@ public class RdaSet
         p = ParameterFactory.newInstance().newParameter(url);
         sl = SelectorFactory.newSelector(selector);
         AcquiredParameterValue apv;
-        p.setValue(sl, ParameterValueFactory.newParameterValue(2.55));
+        p.setValue(sl, SimpleParameterValueFactory.newSimpleParameterValue(2.55));
         apv = p.getValue(sl);
        
 //        System.out.println(apv);

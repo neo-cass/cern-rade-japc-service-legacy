@@ -1,9 +1,14 @@
 package cern.tgm;
 
-import cern.configdb.codir.BadConnectionException;
-import cern.configdb.codir.BadQueryException;
-import cern.configdb.codir.ControlDevice;
-import cern.configdb.codir.NoSuchDataException;
+import java.util.List;
+import java.util.stream.Collectors;
+
+import cern.accsoft.ccs.ccda.client.core.CcdaClient;
+import cern.accsoft.ccs.ccda.client.core.exception.CcdaClientException;
+import cern.accsoft.ccs.ccda.client.core.search.SearchBuilder;
+import cern.accsoft.ccs.ccda.client.device.DeviceService;
+import cern.accsoft.ccs.ccda.client.model.device.Device;
+
 
 public class DirserviceInfo
 {
@@ -15,32 +20,30 @@ public class DirserviceInfo
 	 *            a class name is used for getting all corresponding device
 	 *            names
 	 * @return the device names
-	 * @throws NoSuchDataException
-	 * @throws BadConnectionException
-	 * @throws BadQueryException
+	 * @throws Exception
 	 */
-	public static String[] getDeviceNames(String className, String deviceName)
-			throws NoSuchDataException, BadConnectionException,	BadQueryException 
+	public static String[] getDeviceNames(String className, String deviceName) throws Exception
 	{
 		String querry = "classname like '" + className
 				+ "' and devicename like '" + deviceName + "'";
 		String order = "devicename";
 		String[] deviceNames = null;
+		List<String> deviceNamesList = null;
+		DeviceService deviceService =  CcdaClient.newInstance().getService(DeviceService.class);
 		try
 		{
-			deviceNames = ControlDevice.getDeviceNames(querry, order);
+		    List<Device> devices = deviceService.search(querry);
+		    deviceNamesList = devices.stream().map(Device::getName).distinct().filter(value -> value != null).sorted().collect(Collectors.toList());
+		    
+		    for(int i = 0; i < deviceNamesList.size(); i++) {
+		        deviceNames[i] = deviceNamesList.get(i).toString();
+		    }
+		    
+		    //deviceNames = ControlDevice.getDeviceNames(querry, order);
 		} 
-		catch (NoSuchDataException e)
+		catch (CcdaClientException e)
 		{
-			throw new NoSuchDataException("the array of Device Name coudn't be obtained");
-		}
-		catch (BadConnectionException e) 
-		{
-			throw new BadConnectionException("the array of Device Name coudn't be obtained");
-		}
-		catch (BadQueryException e) 
-		{
-			throw new BadQueryException("the array of Device Name coudn't be obtained");
+			throw new Exception(e.toString());
 		}
 		return deviceNames;
 	}
@@ -54,12 +57,15 @@ public class DirserviceInfo
 	 */
 	public String getTimingSystem(String deviceName)
 	{
+	    DeviceService deviceService =  CcdaClient.newInstance().getService(DeviceService.class);
+
 		try
 		{
-			ControlDevice controlDevice = ControlDevice.getControlDevice(deviceName);
-			return controlDevice.getTimingSystem();
+		    Device controlDevice = deviceService.findByName(deviceName);
+			// ControlDevice controlDevice = ControlDevice.getControlDevice(deviceName);
+		    return controlDevice.getTimingDomain();
 		} 
-		catch (BadConnectionException e)
+		catch (Exception e)
 		{
 			e.printStackTrace();
 			return null;
@@ -68,7 +74,8 @@ public class DirserviceInfo
 
 	public static void main(String[] args)
 	{
-		DirserviceInfo info = new DirserviceInfo();
+	       
+		 DirserviceInfo info = new DirserviceInfo();
 
 		int value = 1;
 		switch (value)
@@ -83,15 +90,7 @@ public class DirserviceInfo
 //    					System.out.println(names[i]);
 //    				}
     			} 
-    			catch (NoSuchDataException e) 
-    			{
-    				e.printStackTrace();
-    			}
-    			catch (BadConnectionException e)
-    			{
-    				e.printStackTrace();
-    			} 
-    			catch (BadQueryException e) 
+    			catch (Exception e) 
     			{
     				e.printStackTrace();
     			}

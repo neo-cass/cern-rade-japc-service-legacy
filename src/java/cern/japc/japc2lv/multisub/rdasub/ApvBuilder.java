@@ -5,6 +5,7 @@ import cern.japc.value.ParameterValue;
 import cern.japc.core.Selector;
 import cern.japc.value.SimpleParameterValue;
 import cern.japc.core.ValueHeader;
+import cern.japc.core.factory.MapParameterValueFactory;
 import cern.japc.core.factory.SelectorFactory;
 import cern.japc.core.factory.SimpleParameterValueFactory;
 import cern.japc.core.spi.AcquiredParameterValueImpl;
@@ -30,7 +31,7 @@ public class ApvBuilder<T> {
 				.newSimpleParameterValue(value);
 		fieldNames[0] = fieldName;
 		sps[0] = spv;
-		ParameterValue pv = ParameterValueFactory.newParameterValue(fieldNames,
+		ParameterValue pv = MapParameterValueFactory.newMapParameterValue(fieldNames,
 				sps);
 		AcquiredParameterValueImpl apv = new AcquiredParameterValueImpl(url, pv);
 		Selector sl = SelectorFactory.newSelector(selector); 

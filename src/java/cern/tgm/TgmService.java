@@ -139,7 +139,10 @@ public class TgmService extends HttpServlet {
 		{
 			e.printStackTrace();
 			ExceptionSender.sendErrorMessage(os, e);
-		} 
+		} catch (Exception e) {
+            // TODO Auto-generated catch block
+            e.printStackTrace();
+        } 
 		finally
 		{
 		    if(is != null) 

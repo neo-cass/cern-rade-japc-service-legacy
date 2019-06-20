@@ -223,18 +223,18 @@ public class Java2LvCaller
                 lvClient = subscriptionManager.startSubscription(subscription);
                 break;
             } 
-            case INIT_SECURE_FILTERING_SUB: 
-            {
-                subscription = subscriberFactory.createJapcFesaSecureSubscriber(dataInput,connectionId);
-                lvClient = subscriptionManager.startSubscription(subscription);
-                break;
-            } 
-            case INIT_SECURE_FILTERING_SUB_BY_LOCATION:
-            {
-                subscription = subscriberFactory.createJapcFesaSecureByLocationSubscriber(dataInput,connectionId);
-                lvClient = subscriptionManager.startSubscription(subscription);        
-                break;
-            }
+//            case INIT_SECURE_FILTERING_SUB: 
+//            {
+//                subscription = subscriberFactory.createJapcFesaSecureSubscriber(dataInput,connectionId);
+//                lvClient = subscriptionManager.startSubscription(subscription);
+//                break;
+//            } 
+//            case INIT_SECURE_FILTERING_SUB_BY_LOCATION:
+//            {
+//                subscription = subscriberFactory.createJapcFesaSecureByLocationSubscriber(dataInput,connectionId);
+//                lvClient = subscriptionManager.startSubscription(subscription);        
+//                break;
+//            }
             default :
             {
                 throw new IllegalArgumentException("Subscription method = " + methodName + " undefined for RIO service");

@@ -7,8 +7,8 @@ import cern.japc.japc2lv.multisub.rdasub.RdaListener;
 import cern.japc.japc2lv.multisub.rdasub.RdaSecureListener;
 import cern.japc.japc2lv.multisub.rdasub.RdaSecureSubscription;
 import cern.japc.japc2lv.multisub.rdasub.RdaSubscription;
-import cern.japc.japc2lv.multisub.rdasub.fesaclassgeneratedsub.FesaListenerFactory;
-import cern.japc.japc2lv.multisub.rdasub.fesaclassgeneratedsub.FesaSecureSubscription;
+//import cern.japc.japc2lv.multisub.rdasub.fesaclassgeneratedsub.FesaListenerFactory;
+//import cern.japc.japc2lv.multisub.rdasub.fesaclassgeneratedsub.FesaSecureSubscription;
 
 /**
  * Creates data listener for subscription
@@ -17,16 +17,16 @@ import cern.japc.japc2lv.multisub.rdasub.fesaclassgeneratedsub.FesaSecureSubscri
 public class DataListenerFactory
 {
 	protected SubscriberPropertiesComparable propertiesComparator;
-	protected FesaListenerFactory fesaListenerFactory;
+	//protected FesaListenerFactory fesaListenerFactory;
 
 	/**
 	 * Factory for fesa listener
 	 * @param fesaListenerFactory
 	 */
-	public void setFesaListenerFactory(FesaListenerFactory fesaListenerFactory)
-	{
-		this.fesaListenerFactory = fesaListenerFactory;
-	}
+//	public void setFesaListenerFactory(FesaListenerFactory fesaListenerFactory)
+//	{
+//		this.fesaListenerFactory = fesaListenerFactory;
+//	}
 
 	/**
 	 * Properties comparator for subscription
@@ -77,11 +77,11 @@ public class DataListenerFactory
 			RdaSecureSubscription sub = (RdaSecureSubscription)subscription;
 			return getSecureDataListener(sub);
 		}
-		else if (subscriberClass.equals(FesaSecureSubscription.class))
-		{
-			FesaSecureSubscription fesaSecureSubscriber = (FesaSecureSubscription) subscription;
-			return fesaListenerFactory.createFesaListener(fesaSecureSubscriber, propertiesComparator);
-		}
+//		else if (subscriberClass.equals(FesaSecureSubscription.class))
+//		{
+//			FesaSecureSubscription fesaSecureSubscriber = (FesaSecureSubscription) subscription;
+//			return fesaListenerFactory.createFesaListener(fesaSecureSubscriber, propertiesComparator);
+//		}
 		else if (subscriberClass.equals(BlmSubscription.class))
 		{
 			BlmSubscription blmSubscriber = (BlmSubscription) subscription;

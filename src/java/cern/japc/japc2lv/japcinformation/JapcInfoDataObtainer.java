@@ -1,14 +1,19 @@
 package cern.japc.japc2lv.japcinformation;
 
 import java.util.ArrayList;
+import java.util.List;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import cern.accsoft.ccs.ccda.client.core.CcdaClient;
+import cern.accsoft.ccs.ccda.client.device.DeviceClassService;
+import cern.accsoft.ccs.ccda.client.device.DeviceService;
+import cern.accsoft.ccs.ccda.client.model.device.Device;
+import cern.accsoft.ccs.ccda.client.model.device.DeviceClass;
+import cern.accsoft.ccs.ccda.client.model.device.DeviceClassInfo;
+import cern.accsoft.ccs.ccda.client.model.device.DeviceClassProperty;
 import cern.accsoft.timing.tgm.TgmException;
-import cern.configdb.codir.BadConnectionException;
-import cern.configdb.codir.ControlDevice;
-import cern.configdb.codir.NoSuchDataException;
 import cern.japc.core.DeviceDescriptor;
 import cern.japc.ext.tgm.TgmUtil;
 import cern.japc.core.factory.ParameterFactory;
@@ -32,14 +37,22 @@ public class JapcInfoDataObtainer
      * @throws NoSuchDataException
      */
 	public String[] readDevicePopertyNames(String deviceName)
-			throws BadConnectionException, NoSuchDataException
+			throws Exception
 	{
-		ControlDevice device;
-		//ControlDevice deviceFinal = ControlDeviceService.getControlDevice(deviceName);
-//		String[] finalnames = ControlDeviceService.getDevicePropertyNames(deviceFinal.getImplementation(),deviceName,deviceFinal.getDeviceClassVersionString() );
-		device = ControlDevice.getControlDevice(deviceName);
-		String[] names;
-		names = device.getDevicePropertyNames();
+	    // maybe
+	    DeviceClassService deviceClassService = CcdaClient.newInstance().getService(DeviceClassService.class);
+	    DeviceClass deviceClass = deviceClassService.findByNameAndVersion(deviceName,"0");
+	    
+	    List<DeviceClassProperty> propcs;
+	    propcs = deviceClass.getDeviceClassProperties();
+	    // You can directly access its device class properties
+
+	    String [] names = new String[propcs.size()];
+	    
+	    for (int k = 0; k < propcs.size(); k++)
+	    {
+	        names[k] = propcs.get(k).toString();
+	    }
 
 		String[] devisePropertyNamesArr = new String[names.length];
 		for (int i = 0; i < devisePropertyNamesArr.length; i++) 
