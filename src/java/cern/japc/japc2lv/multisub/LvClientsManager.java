@@ -4,10 +4,8 @@ import java.util.concurrent.ConcurrentLinkedQueue;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.BeanFactory;
-import org.springframework.beans.factory.access.BeanFactoryLocator;
-import org.springframework.beans.factory.access.BeanFactoryReference;
-import org.springframework.beans.factory.access.SingletonBeanFactoryLocator;
+import org.springframework.context.ApplicationContext;
+import org.springframework.context.support.ClassPathXmlApplicationContext;
 import org.springframework.jmx.export.annotation.ManagedAttribute;
 import org.springframework.jmx.export.annotation.ManagedResource;
 
@@ -102,13 +100,10 @@ public class LvClientsManager
 	private LvClient createLvClient(String clientMachineName) 
 	{
 
-        BeanFactoryLocator bfl = SingletonBeanFactoryLocator.getInstance("cern/all-spring.xml");
-        BeanFactoryReference bfr = bfl.useBeanFactory("cern.myapp");
-        BeanFactory beanFactory = bfr.getFactory();
-        
+	    ApplicationContext ctx = new ClassPathXmlApplicationContext("cern/japc-app.xml");
 		ConcurrentLinkedQueue<Subscription> subscribers = new ConcurrentLinkedQueue<Subscription>();
 		ConcurrentLinkedQueue<Integer> spareIds = new ConcurrentLinkedQueue<Integer>();
-		DataToSendWriter dataToSendWriter = (DataToSendWriter)beanFactory.getBean("dataToSendWriter");
+		DataToSendWriter dataToSendWriter = (DataToSendWriter)ctx.getBean("dataToSendWriter");
 		Sender sender = new Sender(subscribers, dataToSendWriter);
 		
 		Notifier notifier = new Notifier(subscribers);

@@ -14,10 +14,8 @@ import javax.servlet.http.HttpServlet;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.BeanFactory;
-import org.springframework.beans.factory.access.BeanFactoryLocator;
-import org.springframework.beans.factory.access.BeanFactoryReference;
-import org.springframework.beans.factory.access.SingletonBeanFactoryLocator;
+import org.springframework.context.ApplicationContext;
+import org.springframework.context.support.ClassPathXmlApplicationContext;
 
 import cern.rade.datacoding.ContainerType;
 import cern.rade.datacoding.DataContainer;
@@ -51,11 +49,8 @@ public class RbacService extends HttpServlet
 	        throws ServletException
 	{
 		// spring config
-		BeanFactoryLocator bfl = SingletonBeanFactoryLocator.getInstance("cern/all-spring.xml");
-		BeanFactoryReference bfr = bfl.useBeanFactory("cern.myapp");
-		BeanFactory beanFactory = bfr.getFactory();
-
-		rbacCaller = (RbacCaller) beanFactory.getBean("rbacCallerBean");
+	    ApplicationContext ctx = new ClassPathXmlApplicationContext("cern/japc-app.xml");
+		rbacCaller = (RbacCaller) ctx.getBean("rbacCallerBean");
 
 		LOGGER.info("[RBACK SERVICE] Starting expired token checker");
 		ExpiredTokenChekingThread tokenChekingThread = new ExpiredTokenChekingThread();

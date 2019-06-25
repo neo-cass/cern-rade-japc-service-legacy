@@ -14,9 +14,6 @@ import org.apache.log4j.PropertyConfigurator;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.BeanFactory;
-import org.springframework.beans.factory.access.BeanFactoryLocator;
-import org.springframework.beans.factory.access.BeanFactoryReference;
-import org.springframework.beans.factory.access.SingletonBeanFactoryLocator;
 import cern.japc.core.ParameterException;
 import cern.japc.japc2lv.multisub.SubscriberTimeoutChecker;
 import cern.japc.japc2lv.multisub.SubscriptionManager;
@@ -28,7 +25,8 @@ import cern.rade.datacoding.encoderdecoder.DataContainerEncoder;
 import cern.rade.japcnaming.Japc2LvMethod;
 import cern.rade.logging.ContainerLoggingWrapper;
 import cern.servicetools.ExceptionSender;
-
+import org.springframework.context.ApplicationContext;
+import org.springframework.context.support.ClassPathXmlApplicationContext;
 
 
 
@@ -133,15 +131,21 @@ public class JapcService extends HttpServlet
         LOGGER.info("Japcservice initialization");
 
         // Loading Spring configuration
-        BeanFactoryLocator bfl = SingletonBeanFactoryLocator.getInstance("cern/all-spring.xml");
-        BeanFactoryReference bfr = bfl.useBeanFactory("cern.myapp");
-        BeanFactory beanFactory = bfr.getFactory();
+        ApplicationContext ctx = new ClassPathXmlApplicationContext("cern/japc-app.xml");
 
-        java2LvCaller = (Java2LvCaller) beanFactory.getBean("java2LvCallerBean");
+        // BeanFactoryLocator bfl = SingletonBeanFactoryLocator.getInstance("cern/all-spring.xml");
+        LOGGER.info("All spring");
+
+        // BeanFactoryReference bfr = bfl.useBeanFactory("cern.myapp");
+        LOGGER.info("cern my app");
+
+
+        LOGGER.info("bean done");
+        java2LvCaller = (Java2LvCaller) ctx.getBean("java2LvCallerBean");
         SubscriptionManager subcriptionManager = initSubcriptionManager(java2LvCaller);
         startSubscriberCheckerThred(subcriptionManager);
 
-        blmExpertModelManager = (BlmExpertModelManager) beanFactory.getBean("blmManagerBean");
+        blmExpertModelManager = (BlmExpertModelManager) ctx.getBean("blmManagerBean");
 
         // Reading BLM data from file
         if (blmExpertModelManager.isNeedGenerateBML())

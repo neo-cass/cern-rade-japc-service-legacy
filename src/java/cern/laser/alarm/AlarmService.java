@@ -13,10 +13,9 @@ import javax.servlet.http.HttpServletResponse;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.BeanFactory;
-import org.springframework.beans.factory.access.BeanFactoryLocator;
-import org.springframework.beans.factory.access.BeanFactoryReference;
-import org.springframework.beans.factory.access.SingletonBeanFactoryLocator;
+import org.springframework.context.ApplicationContext;
+import org.springframework.context.support.ClassPathXmlApplicationContext;
+
 import cern.japc.core.ParameterException;
 import cern.rade.datacoding.DataContainer;
 import cern.rade.datacoding.encoderdecoder.DataContainerDecoder;
@@ -44,10 +43,8 @@ public class AlarmService extends HttpServlet
 	@Override
 	public void init() throws ServletException
 	{
-		BeanFactoryLocator bfl = SingletonBeanFactoryLocator.getInstance("cern/all-spring.xml");
-		BeanFactoryReference bfr = bfl.useBeanFactory("cern.myapp");
-		BeanFactory beanFactory = bfr.getFactory();
-		alarmCaller = (AlarmCaller) beanFactory.getBean("alarmCallerBean");
+	    ApplicationContext ctx = new ClassPathXmlApplicationContext("cern/japc-app.xml");
+		alarmCaller = (AlarmCaller) ctx.getBean("alarmCallerBean");
 	}
 
 /**

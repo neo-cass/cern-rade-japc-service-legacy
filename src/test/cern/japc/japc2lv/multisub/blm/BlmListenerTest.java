@@ -1,4 +1,4 @@
-package cern.japc.japc2lv.multisub.blm;
+/*package cern.japc.japc2lv.multisub.blm;
 
 import static org.junit.Assert.*;
 import static org.mockito.Mockito.when;
@@ -140,23 +140,23 @@ public class BlmListenerTest {
 
 
     
-    /**
-     * Test for seeing that if it is not possible to get the messageReader the IllegalArgumentException 
-     * will be throw
-     * @throws ParameterException 
-     */
-    @Test 
-    public void activateTest() throws ParameterException {
-        blmListener.activate();         
-        int numberListeners = blmListener.messageReader.getListeners().size();
-        assertEquals(1, numberListeners);
-    }
+//    /**
+//     * Test for seeing that if it is not possible to get the messageReader the IllegalArgumentException 
+//     * will be throw
+//     * @throws ParameterException 
+//     */
+//    @Test 
+//    public void activateTest() throws ParameterException {
+//        blmListener.activate();         
+//        int numberListeners = blmListener.messageReader.getListeners().size();
+//        assertEquals(1, numberListeners);
+/*//    }
 
-    /**
+    *//**
      * Test if there the blmListener is deactivate after it is activated everything is going fine
      * and the number of listener will be 0
      * @throws ParameterException
-     */
+     *//*
     @Test
     public void diactivateTest() throws ParameterException {
     
@@ -166,10 +166,10 @@ public class BlmListenerTest {
         assertEquals(0, numberListeners2);
     }
     
-    /**
+    *//**
      * Test that if the blmListener is deactivate without an activation before it will fail because
      * the messageReader is not initialized. 
-     */
+     *//*
     @Test (expected = NullPointerException.class)
     public void diactivateNullPointerExceptionExpectTest() { 
         blmListener.diactivate();
@@ -211,4 +211,4 @@ public class BlmListenerTest {
         assertTrue(blmString.contains(blmListener.getIntegrationTime().toString()));
     }
 
-}
+}*/

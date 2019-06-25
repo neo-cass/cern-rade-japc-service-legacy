@@ -31,14 +31,16 @@
 			<dep product="fesa-japc-core" version="PRO"/>
 			<dep product="japc-ext-dirservice" version="PRO"/>
 			<dep product="japc-value" version="PRO"/>
-			<dep product="lhc-concentration-blm-client" version="PRO" />
+			<dep product="lhc-concentration-blm-client" version="PRO"/>
 			<dep product="lhc-concentration-client" version="PRO"/>
+			<dep product="lhc-concentration-server" version="PRO"/>
+			
 			<dep product="jta" version="PRO" />		
-			<dep product="spring-aop" version="4.3.4.RELEASE" />
-			<dep product="spring-context" version="4.3.4.RELEASE" />
-			<dep product="spring-beans" version="4.3.4.RELEASE" />
-			<dep product="spring-aspects" version="4.3.4.RELEASE" />
-			<dep product="spring-webmvc" version="4.3.4.RELEASE" />
+			<dep product="spring-aop" version="5.1.2.RELEASE" />
+			<dep product="spring-context" version="5.1.2.RELEASE" />
+			<dep product="spring-beans" version="5.1.2.RELEASE" />
+			<dep product="spring-aspects" version="5.1.2.RELEASE" />
+			<dep product="spring-webmvc" version="5.1.2.RELEASE" />
 			<dep product="commons-logging" version="PRO" />
 			<dep product="ojdbc6" version="11.2.0.3" />
 			<dep product="orai18n" version="PRO" />

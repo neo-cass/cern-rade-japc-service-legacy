@@ -3,13 +3,15 @@
 	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
 	xmlns:context="http://www.springframework.org/schema/context"
 	xmlns:aop="http://www.springframework.org/schema/aop"
+	xmlns:util="http://www.springframework.org/schema/util"
 	xsi:schemaLocation="http://www.springframework.org/schema/beans	
 		http://www.springframework.org/schema/beans/spring-beans.xsd
 		http://www.springframework.org/schema/context
         http://www.springframework.org/schema/context/spring-context.xsd
 		http://www.springframework.org/schema/aop 
-		http://www.springframework.org/schema/aop/spring-aop.xsd">
-	
+		http://www.springframework.org/schema/aop/spring-aop.xsd
+        http://www.springframework.org/schema/util
+        http://www.springframework.org/schema/util/spring-util.xsd">
 	<!-- Auto scan spring components -->
 	<context:component-scan base-package="cern"/>
 	
@@ -19,13 +21,13 @@
 
 	<bean id="dataListenerFactoryBean" class="cern.japc.japc2lv.multisub.DataListenerFactory">
 		<property name="propertiesComparator" ref="propertiesComparatorBean" />
-		<property name="fesaListenerFactory" ref="fesaListenerFactoryBean" />
+		<!-- <property name="fesaListenerFactory" ref="fesaListenerFactoryBean" /> -->
 	</bean>
 	
 	<bean id="propertiesComparatorBean"
 		class="cern.japc.japc2lv.multisub.SubscriberPropertiesComparator" />
-	<bean id="fesaListenerFactoryBean"
-		class="cern.japc.japc2lv.multisub.rdasub.fesaclassgeneratedsub.FesaListenerFactory" />
+<!-- 	<bean id="fesaListenerFactoryBean" -->
+<!-- 		class="cern.japc.japc2lv.multisub.rdasub.fesaclassgeneratedsub.FesaListenerFactory" /> -->
 
 	<bean id="listenersManagerBean" class="cern.japc.japc2lv.multisub.ListenersManager">
 		<property name="japcListeners" ref="concurrentQueueBean" />
@@ -82,7 +84,9 @@
 		<property name="autodetect" value="true" />
 		<property name="namingStrategy" ref="namingStrategy" />
 		<property name="assembler" ref="assembler" />
-		<property name="registrationBehaviorName" value="REGISTRATION_REPLACE_EXISTING" />
+		<property name="registrationPolicy">
+			<util:constant static-field="org.springframework.jmx.support.RegistrationPolicy.REPLACE_EXISTING"/>
+		</property>
 	</bean>
 	
 	<bean id="attributeSource"
