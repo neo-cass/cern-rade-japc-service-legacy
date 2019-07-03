@@ -2,10 +2,6 @@ package cern.util.japcrda;
 
 import javax.security.auth.login.LoginException;
 
-import cern.accsoft.security.rba.RBAToken;
-import cern.accsoft.security.rba.login.DefaultCallbackHandler;
-import cern.accsoft.security.rba.login.LoginPolicy;
-import cern.accsoft.security.rba.login.RBALoginContext;
 import cern.japc.core.AcquiredParameterValue;
 import cern.japc.core.Parameter;
 import cern.japc.core.ParameterException;
@@ -15,7 +11,13 @@ import cern.japc.core.SubscriptionConfigurator;
 import cern.japc.core.SubscriptionHandle;
 import cern.japc.core.factory.ParameterFactory;
 import cern.japc.core.factory.SelectorFactory;
-import cern.rba.util.holder.MiddleTierRBATokenHolder;
+import cern.rbac.client.authentication.AuthenticationClient;
+import cern.rbac.client.authentication.AuthenticationException;
+import cern.rbac.client.impl.DefaultCallbackHandler;
+import cern.rbac.client.impl.authentication.RbaLoginContext;
+import cern.rbac.common.RbaToken;
+import cern.rbac.common.authentication.LoginPolicy;
+import cern.rbac.util.holder.MiddleTierRbaTokenHolder;
 
 public class JapcRbacSub implements ParameterValueListener
 {
@@ -29,14 +31,14 @@ public class JapcRbacSub implements ParameterValueListener
 
 		DefaultCallbackHandler callbackHandler = new DefaultCallbackHandler(
 				"LHCDASHBOARD", "pma", "Topol1n0".toCharArray());
-		RBALoginContext ctx;
+		RbaLoginContext ctx;
 		try 
 		{
-			ctx = new RBALoginContext(LoginPolicy.EXPLICIT, callbackHandler);
-			ctx.login();
-			RBAToken token = ctx.getRBASubject().getAppToken();
-
-			MiddleTierRBATokenHolder.set(token);
+		    AuthenticationClient client = AuthenticationClient.create();
+		    RbaToken token = client.loginExplicit("pma", "Posmorana2019.");
+		    
+		    
+			MiddleTierRbaTokenHolder.set(token);
 			SubscriptionHandle sh = null;
 
 			JapcRbacSub japcRbacSubTest = new JapcRbacSub();
@@ -47,17 +49,16 @@ public class JapcRbacSub implements ParameterValueListener
 			sh.startMonitoring();
 
 		} 
-		catch (LoginException e1)
-		{
-			e1.printStackTrace();
-		}
 		catch (ParameterException e) 
 		{
 			e.printStackTrace();
-		} 
+		} catch (AuthenticationException e) {
+            // TODO Auto-generated catch block
+            e.printStackTrace();
+        } 
 		finally 
 		{
-			MiddleTierRBATokenHolder.clear();
+			MiddleTierRbaTokenHolder.clear();
 		}
 	}
 

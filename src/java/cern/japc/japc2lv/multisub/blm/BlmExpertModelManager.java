@@ -227,25 +227,29 @@ public class BlmExpertModelManager implements MessageListener
 			if (messageReader == null) 
 			{
 				Throwable error = ServiceLocator.getProblem();
-				System.err.println("Error in BLM Concentration creation: " + error);
-			}
+					System.err.println("Error in BLM Concentration creation: " + error);
+				}
 			else
 			{
 				messageReader.addListener(this);
 				synchronized (expertNames) 
 				{
 					expertNames.wait(expertNamesRecivierTimeout);
+					// expertNames.add("Ble22");
 					messageReader.removeListener(this);
 				}
 			}
 		}
 		finally
 		{
+		    System.out.println('1');
 			if (messageReader != null) 
 			{
 				messageReader.stop();
 			}
 		}
+		System.out.println(expertNames.size());
+		
 		return expertNames;
 	}
 

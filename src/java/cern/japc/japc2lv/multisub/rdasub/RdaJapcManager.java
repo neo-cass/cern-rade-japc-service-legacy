@@ -11,6 +11,7 @@ import cern.rbac.RbacService;
 import cern.rbac.RbacUser;
 import cern.rbac.RbacUserManager;
 import cern.rbac.Token;
+import cern.rbac.util.holder.MiddleTierRbaTokenHolder;
 import cern.servicetools.ExceptionSender;
 import cern.japc.core.Parameter;
 import cern.japc.core.ParameterCharacteristics;
@@ -21,8 +22,6 @@ import cern.japc.core.SubscriptionHandle;
 import cern.japc.core.factory.ParameterCharacteristicsFactory;
 import cern.japc.core.factory.ParameterFactory;
 import cern.japc.core.factory.SelectorFactory;
-import cern.rba.util.holder.MiddleTierRBATokenHolder;
-import cern.rba.util.login.RbaAuthenticator;
 import cern.japc.core.spi.arraycall.ParameterArrayCallerManager;
 
 public class RdaJapcManager
@@ -56,11 +55,12 @@ public class RdaJapcManager
 			throws ParameterException 
 	{
 	    
-	   
+	    System.out.println("start sub"); 
 		String url = subscriber.getUrl();
 		String selector = subscriber.getSelector();
 		Mode mode = subscriber.getMode();
 
+		 System.out.println(url+ selector + mode.toString());
 		Parameter p = ParameterFactory.newInstance().newParameter(url);
 
 		Selector sl = SelectorFactory.newSelector(selector);
@@ -113,12 +113,13 @@ public class RdaJapcManager
 			throws ParameterException
 	{
 
+	    System.out.println("start secure subscribe");
 		String userName = subscriber.getUserName();
 		String password = subscriber.getPassword();
+		 System.out.println(password + userName);
 		int requiredTokenId = subscriber.getRequiredTokenId();
+		 System.out.println(requiredTokenId);
 		
-		
-        
         
         
         
@@ -131,11 +132,13 @@ public class RdaJapcManager
         
 		Token token = RbacUserManager.getRequredToken(userName, password,requiredTokenId, RbacService.getRbacUserList());
         
-
-		MiddleTierRBATokenHolder.set(token.getRbaToken());
+		 System.out.println("tekn" + token);
+		 MiddleTierRbaTokenHolder.set(token.getRbaToken());
 		SubscriptionHandle sh = null;
 		try
 		{
+		    System.out.println("start sub");
+		    
 			sh = startSubscription(subscriber, valueListener);
 		}
 		catch (ParameterException e)
@@ -144,7 +147,7 @@ public class RdaJapcManager
 		} 
 		finally
 		{
-			MiddleTierRBATokenHolder.clear();
+		    MiddleTierRbaTokenHolder.clear();
 		}
 		
 
@@ -165,7 +168,7 @@ public class RdaJapcManager
 
         Token token = RbacUserManager.getRequiredToken(userName, locationName,
                 requiredTokenId, RbacService.getRbacUserList());
-        MiddleTierRBATokenHolder.set(token.getRbaToken());
+        MiddleTierRbaTokenHolder.set(token.getRbaToken());
         SubscriptionHandle sh = null;
         try
         {
@@ -177,7 +180,7 @@ public class RdaJapcManager
         } 
         finally
         {
-            MiddleTierRBATokenHolder.clear();
+            MiddleTierRbaTokenHolder.clear();
         }
 
         return sh;

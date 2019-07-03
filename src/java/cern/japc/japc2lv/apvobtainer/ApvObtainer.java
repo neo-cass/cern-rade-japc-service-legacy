@@ -2,7 +2,6 @@ package cern.japc.japc2lv.apvobtainer;
 
 import java.util.concurrent.ConcurrentLinkedQueue;
 
-import cern.accsoft.security.rba.RBAToken;
 import cern.japc.core.AcquiredParameterValue;
 import cern.japc.value.MapParameterValue;
 import cern.japc.core.Parameter;
@@ -14,11 +13,12 @@ import cern.japc.core.factory.ParameterFactory;
 import cern.japc.core.factory.SelectorFactory;
 import cern.japc.value.MapDescriptor;
 import cern.japc.value.Type;
-import cern.rba.util.holder.MiddleTierRBATokenHolder;
 import cern.rbac.RbacService;
 import cern.rbac.RbacUser;
 import cern.rbac.RbacUserManager;
 import cern.rbac.Token;
+import cern.rbac.common.RbaToken;
+import cern.rbac.util.holder.MiddleTierRbaTokenHolder;
 
 /**
  * Get and set information from AcquiredParameter
@@ -105,9 +105,17 @@ public class ApvObtainer
 	 */
 	public AcquiredParameterValue getJparameter(String url, String selector) throws ParameterException
 	{
-	    
+	    System.out.println("in apv getj");
+	    System.out.println(selector.toString().length());
+	    System.out.println(url);
 		Parameter p = ParameterFactory.newInstance().newParameter(url);
+		System.out.println("uhm");
 		Selector sl = SelectorFactory.newSelector(selector);
+		if(selector.toString().length() == 0)
+		{
+		    System.out.println("NULLERIONO");
+		}
+		System.out.println("after");
 		return p.getValue(sl);
 	}
 
@@ -132,7 +140,7 @@ public class ApvObtainer
 		{
 			throw new IllegalArgumentException("Required token wasn't obtained");
 		}
-		MiddleTierRBATokenHolder.set(token.getRbaToken());
+		MiddleTierRbaTokenHolder.set(token.getRbaToken());
 		try
 		{
 			return getJparameter(url, selector);
@@ -143,7 +151,7 @@ public class ApvObtainer
 		}
 		finally 
 		{
-			MiddleTierRBATokenHolder.clear();
+		    MiddleTierRbaTokenHolder.clear();
 		}
 	}
 	
@@ -167,7 +175,7 @@ public class ApvObtainer
         {
             throw new IllegalArgumentException("Required token wasn't obtained");
         }
-        MiddleTierRBATokenHolder.set(token.getRbaToken());
+        MiddleTierRbaTokenHolder.set(token.getRbaToken());
         try
         {
             return getJparameter(url, selector);
@@ -178,7 +186,7 @@ public class ApvObtainer
         } 
         finally 
         {
-            MiddleTierRBATokenHolder.clear();
+            MiddleTierRbaTokenHolder.clear();
         }
     }
 
@@ -218,10 +226,10 @@ public class ApvObtainer
 		Token token = RbacUserManager.getRequredToken(login, password,
 				requiredTokenId, rbacUserList);
 		
-		RBAToken rbaToken = token.getRbaToken();	
+		RbaToken rbaToken = token.getRbaToken();	
 
 	
-		MiddleTierRBATokenHolder.set(rbaToken);
+		MiddleTierRbaTokenHolder.set(rbaToken);
 		try
 		{
 			setParameter(mpv, url, selector);
@@ -232,7 +240,7 @@ public class ApvObtainer
 		} 
 		finally
 		{
-			MiddleTierRBATokenHolder.clear();
+		    MiddleTierRbaTokenHolder.clear();
 		}
 	}
 	
@@ -257,9 +265,9 @@ public class ApvObtainer
         ConcurrentLinkedQueue<RbacUser> rbacUserList = RbacService
                 .getRbacUserList();
         Token token = RbacUserManager.getRequiredToken(login, location, tokenId, rbacUserList);
-        RBAToken rbaToken = token.getRbaToken();
+        RbaToken rbaToken = token.getRbaToken();
         //Use the rbac token
-        MiddleTierRBATokenHolder.set(rbaToken);
+        MiddleTierRbaTokenHolder.set(rbaToken);
         try 
         {
             setParameter(mpv, url, selector);
@@ -270,7 +278,7 @@ public class ApvObtainer
         } 
         finally 
         {
-            MiddleTierRBATokenHolder.clear();
+            MiddleTierRbaTokenHolder.clear();
         }
     }
 }

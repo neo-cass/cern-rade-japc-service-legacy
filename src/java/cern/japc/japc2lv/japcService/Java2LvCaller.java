@@ -314,15 +314,18 @@ public class Java2LvCaller
     public void loggedGetJParameter(ContainerLoggingWrapper containerWrapper, DataContainer outputData)
             throws IOException, ParameterException
     {
+        System.out.println("IN LoggedGetJ");
         //Reading the information from Data DataContainer
         DataContainer dataInput = containerWrapper.getDataContainer();
         String url = dataInput.getString(Japc2LvMethod.URL.getMethodName());
+        System.out.println(url);
         //Get JapcParameterValue
         AcquiredParameterValue apv = selectGetOperation(dataInput, url);
+        System.out.println("after acquired");
         //Extract the information from apv to JAPCAcqParameterField format
        // acqParameterParcer.getFieldData(simpleParameterValue, fieldName)
         ArrayList<JAPCAcqParameterField> acqParamFields = acqParameterParcer.getFieldsData(apv);
-        
+        System.out.println(acqParamFields.toString());
         checkUrlFormatted(url, acqParamFields);
         writeJapcDataInDataContainer(outputData, dataInput, url, apv, acqParamFields);
     }
@@ -418,8 +421,11 @@ public class Java2LvCaller
 
         String selector = dataInput.getString(Japc2LvMethod.SELECTOR.getMethodName());
         String methodStr = dataInput.getString(Japc2LvMethod.METHOD_NAME.getMethodName());
+        
+        System.out.println(selector);
+        System.out.println(methodStr);
         Japc2LvMethod method = Japc2LvMethod.getEnum(methodStr);
-
+        System.out.println(method.toString());
         switch(method)
         {
         case GET_PARAMETER:
@@ -432,8 +438,10 @@ public class Java2LvCaller
             // Read Token Info if GET_SECURE_PARAMETER
             String userName = dataInput.getString(Japc2LvMethod.USER.getMethodName());
             String password = dataInput.getString(Japc2LvMethod.PASSWORD.getMethodName());
-            int tokenId = dataInput.getInt(Japc2LvMethod.TOKEN_ID.getMethodName());           
+            int tokenId = dataInput.getInt(Japc2LvMethod.TOKEN_ID.getMethodName());       
+            System.out.println(userName);
             apv = apvObtainer.getJparameter(url, selector, userName, password, tokenId);
+            System.out.println("got j parameter xd");
             break;
         }
         case GET_SECURE_BY_LOCATION_PARAMETER:

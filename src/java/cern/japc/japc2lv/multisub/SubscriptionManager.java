@@ -175,32 +175,37 @@ public class SubscriptionManager
 		{
 
 			DataListenerAbstract listener = listenersManager.findListener(subscriber);
+			System.out.println("listener ");
 			if (listener == null) 
 			{
-
+			    System.out.println("listener null");
 				listener = dataListenerFactory.getDataListener(subscriber);
 
 				listener.addObserver(subscriber);
-
+				System.out.println("listener added");
 				listener.activate();
-
+				System.out.println("listener activated");
 				listenersManager.addListener(listener);
 			} 
 			else 
 			{
+			    System.out.println("listener found");
 				listener.addObserver(subscriber);
+				System.out.println("listener added");
 			}
 
 			String clientMachineName = subscriber.getClientMachineName();
+			System.out.println(clientMachineName);
 			//String applicationName = subscriber.getApplicationName();
 			
 
 			String connectionId = subscriber.getConnectionId();
 
-
+			 System.out.println(connectionId);
 			lvClient = lvClientsManager.getLvClientActivated(connectionId);
-
+			 System.out.println("lv Cielent activated");
 			lvClient.addSubscriber(subscriber);
+			 System.out.println("subadded");
 		}
 		
 

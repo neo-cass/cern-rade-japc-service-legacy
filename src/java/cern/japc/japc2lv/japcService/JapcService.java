@@ -189,17 +189,20 @@ public class JapcService extends HttpServlet
 
                 //Decoding information from LabVIEW
                 DataContainer dataInput = DataContainerDecoder.decodeAsArray(dis);
-
+                
+                System.out.println(dataInput.toString());
+               
                 //Method name contains the operation to execute
                 String methodNameStr = dataInput.getString(Japc2LvMethod.METHOD_NAME.getMethodName());
                 
-
+                System.out.println(methodNameStr);
                 Japc2LvMethod methodName = Japc2LvMethod.getEnum(methodNameStr);
                 DataContainer dataOutput = new DataContainer(ContainerType.ARRAY);
                 //DataContainer should be wrapped to make Logging system work
                 ContainerLoggingWrapper containerWrapper = new ContainerLoggingWrapper(dataInput,
                         request.getRemoteAddr());               
-    
+                
+                System.out.println(methodName);
                 if (methodName == null)
                 {
                     throw new ServletException(methodNameStr + " method wasn't defined in "
@@ -237,11 +240,15 @@ public class JapcService extends HttpServlet
                         case GET_SECURE_PARAMETER:
                         case GET_SECURE_BY_LOCATION_PARAMETER:
                         {        
-                            
+                            System.out.println("IN GET:");
                             paramName = dataInput.getString(Japc2LvMethod.URL.getMethodName()) + " + "
                                     + dataInput.getString(Japc2LvMethod.SELECTOR.getMethodName());
+                            System.out.println(paramName);
+                            System.out.println(containerWrapper.toString());
                             java2LvCaller.loggedGetJParameter(containerWrapper, dataOutput);
+                            System.out.println("After loggedGetJParameter");
                             //Encoding outputData to outputStream
+                            System.out.println(dataOutput.toString());
                             DataContainerEncoder.encodeAsArray(dataOutput, dos);
                             break;
                         } 

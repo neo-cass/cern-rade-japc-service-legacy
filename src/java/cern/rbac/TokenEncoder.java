@@ -3,13 +3,13 @@ package cern.rbac;
 import java.io.IOException;
 import java.net.InetAddress;
 import java.util.Date;
-import cern.accsoft.security.rba.AppPrincipal;
-import cern.accsoft.security.rba.LocationPrincipal;
-import cern.accsoft.security.rba.RBAToken;
-import cern.accsoft.security.rba.Role;
-import cern.accsoft.security.rba.UserPrincipal;
 import cern.rade.datacoding.ContainerType;
 import cern.rade.datacoding.DataContainer;
+import cern.rbac.common.AppPrincipal;
+import cern.rbac.common.LocationPrincipal;
+import cern.rbac.common.RbaToken;
+import cern.rbac.common.Role;
+import cern.rbac.common.UserPrincipal;
 
 /**
  * Writes Token data to DataContainer
@@ -38,7 +38,7 @@ public class TokenEncoder
             throw new IllegalArgumentException("Rbac Token is null");
         }
         DataContainer container = new DataContainer(ContainerType.CLUSTER);
-        RBAToken rbaToken = token.getRbaToken();
+        RbaToken rbaToken = token.getRbaToken();
 
         try 
         {

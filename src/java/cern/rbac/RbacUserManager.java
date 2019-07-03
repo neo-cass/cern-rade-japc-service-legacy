@@ -6,7 +6,7 @@ import java.util.concurrent.ConcurrentLinkedQueue;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import cern.accsoft.security.rba.RBAToken;
+import cern.rbac.common.RbaToken;
 
 /**
  * Controller for the RbacUser. It remove or add a new RbacUser into the list which
@@ -112,7 +112,7 @@ public class RbacUserManager
 				{
 					for (Token token : tokenList)
 					{
-						RBAToken rbaToken = token.getRbaToken();
+						RbaToken rbaToken = token.getRbaToken();
 						int serialId = rbaToken.getSerialId();
 						if (serialId == requiredTokenId)
 						{
@@ -186,7 +186,7 @@ public class RbacUserManager
                 {
                     for (Token token : tokenList) 
                     {
-                        RBAToken rbaToken = token.getRbaToken();
+                        RbaToken rbaToken = token.getRbaToken();
                         int serialId = rbaToken.getSerialId();
                         if (serialId == requiredTokenId && rbaToken.getLocation().getName().equals(locationName))
                         {

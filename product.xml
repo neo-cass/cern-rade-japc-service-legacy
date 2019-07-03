@@ -5,8 +5,8 @@
 		<href></href>
 		<dependencies>
 			<dep product="accsoft-commons-cache" version="PRO" />
-			<dep product="accsoft-security-rba" version="4.4.1" />
-			<dep product="accsoft-security-rba-util" version="3.4.0" />
+			<dep product="rbac-client" version="PRO" />
+			<dep product="rbac-util" version="PRO" />
 			<dep product="accsoft-commons-testing" version="PRO" />			
 		    <dep product="accsoft-timing-tgmserver" version="PRO"/>
         	<dep product="accsoft-timing-cbcmgserver" version="PRO"/>		
@@ -18,14 +18,14 @@
 			<dep product="configdb-dirservice-client" version="PRO" />
 			
 			<!--  For testing RDA3 for servers running still RDA2 but also for RDA3 Servers -->
-			<dep product="cmw-rda3-cern" version="PRO" />
+			<dep product="cmw-fwk" version="PRO" />
 			
 			<dep product="japc" version="PRO" />
 
 			<dep product="japc-ext-remote" version="PRO" />
 			
-			<dep product="japc-ext-cmwrda" version="PRO" />
-			<dep product="japc-ext-cmwrda3" version="4.8.0" />
+			
+			<dep product="japc-ext-cmwrda3" version="PRO" />
 			<dep product="japc-servlet" version="PRO" />
 			<dep product="japc-ext-tgm" version="PRO" />
 			<dep product="fesa-japc-core" version="PRO"/>

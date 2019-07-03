@@ -18,12 +18,10 @@ import cern.japc.value.SimpleParameterValue;
 import cern.japc.core.factory.MapParameterValueFactory;
 import cern.japc.core.factory.ParameterFactory;
 import cern.japc.core.factory.SelectorFactory;
-import cern.japc.core.factory.SimpleParameterValueFactory;
 import cern.japc.core.spi.AcquiredParameterValueImpl;
-import cern.japc.value.spi.value.simple.DiscreteFunctionValue;
 import cern.japc.core.transaction.TransactionalParameter;
-import cern.rba.util.holder.MiddleTierRBATokenHolder;
 import cern.rbac.Token;
+import cern.rbac.util.holder.MiddleTierRbaTokenHolder;
 
 
 /**
@@ -243,7 +241,7 @@ public class Controltest {
 
         
         
-        MiddleTierRBATokenHolder.set(token.getRbaToken());
+        MiddleTierRbaTokenHolder.set(token.getRbaToken());
 
 
 
@@ -262,7 +260,7 @@ public class Controltest {
         Object i = p.getValue(null);
 
 //        System.out.println("AcquiredParamerValue+ ApvObtainer -" + i);
-        MiddleTierRBATokenHolder.clear();
+        MiddleTierRbaTokenHolder.clear();
 
     }
 
@@ -303,7 +301,7 @@ public class Controltest {
 
         Token token = new Token(appName, userName, password);
         token.login();    
-        MiddleTierRBATokenHolder.set(token.getRbaToken());
+        MiddleTierRbaTokenHolder.set(token.getRbaToken());
 
 
 //        System.out.println("url " + url);
@@ -330,7 +328,7 @@ public class Controltest {
         p.setValue(sl, apv.getValue());
 
 //        System.out.println("AcquiredParamerValue+ ApvObtainer -");
-        MiddleTierRBATokenHolder.clear();
+        MiddleTierRbaTokenHolder.clear();
 
     }
 

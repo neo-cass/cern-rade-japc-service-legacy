@@ -1,13 +1,14 @@
 package cern.rbac;
 
 import javax.security.auth.login.LoginException;
-import cern.accsoft.security.rba.RBAToken;
-import cern.accsoft.security.rba.Role;
-import cern.accsoft.security.rba.TokenFormatException;
+
+import cern.rbac.common.RbaToken;
+import cern.rbac.common.Role;
+import cern.rbac.common.TokenFormatException;
 
 public class Token
 {
-	protected RBAToken rbaToken = null;
+	protected RbaToken rbaToken = null;
 	private String login;
 	private String password;
 	private RbacManager rbacManager;
@@ -19,6 +20,8 @@ public class Token
 		this.appName = appName;
 		this.login = login;
 		this.password = password;
+		
+		System.out.println(appName+login+password);
 		this.rbacManager = new RbacManager(appName, login, password);
 	}
 
@@ -33,8 +36,15 @@ public class Token
 
 	public void login() throws LoginException
 	{
-		RBAToken t = rbacManager.login();
+	    RbaToken t = null;
+        try {
+            t = rbacManager.login();
+        } catch (Exception e) {
+            // TODO Auto-generated catch block
+            e.printStackTrace();
+        }
 		rbaToken = t;
+		
 	}
 	
 	/**
@@ -45,7 +55,7 @@ public class Token
 	public void getRbacFromBinaryToken(byte[] token) 
 	        throws TokenFormatException
 	{
-	    RBAToken tk = rbacManager.getTokenFromBinaryToken(token);
+	    RbaToken tk = rbacManager.getTokenFromBinaryToken(token);
 	    rbaToken = tk;
 	}
 
@@ -54,7 +64,7 @@ public class Token
 		rbacManager.logout();
 	}
 
-	public RBAToken getRbaToken() 
+	public RbaToken getRbaToken() 
 	{
 		return rbaToken;
 	}
