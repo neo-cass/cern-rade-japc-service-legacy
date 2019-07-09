@@ -100,6 +100,7 @@ public class LvClientsManager
 	private LvClient createLvClient(String clientMachineName) 
 	{
 
+	    System.out.println("CREATING LV CLIENT");
 	    ApplicationContext ctx = new ClassPathXmlApplicationContext("cern/japc-app.xml");
 		ConcurrentLinkedQueue<Subscription> subscribers = new ConcurrentLinkedQueue<Subscription>();
 		ConcurrentLinkedQueue<Integer> spareIds = new ConcurrentLinkedQueue<Integer>();
@@ -149,6 +150,7 @@ public class LvClientsManager
 	 */
 	public LvClient getLvClientActivated(String connectionId)
 	{
+	    System.out.println("GET LV CLIENT ACTIVATED");
 		LvClient lvClient = findClientNew(connectionId);
 		if (lvClient == null)
 		{

@@ -1,7 +1,5 @@
 package cern.util.japcrda;
 
-import javax.security.auth.login.LoginException;
-
 import cern.japc.core.AcquiredParameterValue;
 import cern.japc.core.Parameter;
 import cern.japc.core.ParameterException;
@@ -13,10 +11,8 @@ import cern.japc.core.factory.ParameterFactory;
 import cern.japc.core.factory.SelectorFactory;
 import cern.rbac.client.authentication.AuthenticationClient;
 import cern.rbac.client.authentication.AuthenticationException;
-import cern.rbac.client.impl.DefaultCallbackHandler;
 import cern.rbac.client.impl.authentication.RbaLoginContext;
 import cern.rbac.common.RbaToken;
-import cern.rbac.common.authentication.LoginPolicy;
 import cern.rbac.util.holder.MiddleTierRbaTokenHolder;
 
 public class JapcRbacSub implements ParameterValueListener
@@ -24,13 +20,14 @@ public class JapcRbacSub implements ParameterValueListener
 
 	public static void main(String[] args) 
 	{
-	    String url = "LHC.BCTDC.B6R4.B1/ExperimentAcquisition";
+	    // String url = "LHC.BCTDC.B6R4.B1/ExperimentAcquisition";
+	    
+	    String url = "RPHB.163.FRESCA1/SUB_51";
+	    
 //		String url = "LHC.OFSU/Tune#acqStamp";
 
 		String selector = "";
 
-		DefaultCallbackHandler callbackHandler = new DefaultCallbackHandler(
-				"LHCDASHBOARD", "pma", "Topol1n0".toCharArray());
 		RbaLoginContext ctx;
 		try 
 		{
@@ -44,10 +41,19 @@ public class JapcRbacSub implements ParameterValueListener
 			JapcRbacSub japcRbacSubTest = new JapcRbacSub();
 			Parameter p = ParameterFactory.newInstance().newParameter(url);
 			Selector sl = SelectorFactory.newSelector(selector);
+			
+			System.out.println(p.getDeviceName());
+			System.out.println(p.getPropertyName());
+			System.out.println(sl.getId());
+			
 			sh = p.createSubscription(sl, japcRbacSubTest);
+			
+			
 			sh.setDataDeliveryMode(SubscriptionConfigurator.PUSH_MODE);
+			System.out.println(sh.getDataDeliveryMode());
 			sh.startMonitoring();
-
+			System.out.println(sh.isMonitoring());
+			System.out.println("DUPA");
 		} 
 		catch (ParameterException e) 
 		{
@@ -66,13 +72,13 @@ public class JapcRbacSub implements ParameterValueListener
 	public void exceptionOccured(String arg0, String arg1,
 			ParameterException arg2)
 	{
-
+	    System.out.println("EXCEPTION OCCURED");
 	}
 
 	@Override
 	public void valueReceived(String arg0, AcquiredParameterValue apv) 
 	{
-//		System.out.println(apv);
+		System.out.println(apv);
 	}
 
 }

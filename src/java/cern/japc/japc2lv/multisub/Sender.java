@@ -37,6 +37,8 @@ public class Sender implements Runnable
 			this.serverSocket = new ServerSocket(0);
 			serverSocket.setSoTimeout(SERVER_SOCKET_TIMEOUT);
 			this.port = serverSocket.getLocalPort();
+			System.out.print("SENDER CREATED ON PORT : ");
+			System.out.println(this.port);
 			this.subs = subs;
 			this.dataToSendWriter = dataToSendWriter;
 		} 

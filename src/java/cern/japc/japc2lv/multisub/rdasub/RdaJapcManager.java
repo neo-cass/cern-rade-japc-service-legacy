@@ -5,14 +5,7 @@ import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
-import cern.japc.japc2lv.mode.Mode;
-import cern.japc.japc2lv.multisub.Subscription;
-import cern.rbac.RbacService;
-import cern.rbac.RbacUser;
-import cern.rbac.RbacUserManager;
-import cern.rbac.Token;
-import cern.rbac.util.holder.MiddleTierRbaTokenHolder;
-import cern.servicetools.ExceptionSender;
+
 import cern.japc.core.Parameter;
 import cern.japc.core.ParameterCharacteristics;
 import cern.japc.core.ParameterException;
@@ -23,6 +16,15 @@ import cern.japc.core.factory.ParameterCharacteristicsFactory;
 import cern.japc.core.factory.ParameterFactory;
 import cern.japc.core.factory.SelectorFactory;
 import cern.japc.core.spi.arraycall.ParameterArrayCallerManager;
+import cern.japc.japc2lv.mode.Mode;
+import cern.japc.japc2lv.multisub.Subscription;
+import cern.rbac.RbacService;
+import cern.rbac.RbacUser;
+import cern.rbac.RbacUserManager;
+import cern.rbac.Token;
+import cern.rbac.util.holder.MiddleTierRbaTokenHolder;
+import cern.servicetools.ExceptionSender;
+
 
 public class RdaJapcManager
 {
@@ -60,14 +62,21 @@ public class RdaJapcManager
 		String selector = subscriber.getSelector();
 		Mode mode = subscriber.getMode();
 
-		 System.out.println(url+ selector + mode.toString());
 		Parameter p = ParameterFactory.newInstance().newParameter(url);
 
 		Selector sl = SelectorFactory.newSelector(selector);
 
 		SubscriptionHandle sh = p.createSubscription(sl, valueListener);
+
+		  System.out.println(p.getDeviceName());
+          System.out.println(p.getPropertyName());
+          System.out.println(sl.getId());
+          
 		setDataDeliveryMode(mode, sh);
+	      System.out.println(sh.getDataDeliveryMode()); 
+
 		sh.startMonitoring();
+        System.out.println("start monitoring"); 
 
 		return sh;
 	}

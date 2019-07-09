@@ -165,7 +165,7 @@ public class SubscriptionManager
 			throws ParameterException, DipException, IllegalArgumentException 
 	{
 	    
-
+	    System.out.println("STARTING SUBSCRIPTION");
 		LvClient lvClient = null;
 		if (subscriber == null) 
 		{
@@ -220,7 +220,7 @@ public class SubscriptionManager
 	public void stopSubscription(SubscriptionPrototype subscriberPrototype)
 			throws DipException 
 	{
-		
+	    System.out.println("STOP SUBSCRIPTION");
 		String connectionId = subscriberPrototype.getConnectionId();
 		LvClient lvClient = lvClientsManager.findClientNew(connectionId);
 		if (lvClient != null)
@@ -264,8 +264,10 @@ public class SubscriptionManager
 	public synchronized void removeSubscriber(Subscription subscriber,LvClient lvClient) 
 	        throws DipException
 	{
+	    System.out.println("CHECKING SUBSCIBERS TO REMOVE");
 		if (subscriber != null)
 		{
+		    System.out.println("CHECKING SUBSCIBERS TO REMOVE2");
 			DataListenerAbstract listener = listenersManager.findListener(subscriber);
 			if (listener != null) 
 			{

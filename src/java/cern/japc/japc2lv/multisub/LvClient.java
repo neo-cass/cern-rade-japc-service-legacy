@@ -163,6 +163,7 @@ public class LvClient
 
 	public synchronized void activate() 
 	{
+	    System.out.println("ACTIVATING!!!!!");
 	    LOGGER.info("LvClient: Activate LvClient");
 		activated = true;
 		senderThread.start();
@@ -171,6 +172,7 @@ public class LvClient
 
 	public synchronized void diactivate()
 	{
+	    System.out.println("REMOVING LISTENER");
 	    LOGGER.info("LvClient: Remove LvClient");
 		stopNotifier();
 		stopSender();

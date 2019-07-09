@@ -161,7 +161,6 @@ public class DataToSendWriter
             throws IOException, ParameterException 
     {
         
-
         for (Subscription subscriber : subs)
         {
             ConcurrentLinkedQueue<AcquiredParameterValue> apvs = subscriber.getDataToSend();
@@ -171,6 +170,7 @@ public class DataToSendWriter
                 if (apv != null) 
                 {
                     DataContainer outputData = new DataContainer(ContainerType.ARRAY);
+                    System.out.println(subscriber.connectionId);
                     writeApvToContainer(apv, subscriber, outputData);
                     ByteArrayOutputStream baos = new ByteArrayOutputStream();
                     DataOutputStream dos = new DataOutputStream(baos);

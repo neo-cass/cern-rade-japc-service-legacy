@@ -153,8 +153,12 @@ public class Java2LvCaller
         int notifierPort = notifier.getPort();
         Sender sender = lvClient.getSender();
         int senderPort = sender.getPort();
+        
+        
         boolean isActivated = lvClient.isActivated();
 
+        System.out.println("IS ACTIVATED? " + isActivated);
+        
         outputData.writeInt(Japc2LvMethod.NOTIF_PORT.getMethodName(), notifierPort);
         outputData.writeInt(Japc2LvMethod.SENDER_PORT.getMethodName(), senderPort);
         outputData.writeBoolean(Japc2LvMethod.IS_ACTIVE.getMethodName(), isActivated);
