@@ -2,7 +2,6 @@ package cern.japc.japc2lv.multisub;
 
 import java.util.Observable;
 
-import cern.japc.japc2lv.multisub.blm.BlmListener;
 import cern.japc.japc2lv.multisub.rdasub.RdaListenerAbstract;
 
 /**

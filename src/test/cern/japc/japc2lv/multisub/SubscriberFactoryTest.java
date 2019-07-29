@@ -9,8 +9,6 @@ import org.junit.Before;
 import org.junit.Test;
 
 import cern.japc.core.ParameterException;
-import cern.japc.japc2lv.multisub.blm.BlmIntegrationTime;
-import cern.japc.japc2lv.multisub.blm.BlmSubscription;
 import cern.japc.japc2lv.multisub.rdasub.RdaSecureSubscription;
 import cern.japc.japc2lv.multisub.rdasub.RdaSubscription;
 //import cern.japc.japc2lv.multisub.rdasub.fesaclassgeneratedsub.FesaSecureSubscription;
@@ -25,7 +23,7 @@ public class SubscriberFactoryTest {
 	
 	private String url = "FESA.LLL.OOOO/someField";
 	private String connectionId = "125";
-	private String selector = BlmIntegrationTime.MS_10.toString();
+	private String selector = "MS_10";
 	private int subId = 123;
 	private String clientMachineName = "subscriber abstract client machine name";
 	private String applicationName = "subscriber abstract app name";
@@ -100,10 +98,6 @@ public class SubscriberFactoryTest {
 //		assertEquals(sub.getFilterStrValue(), filterValue);
 //	}
 
-	@Test
-	public void testCreateBlmSubscriber() throws IOException, ParameterException {
-		BlmSubscription sub = factory.createBlmSubscriber(dataInput);
-		assertNotNull(sub);
-	}
+
 
 }

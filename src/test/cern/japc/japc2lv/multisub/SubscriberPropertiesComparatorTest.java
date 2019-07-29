@@ -13,8 +13,6 @@ import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
 import org.mockito.runners.MockitoJUnitRunner;
 
-import cern.japc.japc2lv.multisub.blm.BlmListener;
-import cern.japc.japc2lv.multisub.blm.BlmSubscription;
 import cern.japc.japc2lv.multisub.rdasub.RdaListener;
 import cern.japc.japc2lv.multisub.rdasub.RdaSecureListener;
 import cern.japc.japc2lv.multisub.rdasub.RdaSecureSubscription;
@@ -36,8 +34,7 @@ public class SubscriberPropertiesComparatorTest{
 	@Mock private RdaSecureSubscription rdaSecureSubscriber;
 	//@Mock private LhcOfsuOrbitSubscriberListener fesaSecureListener;
 	//@Mock private FesaSecureSubscription fesaSecureSubscriber;
-	@Mock private BlmListener blmListener;
-	@Mock private BlmSubscription blmSubscriber;
+
 	
 	//TODO move to dip
 	/*
@@ -86,13 +83,7 @@ public class SubscriberPropertiesComparatorTest{
 //		Assert.assertEquals(false, actual);
 //	}
 //	
-	@Test
-	public void checkBelongingToBlmSubscriberListenerTest(){
-		when(blmListener.getUrl()).thenReturn("url1");
-		when(blmSubscriber.getUrl()).thenReturn("url2");
-		boolean actual = spc.checkBelongingToBlmSubscriberListener(blmListener, blmSubscriber);
-		Assert.assertEquals(false, actual);
-	}
+
 	
 	@Test
 	public void checkBelongingToDipSubscriberListenerTest(){

@@ -17,7 +17,6 @@ import org.springframework.beans.factory.BeanFactory;
 import cern.japc.core.ParameterException;
 import cern.japc.japc2lv.multisub.SubscriberTimeoutChecker;
 import cern.japc.japc2lv.multisub.SubscriptionManager;
-import cern.japc.japc2lv.multisub.blm.BlmExpertModelManager;
 import cern.rade.datacoding.ContainerType;
 import cern.rade.datacoding.DataContainer;
 import cern.rade.datacoding.encoderdecoder.DataContainerDecoder;
@@ -38,7 +37,6 @@ public class JapcService extends HttpServlet
     public static final Logger LOGGER = LoggerFactory.getLogger(JapcService.class);
     public static final String SUBSCRIBER_CHECKER_THREAD_NAME = "Subscription Checker Thread";
 
-    private BlmExpertModelManager blmExpertModelManager;
     private SubscriberTimeoutChecker subscriberChecker;
     private Java2LvCaller java2LvCaller;
     private static List<String> blmExpertModelNames = new ArrayList<String>();
@@ -90,28 +88,7 @@ public class JapcService extends HttpServlet
     }
 
     /**
-     * Generates a BLM model for distinguishing a type of magnets: cold, warm or collimator. Starts Quartz scheduller to
-     * generate BLM model every hour
-     *
-     * @param servletContext context of current Servlet
-     */
-    protected void generateBlmModel(ServletContext servletContext) 
-    {
-        String standardExpertModel = blmExpertModelManager.getStandardExpertModel();
-
-        String standardExpertModelRealPath = servletContext.getRealPath(standardExpertModel);
-        String expertModelGenerated = blmExpertModelManager.getExpertModelGenerated();
-        String expertModelGeneratedRealPath = servletContext.getRealPath(expertModelGenerated);
-
-        blmExpertModelManager.setStandardExpertModelRealPath(standardExpertModelRealPath);
-        blmExpertModelManager.setExpertModelGeneratedRealPath(expertModelGeneratedRealPath);
-
-        blmExpertModelManager.loadBLMExpertData(blmExpertModelNames, blmExpertModelMagnetTypes);
-        blmExpertModelManager.createBLMExpertModelFile();
-    }
-
-    /**
-     * Creates a JapcManager which works directly with JAPC, DIP and BLM API's. Starts a subscriberCheckerThread for
+    * Creates a JapcManager which works directly with JAPC, DIP and BLM API's. Starts a subscriberCheckerThread for
      * monitoring of sub status whether it's expired or still active. Generates a BLM model for distinguishing a type of
      * magnets: cold, warm or collimator.
      *
@@ -145,13 +122,7 @@ public class JapcService extends HttpServlet
         SubscriptionManager subcriptionManager = initSubcriptionManager(java2LvCaller);
         startSubscriberCheckerThred(subcriptionManager);
 
-        blmExpertModelManager = (BlmExpertModelManager)ctx.getBean("blmManagerBean");
-
-        // Reading BLM data from file
-        if (blmExpertModelManager.isNeedGenerateBML())
-        {
-            generateBlmModel(servletContext);
-        } 
+      
         
         
   

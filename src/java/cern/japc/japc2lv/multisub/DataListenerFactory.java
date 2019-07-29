@@ -1,8 +1,6 @@
 package cern.japc.japc2lv.multisub;
 
 import cern.japc.core.ParameterException;
-import cern.japc.japc2lv.multisub.blm.BlmListener;
-import cern.japc.japc2lv.multisub.blm.BlmSubscription;
 import cern.japc.japc2lv.multisub.rdasub.RdaListener;
 import cern.japc.japc2lv.multisub.rdasub.RdaSecureListener;
 import cern.japc.japc2lv.multisub.rdasub.RdaSecureSubscription;
@@ -82,11 +80,7 @@ public class DataListenerFactory
 //			FesaSecureSubscription fesaSecureSubscriber = (FesaSecureSubscription) subscription;
 //			return fesaListenerFactory.createFesaListener(fesaSecureSubscriber, propertiesComparator);
 //		}
-		else if (subscriberClass.equals(BlmSubscription.class))
-		{
-			BlmSubscription blmSubscriber = (BlmSubscription) subscription;
-			return new BlmListener(blmSubscriber, propertiesComparator);
-		}
+	
 		else
 		{
 			throw new IllegalArgumentException("Subscriber of " + subscriberClass + " type wasn't define a listener");

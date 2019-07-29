@@ -7,8 +7,6 @@ import cern.japc.core.AcquiredParameterValue;
 import cern.japc.core.ParameterException;
 import cern.japc.japc2lv.japcService.Java2LvCaller;
 import cern.japc.japc2lv.mode.Mode;
-import cern.japc.japc2lv.multisub.blm.BlmSubscription;
-import cern.japc.japc2lv.multisub.blm.BlmUrl;
 import cern.japc.japc2lv.multisub.rdasub.RdaSecureSubscription;
 import cern.japc.japc2lv.multisub.rdasub.RdaSubscription;
 //import cern.japc.japc2lv.multisub.rdasub.fesaclassgeneratedsub.FesaSecureSubscription;
@@ -31,11 +29,8 @@ public class SubscriberFactory
         Subscription subscriber = null;
 
         String url = dataInput.getString(Japc2LvMethod.URL.getMethodName());
-        if (url.startsWith(BlmUrl.BLM_URL.getBlmUrl())) 
-        {
-            subscriber = createBlmSubscriber(dataInput);
-        }
-        else if (!url.startsWith(Java2LvCaller.DIP_URL_PREFIX)) 
+        
+        if (!url.startsWith(Java2LvCaller.DIP_URL_PREFIX)) 
         {
             subscriber = createRdaSubscriber(dataInput);
         }
@@ -170,92 +165,8 @@ public class SubscriberFactory
         return japcSecureSubscriber;
     }
 
+
+
     
-//    public FesaSecureSubscription createJapcFesaSecureSubscriber(DataContainer dataInput, String connectionId) 
-//            throws IOException,ParameterException 
-//    {
-//        SubscriptionPrototype subPrototype = readSubBaseData(dataInput);
-//
-//        String password = dataInput.getString(Japc2LvMethod.PASSWORD.getMethodName());
-//        int requiredTokenId = dataInput.getInt(Japc2LvMethod.TOKEN_ID.getMethodName());
-//
-//        String filterName = dataInput.getString(Japc2LvMethod.FILTER_NAME.getMethodName());
-//        String filterStrValue = dataInput.getString(Japc2LvMethod.FILTER_VALUE.getMethodName());
-//
-//        // inject
-//        ConcurrentLinkedQueue<AcquiredParameterValue> dataToSend = new ConcurrentLinkedQueue<AcquiredParameterValue>();
-//        FesaSecureSubscription fesaSecureSubscriber = new FesaSecureSubscription(subPrototype, dataToSend, filterName,
-//                filterStrValue, password, requiredTokenId);
-//        
-//        fesaSecureSubscriber.setConnectionId(connectionId);
-//        return fesaSecureSubscriber;
-//    }
-    
-        
-    /**
-     * Creates a FesaSecure subscription when there is binary token instead nice login
-     * @param dataInput
-     * @param connectionId 
-     * @return {@link FesaSecureSubscription}
-     * @throws IOException
-     * @throws ParameterException
-     */
-//    public FesaSecureSubscription createJapcFesaSecureByLocationSubscriber(DataContainer dataInput, String connectionId) 
-//            throws IOException,ParameterException {
-//        SubscriptionPrototype subPrototype = readSubBaseData(dataInput);
-//
-//        String locationName = dataInput.getString(Japc2LvMethod.LOCATION_NAME.getMethodName());
-//        int requiredTokenId = dataInput.getInt(Japc2LvMethod.TOKEN_ID.getMethodName());
-//
-//        String filterName = dataInput.getString(Japc2LvMethod.FILTER_NAME.getMethodName());
-//        String filterStrValue = dataInput.getString(Japc2LvMethod.FILTER_VALUE.getMethodName());
-//
-//        //inject
-//        ConcurrentLinkedQueue<AcquiredParameterValue> dataToSend = new ConcurrentLinkedQueue<AcquiredParameterValue>();
-//        FesaSecureSubscription fesaSecureSubscriber = new FesaSecureSubscription(subPrototype, dataToSend, filterName,
-//                filterStrValue, requiredTokenId, locationName);
-//        fesaSecureSubscriber.setConnectionId(connectionId);
-//        return fesaSecureSubscriber;
-//    }
-//
-//
-//    public FesaSubscription createJapcFesaSubscriber(DataContainer dataInput) 
-//            throws IOException, ParameterException 
-//    {
-//
-//        SubscriptionPrototype subPrototype = readSubBaseData(dataInput);
-//        String filterName = dataInput.getString(Japc2LvMethod.FILTER_NAME.getMethodName());
-//        String filterStrValue = dataInput.getString(Japc2LvMethod.FILTER_VALUE.getMethodName());
-//
-//        // inject
-//        ConcurrentLinkedQueue<AcquiredParameterValue> dataToSend = new ConcurrentLinkedQueue<AcquiredParameterValue>();
-//        FesaSubscription fesaSubscriber = new FesaSubscription(subPrototype, dataToSend, filterName, filterStrValue);
-//        return fesaSubscriber;
-//    }
-
-    public BlmSubscription createBlmSubscriber(DataContainer dataInput) 
-            throws IOException, ParameterException
-    {
-        SubscriptionPrototype subPrototype = readSubBaseData(dataInput);
-        ConcurrentLinkedQueue<AcquiredParameterValue> dataToSend = new ConcurrentLinkedQueue<AcquiredParameterValue>();
-        if (subPrototype.getSelector().equals(""))
-        {
-            subPrototype.setSelector("UNKNOWN");
-        }
-
-        BlmSubscription subscriber = null;
-
-        try 
-        {
-            subscriber = new BlmSubscription(subPrototype, dataToSend);
-        }
-        catch (Exception e) 
-        {
-            throw new IllegalArgumentException("Can't create subscription with selector= \""
-                    + subPrototype.getSelector() + "\"");
-
-        }
-        return subscriber;
-    }
 
 }
