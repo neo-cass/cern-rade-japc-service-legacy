@@ -145,7 +145,7 @@ public class JapcService extends HttpServlet
         SubscriptionManager subcriptionManager = initSubcriptionManager(java2LvCaller);
         startSubscriberCheckerThred(subcriptionManager);
 
-        blmExpertModelManager = (BlmExpertModelManager) ctx.getBean("blmManagerBean");
+        blmExpertModelManager = (BlmExpertModelManager)ctx.getBean("blmManagerBean");
 
         // Reading BLM data from file
         if (blmExpertModelManager.isNeedGenerateBML())

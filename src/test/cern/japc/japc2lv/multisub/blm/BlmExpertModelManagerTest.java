@@ -102,16 +102,20 @@ public class BlmExpertModelManagerTest
     @Test
     public void testMessageReader() throws URISyntaxException, IOException
     {
-        /*
-         * List<String> list = null; try { list = blmManager.extractCurrentBlmExpertNames(); assertTrue(list.size() !=
-         * 0);
-         * 
-         * } catch (InterruptedException e) { // TODO Auto-generated catch block e.printStackTrace(); }
-         * 
-         * assertNotNull(list);
-         * 
-         * MessageReader messageReader = ServiceLocator.getReader(); assertNull(messageReader); messageReader.stop();
-         */
+        
+         List<String> list = null; 
+//         try { list = blmManager.extractCurrentBlmExpertNames(); 
+//         
+//         assertTrue(list.size() !=0);
+//          } catch (InterruptedException e)
+//         { // TODO Auto-generated catch block e.printStackTrace(); 
+//              
+//         
+//          
+//          assertNotNull(list);
+//         }
+//          MessageReader messageReader = ServiceLocator.getReader(); assertNull(messageReader); messageReader.stop();
+//         
 
         // ehcache-static.xml
         String configFilePath = System.getProperty(CacheConstants.SYSPROP_CACHE_CONFIGURATION,

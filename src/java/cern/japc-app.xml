@@ -56,7 +56,7 @@
 
 	<bean id="blmManagerBean" class="cern.japc.japc2lv.multisub.blm.BlmExpertModelManager"
 		scope="prototype">
-		<property name="expertNamesRecivierTimeout" value="5000" />
+		<property name="expertNamesRecivierTimeout" value="10000" />
 		<property name="expertMask1" value="BLMQI" />
 		<property name="expertMask2" value="BLMEI" />
 		<property name="expertMask3" value="BLMBI" />
