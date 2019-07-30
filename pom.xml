@@ -6,11 +6,6 @@
 	<version>1.0.0</version>
 	<name>mmiskowi</name>
 	<description>LVservices</description>
-	<scm>
-		<url>
-svn+ssh://svn.cern.ch/reps/rade/projects/LVServices/trunk/JAPC_RDA_BLM_1_0_0@7404
-</url>
-	</scm>
 	<properties>
 		<buildHost>cs-ccr-ap2.cern.ch/128.141.98.119</buildHost>
 		<project.avoidDefaultJar>false</project.avoidDefaultJar>
