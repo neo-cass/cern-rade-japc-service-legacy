@@ -54,20 +54,6 @@
 		<property name="apvObtainer" ref="apvObtainerBean" />
 	</bean>
 
-	<bean id="blmManagerBean" class="cern.japc.japc2lv.multisub.blm.BlmExpertModelManager"
-		scope="prototype">
-		<property name="expertNamesRecivierTimeout" value="10000" />
-		<property name="expertMask1" value="BLMQI" />
-		<property name="expertMask2" value="BLMEI" />
-		<property name="expertMask3" value="BLMBI" />
-		<property name="expertMask4" value="BLMTI" />
-
-		<property name="expertNames" ref="arrayListBean" />
-		<property name="needGenerateBML" value="true" />
-
-		<property name="expertModelGenerated" value="/WEB-INF/expertModelGenerated.txt" />
-		<property name="standardExpertModel" value="/WEB-INF/standartExpertModel.txt" />
-	</bean>
 
 	<bean id="rbacCallerBean" class="cern.rbac.RbacCaller" />
 
