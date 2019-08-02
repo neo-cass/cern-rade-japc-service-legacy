@@ -21,10 +21,7 @@
 			<dep product="cmw-fwk" version="PRO" />
 			
 			<dep product="japc" version="PRO" />
-
-			<dep product="japc-ext-remote" version="PRO" />
-			
-			
+			<dep product="japc-ext-remote" version="PRO" />	
 			<dep product="japc-ext-cmwrda3" version="PRO" />
 			<dep product="japc-servlet" version="PRO" />
 			<dep product="japc-ext-tgm" version="PRO" />
