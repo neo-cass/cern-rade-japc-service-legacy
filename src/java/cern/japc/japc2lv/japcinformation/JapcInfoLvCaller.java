@@ -3,8 +3,6 @@ package cern.japc.japc2lv.japcinformation;
 import java.io.IOException;
 
 import cern.accsoft.timing.tgm.TgmException;
-import cern.configdb.codir.BadConnectionException;
-import cern.configdb.codir.NoSuchDataException;
 import cern.rade.datacoding.DataContainer;
 import cern.rade.japcnaming.Japc2LvMethod;
 import cern.rade.logging.ContainerLoggingWrapper;

@@ -5,9 +5,6 @@ import cern.rade.datacoding.DataContainer;
 import cern.rade.japcnaming.Japc2LvMethod;
 import cern.rade.logging.ContainerLoggingWrapper;
 import cern.tgm.DirserviceInfo;
-import cern.configdb.codir.BadConnectionException;
-import cern.configdb.codir.BadQueryException;
-import cern.configdb.codir.NoSuchDataException;
 import cern.japc.ext.tgm.TgmUtil;
 
 public class TgmLvCaller{

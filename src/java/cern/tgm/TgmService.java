@@ -23,9 +23,6 @@ import cern.rade.datacoding.encoderdecoder.DataContainerEncoder;
 import cern.rade.japcnaming.Japc2LvMethod;
 import cern.rade.logging.ContainerLoggingWrapper;
 import cern.servicetools.ExceptionSender;
-import cern.configdb.codir.BadConnectionException;
-import cern.configdb.codir.BadQueryException;
-import cern.configdb.codir.NoSuchDataException;
 import cern.japc.core.ParameterException;
 
 public class TgmService extends HttpServlet {
@@ -109,21 +106,6 @@ public class TgmService extends HttpServlet {
 			e.printStackTrace();
 			ExceptionSender.sendErrorMessage(os, e);
 		} 
-		catch (NoSuchDataException e)
-		{
-			e.printStackTrace();
-			ExceptionSender.sendErrorMessage(os, e);
-		} 
-		catch (BadConnectionException e)
-		{
-			e.printStackTrace();
-			ExceptionSender.sendErrorMessage(os, e);
-		} 
-		catch (BadQueryException e)
-		{
-			e.printStackTrace();
-			ExceptionSender.sendErrorMessage(os, e);
-		}
 		catch (ServletException e) 
 		{
 			e.printStackTrace();

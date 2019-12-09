@@ -477,7 +477,7 @@ public class Java2LvCaller
     {
         DataContainer inputData = containerWrapper.getDataContainer();
         String url = inputData.getString(Japc2LvMethod.URL.getMethodName());
-        MapParameterValue mpV = MapParameterValueFactory.newValue();
+        MapParameterValue mpV = MapParameterValueFactory.newMapParameterValue();
         
   
         // generation JAPC parameter data to set        

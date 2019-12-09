@@ -15,7 +15,6 @@
 			<dep product="commons-beanutils" version="PRO" />
 			<dep product="commons-codec" version="PRO" />
 			<dep product="commons-collections" version="PRO" />
-			<dep product="configdb-dirservice-client" version="PRO" />
 			
 			<!--  For testing RDA3 for servers running still RDA2 but also for RDA3 Servers -->
 			<dep product="cmw-fwk" version="PRO" />
@@ -26,7 +25,6 @@
 			<dep product="japc-servlet" version="PRO" />
 			<dep product="japc-ext-tgm" version="PRO" />
 			<dep product="fesa-japc-core" version="PRO"/>
-			<dep product="japc-ext-dirservice" version="PRO"/>
 			<dep product="japc-value" version="PRO"/>
 			<dep product="lhc-concentration-blm-client" version="PRO"/>
 			<dep product="lhc-concentration-client" version="PRO"/>

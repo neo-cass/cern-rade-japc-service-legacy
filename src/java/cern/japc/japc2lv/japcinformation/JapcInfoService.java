@@ -15,8 +15,6 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import cern.accsoft.timing.tgm.TgmException;
-import cern.configdb.codir.BadConnectionException;
-import cern.configdb.codir.NoSuchDataException;
 import cern.rade.datacoding.ContainerType;
 import cern.rade.datacoding.DataContainer;
 import cern.rade.datacoding.encoderdecoder.DataContainerDecoder;
@@ -133,16 +131,6 @@ public class JapcInfoService extends HttpServlet
 			}
 		}
 		catch (IOException e)
-		{
-		    LOGGER.error(e.getMessage());
-			ExceptionSender.sendErrorMessage(os, e);
-		} 
-		catch (BadConnectionException e)
-		{
-		    LOGGER.error(e.getMessage());
-			ExceptionSender.sendErrorMessage(os, e);
-		} 
-		catch (NoSuchDataException e)
 		{
 		    LOGGER.error(e.getMessage());
 			ExceptionSender.sendErrorMessage(os, e);
