@@ -1,6 +1,7 @@
 package cern.japc.japc2lv.japcinformation;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 import org.slf4j.Logger;
@@ -13,6 +14,7 @@ import cern.accsoft.ccs.ccda.client.model.device.Device;
 import cern.accsoft.ccs.ccda.client.model.device.DeviceClass;
 import cern.accsoft.ccs.ccda.client.model.device.DeviceClassInfo;
 import cern.accsoft.ccs.ccda.client.model.device.DeviceClassProperty;
+import cern.accsoft.ccs.ccda.client.model.device.PropertyField;
 import cern.accsoft.timing.tgm.TgmException;
 import cern.japc.core.DeviceDescriptor;
 import cern.japc.ext.tgm.TgmUtil;
@@ -39,33 +41,69 @@ public class JapcInfoDataObtainer
 	public String[] readDevicePopertyNames(String deviceName)
 			throws Exception
 	{
-	    // maybe
+
+	    DeviceService deviceService = CcdaClient.newInstance().getService(DeviceService.class);
+	    Device dv = deviceService.findByName(deviceName);
+	    String device_class_name = dv.getDeviceClassInfo().getName();
+	    String device_version = dv.getDeviceClassInfo().getVersion();
 	    DeviceClassService deviceClassService = CcdaClient.newInstance().getService(DeviceClassService.class);
-	    DeviceClass deviceClass = deviceClassService.findByNameAndVersion(deviceName,"0");
+	    DeviceClass deviceClass = deviceClassService.findByNameAndVersion(device_class_name,device_version);
 	    
 	    List<DeviceClassProperty> propcs;
 	    propcs = deviceClass.getDeviceClassProperties();
 	    // You can directly access its device class properties
 
 	    String [] names = new String[propcs.size()];
-	    
+	   
 	    for (int k = 0; k < propcs.size(); k++)
 	    {
-	        names[k] = propcs.get(k).toString();
+	        names[k] = propcs.get(k).getName();
+	        if (names[k] == null) { 
+	            names[k] = "null";
+	        }
 	    }
 
-		String[] devisePropertyNamesArr = new String[names.length];
-		for (int i = 0; i < devisePropertyNamesArr.length; i++) 
-		{
-			devisePropertyNamesArr[i] = names[i].split(" ")[0];
-			if (devisePropertyNamesArr[i] == null)
-			{
-				devisePropertyNamesArr[i] = "null";
-			}
-		}
-		return devisePropertyNamesArr;
+		return names;
 	}
+	
+    public List <String[]>readDeviceFieldsAndTypes(String deviceName, String property)
+            throws Exception
+    {
+        // maybe
+        
+        DeviceService deviceService = CcdaClient.newInstance().getService(DeviceService.class);
+        Device dv = deviceService.findByName(deviceName);
+        String device_class_name = dv.getDeviceClassInfo().getName();
+        String device_version = dv.getDeviceClassInfo().getVersion();
+        DeviceClassService deviceClassService = CcdaClient.newInstance().getService(DeviceClassService.class);
+        DeviceClass deviceClass = deviceClassService.findByNameAndVersion(device_class_name,device_version);
+        String[] names = null;
+        String[] datatypes = null;
+        
 
+        List<DeviceClassProperty> propcs;
+        propcs = deviceClass.getDeviceClassProperties();
+        
+        for(int k = 0; k < propcs.size(); k++)
+        {
+            if(propcs.get(k).getName().equals(property))
+            {
+                
+                List<PropertyField> fields = propcs.get(k).getPropertyFields();
+                names = new String[fields.size()];
+                datatypes = new String[fields.size()];
+                
+                for (int m = 0; m < fields.size(); m++) {
+                    names[m] = fields.get(m).getName();
+                    datatypes[m] = fields.get(m).getPrimitiveDataType().toString();
+                }
+                
+                
+            }
+        }
+        return Arrays.asList(names, datatypes);
+
+     }
 	/**
 	 * Gets active cycles
 	 * @param deviceName
@@ -76,7 +114,7 @@ public class JapcInfoDataObtainer
 			throws TgmException
 	{
 	    
-        System.setProperty("japc.dirservice.desc.provider.enabled", "true");        
+        System.setProperty("japc.ccs.descriptors.enabled", "true");        
 
 		DeviceDescriptor deviceDescriptor = ParameterFactory.newInstance()
 				.getDeviceDescriptor(deviceName);

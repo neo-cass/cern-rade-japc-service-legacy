@@ -4,6 +4,8 @@
 		<desc>LVservices</desc>
 		<href></href>
 		<dependencies>
+			<dep product="japc-svc-ccs" version="PRO" />
+		
 			<dep product="accsoft-commons-cache" version="PRO" />
 			<dep product="rbac-client" version="PRO" />
 			<dep product="rbac-util" version="PRO" />
@@ -53,5 +55,10 @@
 			<dep product="asm" version="3.3.1" />
 
 		</dependencies>
+		<application>
+   
+   			 <property name="japc.ccs.descriptors.enabled" value="true"/>
+  
+		</application>
 	</product>
 </products>

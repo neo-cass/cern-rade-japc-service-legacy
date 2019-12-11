@@ -1,5 +1,6 @@
 package cern.japc.japc2lv.apvobtainer;
 
+import java.util.List;
 import java.util.concurrent.ConcurrentLinkedQueue;
 
 import cern.japc.core.AcquiredParameterValue;
@@ -11,6 +12,7 @@ import cern.japc.value.SimpleDescriptor;
 import cern.japc.value.ValueDescriptor;
 import cern.japc.core.factory.ParameterFactory;
 import cern.japc.core.factory.SelectorFactory;
+import cern.japc.japc2lv.japcinformation.JapcInfoDataObtainer;
 import cern.japc.value.MapDescriptor;
 import cern.japc.value.Type;
 import cern.rbac.RbacService;
@@ -34,12 +36,17 @@ public class ApvObtainer
 	 * It is used for gettting the Japc parameter description in (ParamDescription.vi).
 	 * @param url
 	 * @return parameter type, field names and data types as JapcParameterDescriptor
-	 * @throws ParameterException
+	 * @throws ParameterException 
+	 * @throws Exception 
 	 */
-	public JapcParameterDescriptor getParameterDescriptor (String url) throws ParameterException
+	public JapcParameterDescriptor getParameterDescriptor (String url) throws ParameterException 
 	{
+
+	    System.setProperty(ParameterFactory.SYSPROP_JAPC_CCS_DESCRIPTORS_ENABLED, "true");
 		Parameter parameter = getJAPCParameter(url);
+
 		ValueDescriptor valueDescriptor = parameter.getValueDescriptor();
+
 		Type type = null;
 
 		try 
@@ -105,17 +112,13 @@ public class ApvObtainer
 	 */
 	public AcquiredParameterValue getJparameter(String url, String selector) throws ParameterException
 	{
-	    System.out.println("in apv getj");
-	    System.out.println(selector.toString().length());
-	    System.out.println(url);
+
 		Parameter p = ParameterFactory.newInstance().newParameter(url);
-		System.out.println("uhm");
 		Selector sl = SelectorFactory.newSelector(selector);
 		if(selector.toString().length() == 0)
 		{
-		    System.out.println("NULLERIONO");
+		    System.out.println("no selector");
 		}
-		System.out.println("after");
 		return p.getValue(sl);
 	}
 

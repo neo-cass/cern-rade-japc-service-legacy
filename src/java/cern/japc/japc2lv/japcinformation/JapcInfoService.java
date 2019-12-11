@@ -14,7 +14,6 @@ import javax.servlet.http.HttpServletResponse;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import cern.accsoft.timing.tgm.TgmException;
 import cern.rade.datacoding.ContainerType;
 import cern.rade.datacoding.DataContainer;
 import cern.rade.datacoding.encoderdecoder.DataContainerDecoder;
@@ -135,11 +134,6 @@ public class JapcInfoService extends HttpServlet
 		    LOGGER.error(e.getMessage());
 			ExceptionSender.sendErrorMessage(os, e);
 		} 
-		catch (TgmException e) 
-		{
-		    LOGGER.error(e.getMessage());
-			ExceptionSender.sendErrorMessage(os, e);
-		}
 		catch (ServletException e)
 		{
 		    LOGGER.error(e.getMessage());

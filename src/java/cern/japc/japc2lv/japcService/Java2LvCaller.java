@@ -318,14 +318,12 @@ public class Java2LvCaller
     public void loggedGetJParameter(ContainerLoggingWrapper containerWrapper, DataContainer outputData)
             throws IOException, ParameterException
     {
-        System.out.println("IN LoggedGetJ");
         //Reading the information from Data DataContainer
         DataContainer dataInput = containerWrapper.getDataContainer();
         String url = dataInput.getString(Japc2LvMethod.URL.getMethodName());
         System.out.println(url);
         //Get JapcParameterValue
         AcquiredParameterValue apv = selectGetOperation(dataInput, url);
-        System.out.println("after acquired");
         //Extract the information from apv to JAPCAcqParameterField format
        // acqParameterParcer.getFieldData(simpleParameterValue, fieldName)
         ArrayList<JAPCAcqParameterField> acqParamFields = acqParameterParcer.getFieldsData(apv);
@@ -370,7 +368,6 @@ public class Java2LvCaller
             } 
             else if (dataInput.isFieldSingleValue(Japc2LvMethod.DATA_TYPE.getMethodName()))
             {
-           System.out.println("getByName!!! " + Japc2LvMethod.DATA_TYPE.getMethodName());
                 DataCluster data = dataInput.getByName(Japc2LvMethod.DATA_TYPE.getMethodName());
                 DataType fieldType = data.getType();
                 String fieldName = data.getTypeDescriptor().getFieldNameDecoded();
@@ -426,10 +423,7 @@ public class Java2LvCaller
         String selector = dataInput.getString(Japc2LvMethod.SELECTOR.getMethodName());
         String methodStr = dataInput.getString(Japc2LvMethod.METHOD_NAME.getMethodName());
         
-        System.out.println(selector);
-        System.out.println(methodStr);
         Japc2LvMethod method = Japc2LvMethod.getEnum(methodStr);
-        System.out.println(method.toString());
         switch(method)
         {
         case GET_PARAMETER:
@@ -556,19 +550,24 @@ public class Java2LvCaller
      * Retrieves an information about field_names and field_types from JapcParameterDescriptor
      * @param containerWrapper
      * @param dataOutput
-     * @throws IOException
-     * @throws ParameterException
+     * @throws Exception 
      */
     public void loggedGetParameterDescription(ContainerLoggingWrapper containerWrapper, DataContainer dataOutput)
-            throws IOException, ParameterException
+            throws Exception
     {
         DataContainer dataContainer = containerWrapper.getDataContainer();
         String url = dataContainer.getString(Japc2LvMethod.URL.getMethodName());
-        JapcParameterDescriptor paramDescriptor = apvObtainer.getParameterDescriptor(url);
+        JapcParameterDescriptor paramDescriptor = null;
+
+        paramDescriptor = apvObtainer.getParameterDescriptor(url);
+
+
         dataOutput.writeString(Japc2LvMethod.PARAM_TYPE.getMethodName(), paramDescriptor.getType().toString());
        // System.out.println("Type from get: " + paramDescriptor.getType().toString());
         dataOutput.writeStringArr(Japc2LvMethod.FIELD_NAMES.getMethodName(), paramDescriptor.getFieldNames());
         dataOutput.writeStringArr(Japc2LvMethod.FIELD_TYPES.getMethodName(), paramDescriptor.getFieldDataTypes());
+        
+
     }
 
 
