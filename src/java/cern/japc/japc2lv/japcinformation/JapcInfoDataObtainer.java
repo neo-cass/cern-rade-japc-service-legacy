@@ -113,6 +113,7 @@ public class JapcInfoDataObtainer
 	public String[] readDeviceCycleNames(String deviceName)
 			throws TgmException
 	{
+	    System.out.println("READ DEVICE CYCLE NAMES");
 	    
         System.setProperty("japc.ccs.descriptors.enabled", "true");        
 
