@@ -9,6 +9,7 @@ import cern.japc.core.Parameter;
 import cern.japc.core.ParameterException;
 import cern.japc.core.Selector;
 import cern.japc.value.SimpleDescriptor;
+import cern.japc.value.SimpleParameterValue;
 import cern.japc.value.ValueDescriptor;
 import cern.japc.core.factory.ParameterFactory;
 import cern.japc.core.factory.SelectorFactory;
@@ -205,10 +206,23 @@ public class ApvObtainer
 
 	    Parameter p = ParameterFactory.newInstance().newParameter(url);      
 	    Selector sl = SelectorFactory.newSelector(selector);
+	    
+	    System.out.println("Jestem tu: "  + mpv.getString());
+	    
 	    p.setValue(sl, mpv);
 
 	}
+	public void setSimpleParameter(SimpleParameterValue spv, String url, String selector) throws ParameterException 
+    {
 
+        Parameter p = ParameterFactory.newInstance().newParameter(url);      
+        Selector sl = SelectorFactory.newSelector(selector);
+        
+        System.out.println("Jestem tu spv: "  + spv.getString());
+        
+        p.setValue(sl, spv);
+
+    }
 	/**
 	 * Sets AcquiredParameterValue to RBAC-protected URL and Selector.
 	 *
@@ -247,7 +261,35 @@ public class ApvObtainer
 		}
 	}
 	
-	
+	public void setSSecureParameter(SimpleParameterValue mpv, String url,
+            String selector, String login, String password, int requiredTokenId)
+            throws ParameterException 
+    {
+        ConcurrentLinkedQueue<RbacUser> rbacUserList = RbacService
+                .getRbacUserList();
+        Token token = RbacUserManager.getRequredToken(login, password,
+                requiredTokenId, rbacUserList);
+        
+        RbaToken rbaToken = token.getRbaToken();    
+
+    
+        MiddleTierRbaTokenHolder.set(rbaToken);
+        try
+        {
+            System.out.println("Henlo222");
+            System.out.println("sp222v? " + mpv.getString());
+            setParameter(mpv, url, selector);
+        } 
+        catch (ParameterException e)
+        {           
+            throw new ParameterException(e);
+        } 
+        finally
+        {
+            MiddleTierRbaTokenHolder.clear();
+        }
+    }
+    
 	 /**
      * Sets AcquiredParameterValue to RBAC-protected URL and Selector.
      * Used when the token is created by location because it uses the location name to retrieve the 

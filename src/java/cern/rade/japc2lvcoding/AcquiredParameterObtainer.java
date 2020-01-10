@@ -17,6 +17,7 @@ import cern.japc.value.MapParameterValue;
 import cern.japc.core.Parameter;
 import cern.japc.core.ParameterException;
 import cern.japc.value.ParameterValue;
+import cern.japc.value.SimpleDescriptor;
 import cern.japc.core.Selector;
 import cern.japc.value.SimpleParameterValue;
 import cern.japc.value.Type;
@@ -59,7 +60,7 @@ public class AcquiredParameterObtainer
      * @throws IOException
      * @throws ParameterException
      */
-    public void extractParameterValue(DataCluster dataCluster, MapParameterValue mpv, boolean useDecodedName, String url) 
+    public void extractParameterValue(DataCluster dataCluster, MapParameterValue mpv, SimpleParameterValue spv, boolean useDecodedName, String url) 
                     throws IOException, ParameterException
     {
         DataType dataType = dataCluster.getType();
@@ -84,7 +85,12 @@ public class AcquiredParameterObtainer
       //  fieldNameList.add(fieldName);
 
         byte[] data = dataCluster.getData();
+        
+        System.out.println("url  :" + url);
 
+        if(url.compareTo("RPHHB.163.STATION.4/MODE.PC") == 0){
+            dataType = DataType.ENUM16;
+        }
         //System.out.println("Datatype: " + dataType.toString());
 
         switch (dataType) 
@@ -401,6 +407,8 @@ public class AcquiredParameterObtainer
     
                 mpv.setStrings2D(fieldName, valueFlat, dims);
              //   spv = ParameterValueFactory.newParameterValue(valueFlat, dims);
+                
+                
     
                 break;
             }
@@ -454,19 +462,32 @@ public class AcquiredParameterObtainer
                 EnumType enumType = enumValueDescriptor.getEnumType();
                 EnumItem enumItem = enumType.valueOf(enumValue);
              //   spv = ParameterValueFactory.newParameterValue(enumItem);
+                
+                System.out.println("JESTEM TU GDZIE fieldname:" + fieldName + "enum item " + enumItem.getString());
                 mpv.setEnumItem(fieldName, enumItem);
                 break;
             }
     
             case ENUM16:
             {
-                short enumValue = DataDecoder.decodeShort(data);
+
+                String enumValue = DataDecoder.decodeString(data);
     
                 Parameter p = ParameterFactory.newInstance().newParameter(url);
-                EnumValueDescriptor enumValueDescriptor = (EnumValueDescriptor) p.getValueDescriptor();
+                System.out.println("hej :" + p.getValueDescriptor());
+                
+                SimpleDescriptor enumValueDescriptor = (SimpleDescriptor) p.getValueDescriptor();
                 EnumType enumType = enumValueDescriptor.getEnumType();
+                System.out.println("Enum 16 type :  " + enumType.values());
+
                 EnumItem enumItem = enumType.valueOf(enumValue);
+                System.out.println("Enum 16 item :  " + enumItem.getString());
+                System.out.println("Enum 16 item 2:  " + enumItem.toString());
+                System.out.println("Fieldname  : " + fieldName);
+                
             //    spv = ParameterValueFactory.newParameterValue(enumItem);
+                 spv.setEnumItem(enumItem);
+                 System.out.println("Ustawiony? " + spv.getEnumItem().toString());
                 mpv.setEnumItem(fieldName, enumItem);
                 break;
             }
@@ -540,7 +561,8 @@ public class AcquiredParameterObtainer
 
         for (int i = 0; i < dataClusters.size(); i++)
         {
-            extractParameterValue(dataClusters.get(i), mpV, useDecodedName, url);
+            SimpleParameterValue spv = null;
+            extractParameterValue(dataClusters.get(i), mpV, spv , useDecodedName, url);
         }
     }
 

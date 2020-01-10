@@ -65,7 +65,7 @@ public class AcquiredParameterParcer
 		Type type = parameterValue.getType();
 		
 		
-		//System.out.println("Value type: " + type.toString());
+		System.out.println("Value type: " + type.toString());
 		
 		ArrayList<JAPCAcqParameterField> fieldsList = new ArrayList<JAPCAcqParameterField>();
 		if (parameterValue instanceof SimpleParameterValue)
@@ -123,9 +123,21 @@ public class AcquiredParameterParcer
 		else if (vt.equals(ValueType.ENUM))
 		{
 			//TODO add support
-
-			fieldData.setValue(simpleParameterValue.getEnumItem());
-			fieldData.setFieldType(DataType.ENUM);
+		    
+//		    System.out.println("Type: " + vt);
+//		    System.out.println("Enumitem: " + simpleParameterValue.getEnumItem());
+//		    System.out.println("EnumitemString2: " + simpleParameterValue.getEnumItem().toString());
+//		    simpleParameterValue.getEnumItem().getString();
+		    //  add name {jenum} in labview
+			
+		    //fieldData.setValue(simpleParameterValue.getEnumItem());
+			
+		    //fieldData.setValue(simpleParameterValue.getEnumItem().toString());
+		    
+		    fieldData.setValue(simpleParameterValue.getEnumItem().getString());
+		    
+		    fieldData.setFieldType(DataType.STRING);
+			
 		}
 	    else if(vt.equals(ValueType.ENUM_SET))
 	    {

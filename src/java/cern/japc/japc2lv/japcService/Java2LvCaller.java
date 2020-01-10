@@ -7,8 +7,10 @@ import org.springframework.beans.factory.annotation.Autowired;
 
 import cern.japc.core.AcquiredParameterValue;
 import cern.japc.value.MapParameterValue;
+import cern.japc.value.SimpleParameterValue;
 import cern.japc.core.ParameterException;
 import cern.japc.core.factory.MapParameterValueFactory;
+import cern.japc.core.factory.SimpleParameterValueFactory;
 import cern.japc.japc2lv.mode.Mode;
 import cern.japc.japc2lv.apvobtainer.ApvObtainer;
 import cern.japc.japc2lv.apvobtainer.JapcParameterDescriptor;
@@ -472,11 +474,13 @@ public class Java2LvCaller
         DataContainer inputData = containerWrapper.getDataContainer();
         String url = inputData.getString(Japc2LvMethod.URL.getMethodName());
         MapParameterValue mpV = MapParameterValueFactory.newMapParameterValue();
-        
+        SimpleParameterValue spv = SimpleParameterValueFactory.newSimpleParameterValue();
   
         // generation JAPC parameter data to set        
         if (inputData.getByName(Japc2LvMethod.IS_OLD_VERSION.getMethodName()) != null)
-        {
+        {         
+            System.out.println("GET BY NA<ME?");
+
             DataContainer data = inputData.getCluster(Japc2LvMethod.DATA.getMethodName());
             acqParameterObtainer.extractParameterValues(data, mpV, false, url);
         }
@@ -487,8 +491,10 @@ public class Java2LvCaller
         }
         else if (inputData.isFieldSingleValue(Japc2LvMethod.DATA.getMethodName()))
         {
+            System.out.println("JESTEM TUTAJ? CZY NIE JESTEM");
             DataCluster data = inputData.getByName(Japc2LvMethod.DATA.getMethodName());
-            acqParameterObtainer.extractParameterValue(data, mpV, true, url);
+            acqParameterObtainer.extractParameterValue(data, mpV, spv, true, url);
+            System.out.println("Zycie to chuj : " + spv.getEnumItem().toString());
         }
         else
         {
@@ -497,7 +503,7 @@ public class Java2LvCaller
         }
         
    //    AcquiredParameterValue apv = acqParameterObtainer.createApv(url, strSelector, mpV);      
-        selectSetOperation(inputData,mpV, url);
+        selectSetOperation(inputData,mpV, spv, url);
     }
 
 
@@ -509,7 +515,7 @@ public class Java2LvCaller
      * @throws IOException
      * @throws ParameterException
      */
-    private void selectSetOperation(DataContainer inputData, MapParameterValue mpv, String url)
+    private void selectSetOperation(DataContainer inputData, MapParameterValue mpv, SimpleParameterValue spv, String url)
             throws IOException, ParameterException
     {
         String methodStr = inputData.getString(Japc2LvMethod.METHOD_NAME.getMethodName());
@@ -528,7 +534,9 @@ public class Java2LvCaller
             String userName = inputData.getString(Japc2LvMethod.USER.getMethodName());
             String password = inputData.getString(Japc2LvMethod.PASSWORD.getMethodName());
             int tokenSerialID = inputData.getInt(Japc2LvMethod.TOKEN_ID.getMethodName());
-            apvObtainer.setSecureParameter(mpv, url, strSelector, userName, password, tokenSerialID);
+            System.out.println("spv: " + spv.getEnumItem().toString());
+            apvObtainer.setSSecureParameter(spv, url, strSelector, userName, password, tokenSerialID);
+            //apvObtainer.setSecureParameter(mpv, url, strSelector, userName, password, tokenSerialID);
             break;
         }
         case SET_SECURE_BY_LOCATION_PARAMETER:  

@@ -12,6 +12,7 @@ import cern.japc.value.MapParameterValue;
 import cern.japc.core.ParameterException;
 import cern.japc.value.SimpleParameterValue;
 import cern.japc.core.factory.MapParameterValueFactory;
+import cern.japc.core.factory.SimpleParameterValueFactory;
 import cern.rade.datacoding.ContainerType;
 import cern.rade.datacoding.DataCluster;
 import cern.rade.datacoding.DataContainer;
@@ -39,13 +40,13 @@ public class AcquiredParameterObtainerTest {
 	//	ArrayList<SimpleParameterValue> spvList = new ArrayList<SimpleParameterValue>();
 		MapParameterValue mpV = MapParameterValueFactory.newValue();
 		
-		
-		acqParameterObtainer.extractParameterValue(dataCluster, mpV, true, "");
+		SimpleParameterValue spv = SimpleParameterValueFactory.newSimpleParameterValue();
+		acqParameterObtainer.extractParameterValue(dataCluster, mpV, spv, true, "");
 		
 		assertEquals(mpV.size(), 1);
 		assertEquals(mpV.size(), 1);
 		
-		SimpleParameterValue spv = mpV.get("data");
+		 spv = mpV.get("data");
 		
 		int[] encoded = spv.getInts();
 		
