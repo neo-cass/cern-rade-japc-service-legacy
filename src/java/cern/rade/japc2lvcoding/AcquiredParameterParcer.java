@@ -64,6 +64,7 @@ public class AcquiredParameterParcer
 		
 		Type type = parameterValue.getType();
 		
+		
 		//System.out.println("Value type: " + type.toString());
 		
 		ArrayList<JAPCAcqParameterField> fieldsList = new ArrayList<JAPCAcqParameterField>();
@@ -108,7 +109,6 @@ public class AcquiredParameterParcer
 		JAPCAcqParameterField fieldData = new JAPCAcqParameterField();
 		fieldData.setFieldName(fieldName);
 		ValueType vt = simpleParameterValue.getValueType();
-		//System.out.println("dataType:" + vt.toString());
 		
 		if (vt.equals(ValueType.UNDEFINED)) 
 		{
@@ -120,12 +120,13 @@ public class AcquiredParameterParcer
 			fieldData.setValue(simpleParameterValue.getString());
 			fieldData.setFieldType(DataType.STRING);
 		}
-//		else if (vt.equals(ValueType.ENUM))
-//		{
-//			//TODO add support
-//			fieldData.setValue(simpleParameterValue.getEnumItem());
-//			fieldData.setFieldType(DataType.ENUM);
-//		}
+		else if (vt.equals(ValueType.ENUM))
+		{
+			//TODO add support
+
+			fieldData.setValue(simpleParameterValue.getEnumItem());
+			fieldData.setFieldType(DataType.ENUM);
+		}
 	    else if(vt.equals(ValueType.ENUM_SET))
 	    {
 	       
