@@ -86,9 +86,8 @@ public class AcquiredParameterObtainer
 
         byte[] data = dataCluster.getData();
         
-        System.out.println("url  :" + url);
 
-        if(url.compareTo("RPHHB.163.STATION.4/MODE.PC") == 0){
+        if((url.compareTo("RPHHB.163.STATION.4/MODE.PC") == 0) || (url.compareTo("RPHHB.163.STATION.3/MODE.PC") == 0)){
             dataType = DataType.ENUM16;
         }
         //System.out.println("Datatype: " + dataType.toString());
@@ -99,12 +98,14 @@ public class AcquiredParameterObtainer
             {
                 boolean value = DataDecoder.decodeBoolean(data);
                 mpv.setBoolean(fieldName, value);
+                spv.setBoolean(fieldName, value);
                 break;
             }
             case BOOLEAN_ARR:
             {
                 boolean[] value = DataDecoder.decodeBooleanArr(data);
                 mpv.setBooleans(fieldName, value);
+                spv.setBooleans(fieldName, value);
                 break;
             }
             case BOOLEAN_2D_ARR: 
@@ -130,6 +131,7 @@ public class AcquiredParameterObtainer
                 }
              //   spv = ParameterValueFactory.newParameterValue(valueFlat, dims);
                 mpv.setBooleans2D(fieldName, valueFlat, dims);
+                spv.setBooleans2D(fieldName, valueFlat, dims);
                 break;
             }
             case INT:
@@ -137,6 +139,7 @@ public class AcquiredParameterObtainer
                 int value = DataDecoder.decodeInt(data);
             //    spv = ParameterValueFactory.newParameterValue(value);
                 mpv.setInt(fieldName, value);
+                spv.setInt(fieldName, value);
                 break;
             }
             case INT_ARR: 
@@ -144,6 +147,7 @@ public class AcquiredParameterObtainer
                 int[] value = DataDecoder.decodeIntArr(data);
                // spv = ParameterValueFactory.newParameterValue(value);
                 mpv.setInts(fieldName, value);
+                spv.setInts(fieldName, value);
                 break;
             }
             case INT_2D_ARR: 
@@ -169,7 +173,7 @@ public class AcquiredParameterObtainer
                 }
             //    spv = ParameterValueFactory.newParameterValue(valueFlat, dims);
                 mpv.setInts2D(fieldName, valueFlat, dims);
-    
+                spv.setInts2D(fieldName, valueFlat, dims);
                 break;
             }
             case BYTE: 
@@ -177,12 +181,14 @@ public class AcquiredParameterObtainer
                 byte value = DataDecoder.decodeByte(data);
               //  spv = ParameterValueFactory.newParameterValue(value);
                 mpv.setByte(fieldName, value);
+                spv.setByte(fieldName, value);
                 break;
             }
             case BYTE_ARR: 
             {
                 byte[] value = DataDecoder.decodeByteArr(data);
                 mpv.setBytes(fieldName, value);
+                spv.setBytes(fieldName, value);
          //       spv = ParameterValueFactory.newParameterValue(value);
                 break;
             }
@@ -210,6 +216,7 @@ public class AcquiredParameterObtainer
     
            //     spv = ParameterValueFactory.newParameterValue(valueFlat, dims);
                 mpv.setBytes2D(fieldName, valueFlat, dims);
+                spv.setBytes2D(fieldName, valueFlat, dims);
                 break;
             }
             case SHORT: 
@@ -217,6 +224,7 @@ public class AcquiredParameterObtainer
                 short value = DataDecoder.decodeShort(data);
         //        spv = ParameterValueFactory.newParameterValue(value);
                 mpv.setShort(fieldName, value);
+                spv.setShort(fieldName, value);
                 break;
             }
             case SHORT_ARR: 
@@ -224,6 +232,7 @@ public class AcquiredParameterObtainer
                 short[] value = DataDecoder.decodeShortArr(data);
              //   spv = ParameterValueFactory.newParameterValue(value);
                 mpv.setShorts(fieldName, value);
+                spv.setShorts(fieldName, value);
                 break;
             }
             case SHORT_2D_ARR:
@@ -249,6 +258,7 @@ public class AcquiredParameterObtainer
                 }    
                // spv = ParameterValueFactory.newParameterValue(valueFlat, dims);
                 mpv.setShorts2D(fieldName,valueFlat, dims);
+                spv.setShorts2D(fieldName, valueFlat, dims);
                 break;
             }
     
@@ -257,6 +267,7 @@ public class AcquiredParameterObtainer
                 long value = DataDecoder.decodeLong(data);
               //  spv = ParameterValueFactory.newParameterValue(value);
                 mpv.setLong(fieldName, value);
+                spv.setLong(fieldName, value);
                 break;
             }
             case LONG_ARR: 
@@ -264,6 +275,7 @@ public class AcquiredParameterObtainer
                 long[] value = DataDecoder.decodeLongArr(data);
                // spv = ParameterValueFactory.newParameterValue(value);
                 mpv.setLongs(fieldName, value);
+                spv.setLongs(fieldName, value);
                 break;
             }
             case LONG_2D_ARR:
@@ -289,6 +301,7 @@ public class AcquiredParameterObtainer
                 }
                // spv = ParameterValueFactory.newParameterValue(valueFlat, dims);
                 mpv.setLongs2D(fieldName, valueFlat, dims);
+                spv.setLongs2D(fieldName,valueFlat, dims);
                 break;
             }
             case FLOAT:
@@ -296,6 +309,7 @@ public class AcquiredParameterObtainer
                 float value = DataDecoder.decodeFloat(data);
         //        spv = ParameterValueFactory.newParameterValue(value);
                 mpv.setFloat(fieldName, value);
+                spv.setFloat(fieldName, value);
                 break;
             }
             case FLOAT_ARR: 
@@ -303,6 +317,7 @@ public class AcquiredParameterObtainer
                 float[] value = DataDecoder.decodeFloatArr(data);
            //     spv = ParameterValueFactory.newParameterValue(value);
                 mpv.setFloats(fieldName, value);
+                spv.setFloats(fieldName, value);
                 break;
             }
             case FLOAT_2D_ARR: 
@@ -329,6 +344,7 @@ public class AcquiredParameterObtainer
     
              //   spv = ParameterValueFactory.newParameterValue(valueFlat, dims);
                 mpv.setFloats2D(fieldName, valueFlat, dims);
+                spv.setFloats2D(fieldName,valueFlat, dims);
                 break;
             }
             case DOUBLE: 
@@ -336,6 +352,7 @@ public class AcquiredParameterObtainer
                 double value = DataDecoder.decodeDouble(data);
           //      spv = ParameterValueFactory.newParameterValue(value);
                 mpv.setDouble(fieldName, value);
+                spv.setDouble(fieldName,value);
                 break;
             }
             case DOUBLE_ARR: 
@@ -343,6 +360,7 @@ public class AcquiredParameterObtainer
                 double[] value = DataDecoder.decodeDoubleArr(data);
                 //spv = ParameterValueFactory.newParameterValue(value);
                 mpv.setDoubles(fieldName, value);
+                spv.setDoubles(fieldName,value);
                 break;
             }
             case DOUBLE_2D_ARR: 
@@ -367,6 +385,7 @@ public class AcquiredParameterObtainer
     
           //      spv = ParameterValueFactory.newParameterValue(valueFlat, dims);
                 mpv.setDoubles2D(fieldName, valueFlat, dims);
+                spv.setDoubles2D(fieldName,valueFlat, dims);
                 break;
             }
             case STRING:
@@ -374,6 +393,7 @@ public class AcquiredParameterObtainer
                 String value = DataDecoder.decodeString(data);
            //     spv = ParameterValueFactory.newParameterValue(value);
                 mpv.setString(fieldName, value);
+                spv.setString(fieldName,value);
                 break;
             }
             case STRING_ARR: 
@@ -381,6 +401,7 @@ public class AcquiredParameterObtainer
                 String[] value = DataDecoder.decodeStringArr(data);
            //     spv = ParameterValueFactory.newParameterValue(value);                
                 mpv.setStrings(fieldName, value);
+                spv.setStrings(fieldName,value);
                 break;
             }
             case STRING_2D_ARR:
@@ -406,6 +427,7 @@ public class AcquiredParameterObtainer
                 }
     
                 mpv.setStrings2D(fieldName, valueFlat, dims);
+                spv.setStrings2D(fieldName,valueFlat, dims);
              //   spv = ParameterValueFactory.newParameterValue(valueFlat, dims);
                 
                 
@@ -448,7 +470,7 @@ public class AcquiredParameterObtainer
                  DiscreteFunctionList discreteFunctionList = DiscreteFunctions.buildDiscreteFunctionList(xArray, yArray);
                  mpv.setDiscreteFunction(fieldName, discreteFunctionList.getFunction(0));
                
-
+                 spv.setDiscreteFunction(fieldName,discreteFunctionList.getFunction(0));
                  
                 break;
             }
@@ -463,8 +485,8 @@ public class AcquiredParameterObtainer
                 EnumItem enumItem = enumType.valueOf(enumValue);
              //   spv = ParameterValueFactory.newParameterValue(enumItem);
                 
-                System.out.println("JESTEM TU GDZIE fieldname:" + fieldName + "enum item " + enumItem.getString());
                 mpv.setEnumItem(fieldName, enumItem);
+                spv.setEnumItem(fieldName,enumItem);
                 break;
             }
     
@@ -474,21 +496,18 @@ public class AcquiredParameterObtainer
                 String enumValue = DataDecoder.decodeString(data);
     
                 Parameter p = ParameterFactory.newInstance().newParameter(url);
-                System.out.println("hej :" + p.getValueDescriptor());
                 
                 SimpleDescriptor enumValueDescriptor = (SimpleDescriptor) p.getValueDescriptor();
                 EnumType enumType = enumValueDescriptor.getEnumType();
-                System.out.println("Enum 16 type :  " + enumType.values());
 
                 EnumItem enumItem = enumType.valueOf(enumValue);
-                System.out.println("Enum 16 item :  " + enumItem.getString());
-                System.out.println("Enum 16 item 2:  " + enumItem.toString());
-                System.out.println("Fieldname  : " + fieldName);
+       
                 
             //    spv = ParameterValueFactory.newParameterValue(enumItem);
-                 spv.setEnumItem(enumItem);
-                 System.out.println("Ustawiony? " + spv.getEnumItem().toString());
+                
+                 spv.setEnumItem(fieldName, enumItem);
                 mpv.setEnumItem(fieldName, enumItem);
+               
                 break;
             }
     
@@ -502,6 +521,7 @@ public class AcquiredParameterObtainer
                 EnumItem enumItem = enumType.valueOf(enumValue);
             //    spv = ParameterValueFactory.newParameterValue(enumItem);
                 mpv.setEnumItem(fieldName, enumItem);
+                spv.setEnumItem(fieldName,enumItem);
                 break;
             }
     
@@ -515,6 +535,7 @@ public class AcquiredParameterObtainer
                 EnumItem enumItem = enumType.valueOf(enumValue);
             //    spv = ParameterValueFactory.newParameterValue(enumItem);
                 mpv.setEnumItem(fieldName, enumItem);
+                spv.setEnumItem(fieldName,enumItem);
                 break;
             }
     
@@ -528,6 +549,7 @@ public class AcquiredParameterObtainer
                 EnumItem enumItem = enumType.valueOf(enumValue);
             //    spv = ParameterValueFactory.newParameterValue(enumItem);
                 mpv.setEnumItem(fieldName, enumItem);
+                spv.setEnumItem(fieldName,enumItem);
                 break;
             }
     
@@ -541,6 +563,7 @@ public class AcquiredParameterObtainer
                 EnumItem enumItem = enumType.valueOf(enumValue);
             //    spv = ParameterValueFactory.newParameterValue(enumItem);
                 mpv.setEnumItem(fieldName, enumItem);
+                spv.setEnumItem(fieldName,enumItem);
                 break;
             }
     
@@ -554,14 +577,14 @@ public class AcquiredParameterObtainer
     }
 
     public void extractParameterValues(DataContainer data, 
-           MapParameterValue mpV, boolean useDecodedName, String url) 
+           MapParameterValue mpV, SimpleParameterValue spv, boolean useDecodedName, String url) 
                     throws IOException, ParameterException 
     {
         List<DataCluster> dataClusters = data.getDataClusters();
 
         for (int i = 0; i < dataClusters.size(); i++)
         {
-            SimpleParameterValue spv = null;
+            //SimpleParameterValue spv = SimpleParameterValueFactory.newSimpleParameterValue();
             extractParameterValue(dataClusters.get(i), mpV, spv , useDecodedName, url);
         }
     }

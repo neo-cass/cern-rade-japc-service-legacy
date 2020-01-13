@@ -159,7 +159,6 @@ public class Java2LvCaller
         
         boolean isActivated = lvClient.isActivated();
 
-        System.out.println("IS ACTIVATED? " + isActivated);
         
         outputData.writeInt(Japc2LvMethod.NOTIF_PORT.getMethodName(), notifierPort);
         outputData.writeInt(Japc2LvMethod.SENDER_PORT.getMethodName(), senderPort);
@@ -323,13 +322,11 @@ public class Java2LvCaller
         //Reading the information from Data DataContainer
         DataContainer dataInput = containerWrapper.getDataContainer();
         String url = dataInput.getString(Japc2LvMethod.URL.getMethodName());
-        System.out.println(url);
         //Get JapcParameterValue
         AcquiredParameterValue apv = selectGetOperation(dataInput, url);
         //Extract the information from apv to JAPCAcqParameterField format
        // acqParameterParcer.getFieldData(simpleParameterValue, fieldName)
         ArrayList<JAPCAcqParameterField> acqParamFields = acqParameterParcer.getFieldsData(apv);
-        System.out.println(acqParamFields.toString());
         checkUrlFormatted(url, acqParamFields);
         writeJapcDataInDataContainer(outputData, dataInput, url, apv, acqParamFields);
     }
@@ -439,9 +436,7 @@ public class Java2LvCaller
             String userName = dataInput.getString(Japc2LvMethod.USER.getMethodName());
             String password = dataInput.getString(Japc2LvMethod.PASSWORD.getMethodName());
             int tokenId = dataInput.getInt(Japc2LvMethod.TOKEN_ID.getMethodName());       
-            System.out.println(userName);
             apv = apvObtainer.getJparameter(url, selector, userName, password, tokenId);
-            System.out.println("got j parameter xd");
             break;
         }
         case GET_SECURE_BY_LOCATION_PARAMETER:
@@ -475,26 +470,26 @@ public class Java2LvCaller
         String url = inputData.getString(Japc2LvMethod.URL.getMethodName());
         MapParameterValue mpV = MapParameterValueFactory.newMapParameterValue();
         SimpleParameterValue spv = SimpleParameterValueFactory.newSimpleParameterValue();
-  
-        // generation JAPC parameter data to set        
+        boolean result = inputData.isFieldCluster(Japc2LvMethod.DATA.getMethodName());
+        
+        // generation JAPC parameter data to set      
+        
         if (inputData.getByName(Japc2LvMethod.IS_OLD_VERSION.getMethodName()) != null)
         {         
-            System.out.println("GET BY NA<ME?");
 
             DataContainer data = inputData.getCluster(Japc2LvMethod.DATA.getMethodName());
-            acqParameterObtainer.extractParameterValues(data, mpV, false, url);
+            acqParameterObtainer.extractParameterValues(data, mpV, spv, false, url);
         }
         else if (inputData.isFieldCluster(Japc2LvMethod.DATA.getMethodName()))
         {
             DataContainer data = inputData.getCluster(Japc2LvMethod.DATA.getMethodName());
-            acqParameterObtainer.extractParameterValues(data, mpV, true, url);
+            acqParameterObtainer.extractParameterValues(data, mpV, spv, true, url);
+
         }
         else if (inputData.isFieldSingleValue(Japc2LvMethod.DATA.getMethodName()))
         {
-            System.out.println("JESTEM TUTAJ? CZY NIE JESTEM");
             DataCluster data = inputData.getByName(Japc2LvMethod.DATA.getMethodName());
             acqParameterObtainer.extractParameterValue(data, mpV, spv, true, url);
-            System.out.println("Zycie to chuj : " + spv.getEnumItem().toString());
         }
         else
         {
@@ -534,9 +529,8 @@ public class Java2LvCaller
             String userName = inputData.getString(Japc2LvMethod.USER.getMethodName());
             String password = inputData.getString(Japc2LvMethod.PASSWORD.getMethodName());
             int tokenSerialID = inputData.getInt(Japc2LvMethod.TOKEN_ID.getMethodName());
-            System.out.println("spv: " + spv.getEnumItem().toString());
-            apvObtainer.setSSecureParameter(spv, url, strSelector, userName, password, tokenSerialID);
-            //apvObtainer.setSecureParameter(mpv, url, strSelector, userName, password, tokenSerialID);
+            //apvObtainer.setSSecureParameter(spv, url, strSelector, userName, password, tokenSerialID);
+            apvObtainer.setSecureParameter(mpv, url, strSelector, userName, password, tokenSerialID);
             break;
         }
         case SET_SECURE_BY_LOCATION_PARAMETER:  

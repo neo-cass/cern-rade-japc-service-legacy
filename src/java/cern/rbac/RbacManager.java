@@ -46,7 +46,6 @@ public class RbacManager
 
 	public RbaToken login() throws LoginException, AuthenticationException
 	{
-	    System.out.println("token loggoimg IIIN");
 
         RbaToken t = client.loginExplicit(login,password);
 

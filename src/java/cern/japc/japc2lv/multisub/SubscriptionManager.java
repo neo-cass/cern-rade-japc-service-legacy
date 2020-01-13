@@ -267,7 +267,6 @@ public class SubscriptionManager
 	    System.out.println("CHECKING SUBSCIBERS TO REMOVE");
 		if (subscriber != null)
 		{
-		    System.out.println("CHECKING SUBSCIBERS TO REMOVE2");
 			DataListenerAbstract listener = listenersManager.findListener(subscriber);
 			if (listener != null) 
 			{

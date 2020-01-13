@@ -45,11 +45,9 @@ public class RbacCaller
 		String password = dataInput.getString(Rbac2LvMethod.PASSWORD.getMethodName());
 		
 		Token token = new Token(applicationName, userName, password);
-		System.out.println("token login");
 		// System.out.println(token.toString());
 		token.login();
 
-	      System.out.println("afyer token login");
 
 		RbacUserManager.addTokenToRbacUserList(token, rbacUserList);
 		

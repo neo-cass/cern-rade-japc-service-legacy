@@ -118,7 +118,6 @@ public class ApvObtainer
 		Selector sl = SelectorFactory.newSelector(selector);
 		if(selector.toString().length() == 0)
 		{
-		    System.out.println("no selector");
 		}
 		return p.getValue(sl);
 	}
@@ -207,22 +206,11 @@ public class ApvObtainer
 	    Parameter p = ParameterFactory.newInstance().newParameter(url);      
 	    Selector sl = SelectorFactory.newSelector(selector);
 	    
-	    System.out.println("Jestem tu: "  + mpv.getString());
 	    
 	    p.setValue(sl, mpv);
 
 	}
-	public void setSimpleParameter(SimpleParameterValue spv, String url, String selector) throws ParameterException 
-    {
 
-        Parameter p = ParameterFactory.newInstance().newParameter(url);      
-        Selector sl = SelectorFactory.newSelector(selector);
-        
-        System.out.println("Jestem tu spv: "  + spv.getString());
-        
-        p.setValue(sl, spv);
-
-    }
 	/**
 	 * Sets AcquiredParameterValue to RBAC-protected URL and Selector.
 	 *
@@ -261,34 +249,7 @@ public class ApvObtainer
 		}
 	}
 	
-	public void setSSecureParameter(SimpleParameterValue mpv, String url,
-            String selector, String login, String password, int requiredTokenId)
-            throws ParameterException 
-    {
-        ConcurrentLinkedQueue<RbacUser> rbacUserList = RbacService
-                .getRbacUserList();
-        Token token = RbacUserManager.getRequredToken(login, password,
-                requiredTokenId, rbacUserList);
-        
-        RbaToken rbaToken = token.getRbaToken();    
 
-    
-        MiddleTierRbaTokenHolder.set(rbaToken);
-        try
-        {
-            System.out.println("Henlo222");
-            System.out.println("sp222v? " + mpv.getString());
-            setParameter(mpv, url, selector);
-        } 
-        catch (ParameterException e)
-        {           
-            throw new ParameterException(e);
-        } 
-        finally
-        {
-            MiddleTierRbaTokenHolder.clear();
-        }
-    }
     
 	 /**
      * Sets AcquiredParameterValue to RBAC-protected URL and Selector.

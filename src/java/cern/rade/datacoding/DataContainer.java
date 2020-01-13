@@ -1,4 +1,4 @@
-/**
+ /**
  *
  */
 package cern.rade.datacoding;
@@ -784,6 +784,8 @@ public class DataContainer
 		
 		boolean isCluster = (dataCluster.getType()==DataType.CLUSTER);
 
+		if(isCluster)  { 
+		}
 		boolean clusterWithSingleTypes = true;
 
 		if (!isCluster)
@@ -797,7 +799,8 @@ public class DataContainer
 		{
 		    clusterWithSingleTypes = clusterWithSingleTypes && typeDescriptor.isSingleType();
 		}
-
+        if(isCluster)  { 
+        }
 		return clusterWithSingleTypes;
 	}
 

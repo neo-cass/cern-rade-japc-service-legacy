@@ -84,12 +84,10 @@ public class RbacService extends HttpServlet
 				
                 ContainerLoggingWrapper containerWrapper = new ContainerLoggingWrapper(dataInput, request.getRemoteAddr());
                    
-                System.out.println("IN rbac:");
 				switch(methodName)
 				{
 				    case CREATE_NEW_TOKEN:
     				{
-    				    System.out.println("create new token" + containerWrapper.toString() + dataOutput.toString() + rbacUserList.toString());
     					rbacCaller.loggedCreateNewToken(containerWrapper, dataOutput, rbacUserList);
     					dos = new DataOutputStream(os);
     					DataContainerEncoder.encodeAsArray(dataOutput, dos);
