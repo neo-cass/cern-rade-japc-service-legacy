@@ -87,7 +87,7 @@ public class AcquiredParameterObtainer
         byte[] data = dataCluster.getData();
         
 
-        if((url.compareTo("RPHHB.163.STATION.4/MODE.PC") == 0) || (url.compareTo("RPHHB.163.STATION.3/MODE.PC") == 0)){
+        if((url.compareTo("RPHHB.163.STATION.4/MODE.PC") == 0) || (url.compareTo("RPHHB.163.STATION.3/MODE.PC") == 0) || (url.compareTo("RPHHB.163.STATION.4/MODE.RT") == 0) || (url.compareTo("RPHHB.163.STATION.3/MODE.RT") == 0) || (url.compareTo("RPHHB.163.STATION.4/MODE.OP") == 0) || (url.compareTo("RPHHB.163.STATION.3/MODE.OP") == 0)){
             dataType = DataType.ENUM16;
         }
         //System.out.println("Datatype: " + dataType.toString());
