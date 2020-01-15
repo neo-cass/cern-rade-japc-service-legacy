@@ -33,11 +33,11 @@
 			<dep product="lhc-concentration-server" version="PRO"/>
 			
 			<dep product="jta" version="PRO" />		
-			<dep product="spring-aop" version="5.1.2.RELEASE" />
-			<dep product="spring-context" version="5.1.2.RELEASE" />
-			<dep product="spring-beans" version="5.1.2.RELEASE" />
-			<dep product="spring-aspects" version="5.1.2.RELEASE" />
-			<dep product="spring-webmvc" version="5.1.2.RELEASE" />
+			<dep product="spring-aop" version="PRO" />
+			<dep product="spring-context" version="PRO" />
+			<dep product="spring-beans" version="PRO" />
+			<dep product="spring-aspects" version="PRO" />
+			<dep product="spring-webmvc" version="PRO" />
 			<dep product="commons-logging" version="PRO" />
 			<dep product="ojdbc6" version="11.2.0.3" />
 			<dep product="orai18n" version="PRO" />
@@ -46,7 +46,7 @@
 			<dep product="junit" version="PRO" />
 			<dep product="laser-source-ext" version="PRO" />
 			<dep product="mockito-core" version="PRO" />
-			<dep product="cglib" version="2.2" />
+			<dep product="cglib" version="PRO" />
 
 			<dep product="slf4j-api" version="PRO" />   
 			<dep product="slf4j-log4j12" version="PRO"/>	
