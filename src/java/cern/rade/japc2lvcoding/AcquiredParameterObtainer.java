@@ -22,6 +22,7 @@ import cern.japc.core.Selector;
 import cern.japc.value.SimpleParameterValue;
 import cern.japc.value.Type;
 import cern.japc.value.ValueDescriptor;
+import cern.japc.value.ValueType;
 import cern.japc.core.ValueHeader;
 import cern.japc.core.factory.MapParameterValueFactory;
 import cern.japc.core.factory.ParameterFactory;
@@ -86,11 +87,60 @@ public class AcquiredParameterObtainer
 
         byte[] data = dataCluster.getData();
         
+        //System.out.println("SPV TYPE : "  + );
 
-        if((url.compareTo("RPHHB.163.STATION.3/REF.FUNC.TYPE") == 0) || (url.compareTo("RPHHB.163.STATION.4/REF.FUNC.TYPE") == 0) || (url.compareTo("RPHHB.163.STATION.4/MODE.PC") == 0) || (url.compareTo("RPHHB.163.STATION.3/MODE.PC") == 0) || (url.compareTo("RPHHB.163.STATION.4/MODE.RT") == 0) || (url.compareTo("RPHHB.163.STATION.3/MODE.RT") == 0) || (url.compareTo("RPHHB.163.STATION.4/MODE.OP") == 0) || (url.compareTo("RPHHB.163.STATION.3/MODE.OP") == 0)){
-            dataType = DataType.ENUM16;
+        Parameter pt = ParameterFactory.newInstance().newParameter(url);
+        SimpleDescriptor valueDescr =  (SimpleDescriptor)pt.getValueDescriptor();
+        String dType = valueDescr.getValueType().toString();
+        DataType lv_datatype = DataType.INT;
+        System.out.println("CO TO ZA TYP: " + dType);
+
+        if(dType.compareTo("Enum") == 0)
+        {
+            System.out.println("Jestem tu: " + dType);
+            System.out.println("Jestem tu lv_datatype: " + lv_datatype);
+            switch (dataType) {
+            case BYTE:
+                lv_datatype = DataType.BYTE;
+                break;
+            case SHORT:
+                lv_datatype = DataType.SHORT;
+                break;
+            case INT:
+                lv_datatype = DataType.INT;
+                break;
+            case LONG:
+                lv_datatype = DataType.LONG;
+                break;
+            case STRING:
+                lv_datatype = DataType.STRING;
+                break;
+            default:
+                System.out.println("DataType stays?");
+                
+            // check type from labview and put it to proper enum case
+            }
+            dataType = DataType.ENUM;
+
+            
         }
-        //System.out.println("Datatype: " + dataType.toString());
+//        if((url.compareTo("RPHHB.163.STATION.3/REF.FUNC.TYPE") == 0) || (url.compareTo("RPHHB.163.STATION.4/REF.FUNC.TYPE") == 0) || (url.compareTo("RPHHB.163.STATION.4/MODE.PC") == 0) || (url.compareTo("RPHHB.163.STATION.3/MODE.PC") == 0) || (url.compareTo("RPHHB.163.STATION.4/MODE.RT") == 0) || (url.compareTo("RPHHB.163.STATION.3/MODE.RT") == 0) || (url.compareTo("RPHHB.163.STATION.4/MODE.OP") == 0) || (url.compareTo("RPHHB.163.STATION.3/MODE.OP") == 0)){
+//            
+//            //Parameter p = ParameterFactory.newInstance().newParameter(url);
+//            //ValueDescriptor enumValueDescr =  p.getValueDescriptor();
+//            //System.out.println("set type:" + enumValueDescr.getType());
+//            
+//            dataType = DataType.ENUM16;
+//        }
+//
+//        if((url.compareTo("PSBEJ.867_EK_MODULE_0_1/AcquisitionDataDevice#mode_received") == 0)) {
+//            Parameter par = ParameterFactory.newInstance().newParameter(url);
+//            SimpleDescriptor enumValueDescr =  (SimpleDescriptor)par.getValueDescriptor();
+//            System.out.println("set type:" + enumValueDescr.getValueType());
+//            
+//            dataType = DataType.ENUM16;
+//        }
+//        //System.out.println("Datatype: " + dataType.toString());
 
         switch (dataType) 
         {
@@ -493,22 +543,27 @@ public class AcquiredParameterObtainer
             case ENUM16:
             {
 
-                String enumValue = DataDecoder.decodeString(data);
-    
+                //String enumValue = DataDecoder.decodeString(data);
+                
+                int code = DataDecoder.decodeInt(data);
                 Parameter p = ParameterFactory.newInstance().newParameter(url);
                 
                 SimpleDescriptor enumValueDescriptor = (SimpleDescriptor) p.getValueDescriptor();
                 EnumType enumType = enumValueDescriptor.getEnumType();
 
-                EnumItem enumItem = enumType.valueOf(enumValue);
-       
+                //EnumItem enumItem = enumType.valueOf(enumValue);
+                EnumItem enumItem2 = enumType.valueOf(code);
+                //System.out.println("String enum : " + enumItem2.toString());
+
+                System.out.println("Code enum : " + enumItem2.toString());
                 
             //    spv = ParameterValueFactory.newParameterValue(enumItem);
                 
-                 spv.setEnumItem(fieldName, enumItem);
-                mpv.setEnumItem(fieldName, enumItem);
+                 //spv.setEnumItem(fieldName, enumItem);
+                 //mpv.setEnumItem(fieldName, enumItem);
+                throw new ParameterException("help") ;
                
-                break;
+                //break;
             }
     
             case ENUM32: 
@@ -566,7 +621,60 @@ public class AcquiredParameterObtainer
                 spv.setEnumItem(fieldName,enumItem);
                 break;
             }
-    
+            case ENUM:
+            {
+                //String enumValue = DataDecoder.decodeString(data);
+                
+                Parameter p = ParameterFactory.newInstance().newParameter(url);
+                
+                SimpleDescriptor enumValueDescriptor = (SimpleDescriptor) p.getValueDescriptor();
+                EnumType enumType = enumValueDescriptor.getEnumType();
+
+
+
+                EnumItem enumItem;
+            //    spv = ParameterValueFactory.newParameterValue(enumItem);
+                
+                 //spv.setEnumItem(fieldName, enumItem);
+                 //mpv.setEnumItem(fieldName, enumItem);
+               
+                switch (lv_datatype) {
+                case BYTE:
+                    byte code = DataDecoder.decodeByte(data);
+                    enumItem = enumType.valueOf(code);
+
+                    break;
+                case SHORT:
+                    short short_code = DataDecoder.decodeShort(data);
+                    enumItem = enumType.valueOf(short_code);
+
+                    break;
+                case INT:
+                    int int_code = DataDecoder.decodeInt(data);
+                    enumItem = enumType.valueOf(int_code);
+
+                    break;
+                case LONG:
+                    long long_code = DataDecoder.decodeLong(data);
+                    enumItem = enumType.valueOf(long_code);
+
+                    break;
+                case STRING:
+                    String str_code = DataDecoder.decodeString(data);
+                    System.out.println("Jestem tu str_code: " + str_code);
+
+                    enumItem = enumType.valueOf(str_code);
+
+                    break;
+                default:
+                    throw new ParameterException("Unknown primitive datatype of enum") ;
+                }
+                System.out.println("Enum item worked " + enumItem.toString() );
+                throw new ParameterException("mhm") ;
+
+                //spv.setEnumItem(fieldName, enumItem);
+                //mpv.setEnumItem(fieldName, enumItem);
+            }
             default:
             {
                 throw new IllegalArgumentException("Can't decode data with type=UNKNOWN");

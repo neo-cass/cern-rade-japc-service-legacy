@@ -108,6 +108,8 @@ public class AcquiredParameterParcer
 		fieldData.setFieldName(fieldName);
 		ValueType vt = simpleParameterValue.getValueType();
 		
+		System.out.println( "JHehe" + simpleParameterValue.getType());
+		System.out.println("????? " + fieldData.getFieldType());
 		if (vt.equals(ValueType.UNDEFINED)) 
 		{
 			fieldData.setValue(simpleParameterValue.getString());
@@ -131,10 +133,39 @@ public class AcquiredParameterParcer
 		    //fieldData.setValue(simpleParameterValue.getEnumItem());
 			
 		    //fieldData.setValue(simpleParameterValue.getEnumItem().toString());
+		    System.out.println("????? type"  + simpleParameterValue.getEnumItem().toString());
+		    //fieldData.setValue((int)simpleParameterValue.getEnumItem().getCode());
 		    
-		    fieldData.setValue(simpleParameterValue.getEnumItem().getString());
+		    EnumTypeBitSize enumBitSize = simpleParameterValue.getEnumItem().getEnumType().getBitSize();
+		    EnumItem eis = simpleParameterValue.getEnumItem();
 		    
-		    fieldData.setFieldType(DataType.STRING);
+		    //fieldData.setFieldType(DataType.INT);
+		    
+		    System.out.println(enumBitSize);
+		    switch (enumBitSize) {
+            case BYTE:
+                fieldData.setValue(new Byte((byte) eis.getCode()));
+                fieldData.setFieldType(DataType.BYTE);
+                break;
+            case SHORT:
+                fieldData.setValue(new Short((short) eis.getCode()));
+                fieldData.setFieldType(DataType.SHORT);
+                break;
+            case INT:
+                fieldData.setValue(new Integer((int) eis.getCode()));
+                fieldData.setFieldType(DataType.INT);
+                break;
+            case LONG:
+                fieldData.setValue(new Long( eis.getCode()));
+                fieldData.setFieldType(DataType.LONG);
+                break;
+            case STRING:
+                fieldData.setValue(eis.getString());
+                fieldData.setFieldType(DataType.STRING);
+                break;
+            default:
+                System.out.println("default");
+            }
 			
 		}
 	    else if(vt.equals(ValueType.ENUM_SET))
@@ -435,6 +466,7 @@ public class AcquiredParameterParcer
 			fieldData.setFieldType(DataType.STRING_2D_ARR);
 
 		}
+		System.out.println("ci ti jest? " + fieldData.getFieldType());
 		return fieldData;
 	}
 
