@@ -83,21 +83,25 @@ public class AcquiredParameterObtainer
         
 
         byte[] data = dataCluster.getData();
-        
-
-        Parameter pt = ParameterFactory.newInstance().newParameter(url);
         DataType lv_datatype = DataType.INT;
 
-        Type tp = pt.getValueDescriptor().getType();
-        if(tp == Type.SIMPLE) {
-            SimpleDescriptor valueDescr =  (SimpleDescriptor)pt.getValueDescriptor();
-            String dType = valueDescr.getValueType().toString();
-    
-            if(dType.compareTo("Enum") == 0)
-            {
-                lv_datatype = dataType;
-                dataType = DataType.ENUM;
-                
+        if(url.length() > 0) {
+
+            Parameter pt = ParameterFactory.newInstance().newParameter(url);
+            
+            
+            Type tp = pt.getValueDescriptor().getType();
+            
+            if(tp == Type.SIMPLE) {
+                SimpleDescriptor valueDescr =  (SimpleDescriptor)pt.getValueDescriptor();
+                String dType = valueDescr.getValueType().toString();
+        
+                if(dType.compareTo("Enum") == 0)
+                {
+                    lv_datatype = dataType;
+                    dataType = DataType.ENUM;
+                    
+                }
             }
         }
         switch (dataType) 
