@@ -108,8 +108,6 @@ public class AcquiredParameterParcer
 		fieldData.setFieldName(fieldName);
 		ValueType vt = simpleParameterValue.getValueType();
 		
-		System.out.println( "JHehe" + simpleParameterValue.getType());
-		System.out.println("????? " + fieldData.getFieldType());
 		if (vt.equals(ValueType.UNDEFINED)) 
 		{
 			fieldData.setValue(simpleParameterValue.getString());
@@ -133,7 +131,7 @@ public class AcquiredParameterParcer
 		    //fieldData.setValue(simpleParameterValue.getEnumItem());
 			
 		    //fieldData.setValue(simpleParameterValue.getEnumItem().toString());
-		    System.out.println("????? type"  + simpleParameterValue.getEnumItem().toString());
+
 		    //fieldData.setValue((int)simpleParameterValue.getEnumItem().getCode());
 		    
 		    EnumTypeBitSize enumBitSize = simpleParameterValue.getEnumItem().getEnumType().getBitSize();
@@ -141,7 +139,6 @@ public class AcquiredParameterParcer
 		    
 		    //fieldData.setFieldType(DataType.INT);
 		    
-		    System.out.println(enumBitSize);
 		    switch (enumBitSize) {
             case BYTE:
                 fieldData.setValue(new Byte((byte) eis.getCode()));
@@ -466,7 +463,6 @@ public class AcquiredParameterParcer
 			fieldData.setFieldType(DataType.STRING_2D_ARR);
 
 		}
-		System.out.println("ci ti jest? " + fieldData.getFieldType());
 		return fieldData;
 	}
 

@@ -69,7 +69,6 @@ public class ParameterValuesExtractor
 	        throws IOException, ParameterException 
 	{
 
-	    System.out.println("EEEEEEEEEEEEEEEEEeee");
 		Object data = dataField.getValue();
 
 		DataType type = dataField.getFieldType();

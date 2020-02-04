@@ -200,14 +200,20 @@ public class ApvObtainer
 	 * @param selector
 	 * @throws ParameterException
 	 */
-	public void setParameter(MapParameterValue mpv, String url, String selector) throws ParameterException 
+	public void setParameter(SimpleParameterValue spv, MapParameterValue mpv, String url, String selector) throws ParameterException 
 	{
 
 	    Parameter p = ParameterFactory.newInstance().newParameter(url);      
 	    Selector sl = SelectorFactory.newSelector(selector);
 	    
-	    
-	    p.setValue(sl, mpv);
+	    if(p.getValueDescriptor().getType() == Type.SIMPLE)
+	    {            
+	        p.setValue(sl, spv);
+	    }
+	    else
+	    {
+	        p.setValue(sl, mpv); 
+	    }
 
 	}
 
@@ -222,7 +228,7 @@ public class ApvObtainer
 	 * @param requiredTokenId
 	 * @throws ParameterException
 	 */
-	public void setSecureParameter(MapParameterValue mpv, String url,
+	public void setSecureParameter(SimpleParameterValue spv, MapParameterValue mpv, String url,
 			String selector, String login, String password, int requiredTokenId)
 			throws ParameterException 
 	{
@@ -237,7 +243,7 @@ public class ApvObtainer
 		MiddleTierRbaTokenHolder.set(rbaToken);
 		try
 		{
-			setParameter(mpv, url, selector);
+			setParameter(spv, mpv, url, selector);
 		} 
 		catch (ParameterException e)
 		{		    
@@ -264,7 +270,7 @@ public class ApvObtainer
      * @param requiredTokenId serialID of the token
      * @throws ParameterException
      */
-    public void setSecureParameterByLocation(MapParameterValue mpv, String url,
+    public void setSecureParameterByLocation(SimpleParameterValue spv, MapParameterValue mpv, String url,
             String selector, String login, String location, int tokenId)
             throws ParameterException 
     {
@@ -276,7 +282,7 @@ public class ApvObtainer
         MiddleTierRbaTokenHolder.set(rbaToken);
         try 
         {
-            setParameter(mpv, url, selector);
+            setParameter(spv, mpv, url, selector);
         }
         catch (ParameterException e)
         {

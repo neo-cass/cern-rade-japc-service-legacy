@@ -65,7 +65,7 @@ public class AcquiredParameterObtainer
                     throws IOException, ParameterException
     {
         DataType dataType = dataCluster.getType();
-
+        
         // field name from type descriptor
         String fieldName = null;
 
@@ -81,42 +81,25 @@ public class AcquiredParameterObtainer
             fieldName = fieldName.substring(4);
         }
         
-      //  System.out.println(fieldName);
-      
-      //  fieldNameList.add(fieldName);
 
         byte[] data = dataCluster.getData();
         
-        //System.out.println("SPV TYPE : "  + );
 
         Parameter pt = ParameterFactory.newInstance().newParameter(url);
-        SimpleDescriptor valueDescr =  (SimpleDescriptor)pt.getValueDescriptor();
-        String dType = valueDescr.getValueType().toString();
         DataType lv_datatype = DataType.INT;
 
-        if(dType.compareTo("Enum") == 0)
-        {
-            lv_datatype = dataType;
-            dataType = DataType.ENUM;
-            
+        Type tp = pt.getValueDescriptor().getType();
+        if(tp == Type.SIMPLE) {
+            SimpleDescriptor valueDescr =  (SimpleDescriptor)pt.getValueDescriptor();
+            String dType = valueDescr.getValueType().toString();
+    
+            if(dType.compareTo("Enum") == 0)
+            {
+                lv_datatype = dataType;
+                dataType = DataType.ENUM;
+                
+            }
         }
-//        if((url.compareTo("RPHHB.163.STATION.3/REF.FUNC.TYPE") == 0) || (url.compareTo("RPHHB.163.STATION.4/REF.FUNC.TYPE") == 0) || (url.compareTo("RPHHB.163.STATION.4/MODE.PC") == 0) || (url.compareTo("RPHHB.163.STATION.3/MODE.PC") == 0) || (url.compareTo("RPHHB.163.STATION.4/MODE.RT") == 0) || (url.compareTo("RPHHB.163.STATION.3/MODE.RT") == 0) || (url.compareTo("RPHHB.163.STATION.4/MODE.OP") == 0) || (url.compareTo("RPHHB.163.STATION.3/MODE.OP") == 0)){
-//            
-//            //Parameter p = ParameterFactory.newInstance().newParameter(url);
-//            //ValueDescriptor enumValueDescr =  p.getValueDescriptor();
-//            //System.out.println("set type:" + enumValueDescr.getType());
-//            
-//            dataType = DataType.ENUM16;
-//        }
-//
-//        if((url.compareTo("PSBEJ.867_EK_MODULE_0_1/AcquisitionDataDevice#mode_received") == 0)) {
-//            Parameter par = ParameterFactory.newInstance().newParameter(url);
-//            SimpleDescriptor enumValueDescr =  (SimpleDescriptor)par.getValueDescriptor();
-//            System.out.println("set type:" + enumValueDescr.getValueType());
-//            
-//            dataType = DataType.ENUM16;
-//        }
-
         switch (dataType) 
         {
             case BOOLEAN:
