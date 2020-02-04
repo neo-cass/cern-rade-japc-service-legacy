@@ -116,7 +116,6 @@ public class AcquiredParameterObtainer
 //            
 //            dataType = DataType.ENUM16;
 //        }
-//        //System.out.println("Datatype: " + dataType.toString());
 
         switch (dataType) 
         {
@@ -605,12 +604,10 @@ public class AcquiredParameterObtainer
 
 
                 EnumItem enumItem;
-            //    spv = ParameterValueFactory.newParameterValue(enumItem);
                 
-                 //spv.setEnumItem(fieldName, enumItem);
-                 //mpv.setEnumItem(fieldName, enumItem);
-               
+                
                 switch (lv_datatype) {
+                
                 case BYTE:
                     byte code = DataDecoder.decodeByte(data);
                     enumItem = enumType.valueOf(code);
@@ -643,6 +640,7 @@ public class AcquiredParameterObtainer
 
                 spv.setEnumItem(fieldName, enumItem);
                 mpv.setEnumItem(fieldName, enumItem);
+              break;
             }
             default:
             {
