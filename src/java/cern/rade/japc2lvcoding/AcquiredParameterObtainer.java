@@ -36,7 +36,6 @@ import cern.rade.datacoding.DataCluster;
 import cern.rade.datacoding.DataContainer;
 import cern.rade.datacoding.DataType;
 import cern.rade.datacoding.encoderdecoder.DataDecoder;
-import sun.net.www.content.text.plain;
 
 /**
  * Class to extract ParameterValue from the data codified from LabVIEW and also to
