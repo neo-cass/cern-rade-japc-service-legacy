@@ -10,6 +10,7 @@ import org.springframework.stereotype.Component;
 import cern.accsoft.commons.value.DiscreteFunction;
 import cern.accsoft.commons.value.DiscreteFunctions;
 import cern.japc.core.AcquiredParameterValue;
+import cern.japc.core.MapParameterDescriptor;
 import cern.japc.value.DiscreteFunctionList;
 import cern.japc.value.EnumItem;
 import cern.japc.value.EnumType;
@@ -35,6 +36,7 @@ import cern.rade.datacoding.DataCluster;
 import cern.rade.datacoding.DataContainer;
 import cern.rade.datacoding.DataType;
 import cern.rade.datacoding.encoderdecoder.DataDecoder;
+import sun.net.www.content.text.plain;
 
 /**
  * Class to extract ParameterValue from the data codified from LabVIEW and also to
@@ -72,9 +74,11 @@ public class AcquiredParameterObtainer
         //In case the useDecodedName is true or not, use the fieldname of the type descriptor or the one of the datacluster
         if (useDecodedName)
             fieldName = dataCluster.getTypeDescriptor().getFieldNameDecoded();
+            System.out.println("fN " + fieldName);
 
         if (fieldName == null)
             fieldName = dataCluster.getFieldName();
+            System.out.println("fN " + fieldName);
         //TODO remove this stupid thing
         if (fieldName.contains(DISCRETE_FUNCTION_ADAPTER)) { 
             dataType = DataType.DISCRETE_FUNCTION;
@@ -85,15 +89,25 @@ public class AcquiredParameterObtainer
         byte[] data = dataCluster.getData();
         DataType lv_datatype = DataType.INT;
 
+        // This if and under is only to parse ENUM
         if(url.length() > 0) {
 
             Parameter pt = ParameterFactory.newInstance().newParameter(url);
-            
-            
+   
             Type tp = pt.getValueDescriptor().getType();
+            
+            if(tp == Type.MAP)
+            {
+                String new_url = new String(url + "#" + fieldName);
+                pt = ParameterFactory.newInstance().newParameter(new_url);
+                tp = pt.getValueDescriptor().getType();
+            }
+            
+            System.out.println("Type? " + pt.getValueDescriptor().toString());
             
             if(tp == Type.SIMPLE) {
                 SimpleDescriptor valueDescr =  (SimpleDescriptor)pt.getValueDescriptor();
+                                
                 String dType = valueDescr.getValueType().toString();
         
                 if(dType.compareTo("Enum") == 0)
@@ -583,7 +597,16 @@ public class AcquiredParameterObtainer
             {
                 //String enumValue = DataDecoder.decodeString(data);
                 
+                
                 Parameter p = ParameterFactory.newInstance().newParameter(url);
+                Type t = p.getValueDescriptor().getType();
+                
+                if(t == Type.MAP)
+                {
+                    String n_url = new String(url + "#" + fieldName);
+                    p = ParameterFactory.newInstance().newParameter(n_url);
+                    t = p.getValueDescriptor().getType();
+                }
                 
                 SimpleDescriptor enumValueDescriptor = (SimpleDescriptor) p.getValueDescriptor();
                 EnumType enumType = enumValueDescriptor.getEnumType();
