@@ -323,9 +323,11 @@ public class Java2LvCaller
         DataContainer dataInput = containerWrapper.getDataContainer();
         String url = dataInput.getString(Japc2LvMethod.URL.getMethodName());
         //Get JapcParameterValue
+
         AcquiredParameterValue apv = selectGetOperation(dataInput, url);
         //Extract the information from apv to JAPCAcqParameterField format
        // acqParameterParcer.getFieldData(simpleParameterValue, fieldName)
+
         ArrayList<JAPCAcqParameterField> acqParamFields = acqParameterParcer.getFieldsData(apv);
         checkUrlFormatted(url, acqParamFields);
         writeJapcDataInDataContainer(outputData, dataInput, url, apv, acqParamFields);
@@ -420,9 +422,11 @@ public class Java2LvCaller
         AcquiredParameterValue apv = null;
 
         String selector = dataInput.getString(Japc2LvMethod.SELECTOR.getMethodName());
+
         String methodStr = dataInput.getString(Japc2LvMethod.METHOD_NAME.getMethodName());
         
         Japc2LvMethod method = Japc2LvMethod.getEnum(methodStr);
+
         switch(method)
         {
         case GET_PARAMETER:
@@ -435,7 +439,9 @@ public class Java2LvCaller
             // Read Token Info if GET_SECURE_PARAMETER
             String userName = dataInput.getString(Japc2LvMethod.USER.getMethodName());
             String password = dataInput.getString(Japc2LvMethod.PASSWORD.getMethodName());
+
             int tokenId = dataInput.getInt(Japc2LvMethod.TOKEN_ID.getMethodName());       
+
             apv = apvObtainer.getJparameter(url, selector, userName, password, tokenId);
             break;
         }

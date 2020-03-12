@@ -114,7 +114,7 @@ public class JapcInfoDataObtainer
 			throws TgmException
 	{
 	    
-        System.setProperty("japc.ccs.descriptors.enabled", "true");        
+        //System.setProperty("japc.ccs.descriptors.enabled", "true");        
 
 		DeviceDescriptor deviceDescriptor = ParameterFactory.newInstance()
 				.getDeviceDescriptor(deviceName);

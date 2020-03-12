@@ -7,7 +7,7 @@ import java.util.List;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Component;
 
-import cern.accsoft.commons.value.DiscreteFunction;
+import cern.japc.value.DiscreteFunction;
 import cern.accsoft.commons.value.DiscreteFunctions;
 import cern.japc.core.AcquiredParameterValue;
 import cern.japc.core.MapParameterDescriptor;
@@ -73,11 +73,9 @@ public class AcquiredParameterObtainer
         //In case the useDecodedName is true or not, use the fieldname of the type descriptor or the one of the datacluster
         if (useDecodedName)
             fieldName = dataCluster.getTypeDescriptor().getFieldNameDecoded();
-            System.out.println("fN " + fieldName);
 
         if (fieldName == null)
             fieldName = dataCluster.getFieldName();
-            System.out.println("fN " + fieldName);
         //TODO remove this stupid thing
         if (fieldName.contains(DISCRETE_FUNCTION_ADAPTER)) { 
             dataType = DataType.DISCRETE_FUNCTION;
@@ -98,11 +96,11 @@ public class AcquiredParameterObtainer
             if(tp == Type.MAP)
             {
                 String new_url = new String(url + "#" + fieldName);
+                System.out.println("new urlk " + new_url);
                 pt = ParameterFactory.newInstance().newParameter(new_url);
                 tp = pt.getValueDescriptor().getType();
             }
             
-            System.out.println("Type? " + pt.getValueDescriptor().toString());
             
             if(tp == Type.SIMPLE) {
                 SimpleDescriptor valueDescr =  (SimpleDescriptor)pt.getValueDescriptor();

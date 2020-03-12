@@ -64,12 +64,14 @@ public class AcquiredParameterParcer
 		
 		Type type = parameterValue.getType();
 		
+
 				
 		ArrayList<JAPCAcqParameterField> fieldsList = new ArrayList<JAPCAcqParameterField>();
 		if (parameterValue instanceof SimpleParameterValue)
 		{
 			SimpleParameterValue simpleParameterValue = (SimpleParameterValue)parameterValue;
 			String name = getName(simpleParameterValue.getNames(), 0);
+
 			JAPCAcqParameterField field = getFieldData(simpleParameterValue, name);
 			fieldsList.add(field);
 			return fieldsList;
@@ -134,7 +136,9 @@ public class AcquiredParameterParcer
 
 		    //fieldData.setValue((int)simpleParameterValue.getEnumItem().getCode());
 		    
+		    
 		    EnumTypeBitSize enumBitSize = simpleParameterValue.getEnumItem().getEnumType().getBitSize();
+		    System.out.println("bitsize : " + enumBitSize);
 		    EnumItem eis = simpleParameterValue.getEnumItem();
 		    
 		    //fieldData.setFieldType(DataType.INT);

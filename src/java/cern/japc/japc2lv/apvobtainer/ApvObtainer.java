@@ -43,7 +43,7 @@ public class ApvObtainer
 	public JapcParameterDescriptor getParameterDescriptor (String url) throws ParameterException 
 	{
 
-	    System.setProperty(ParameterFactory.SYSPROP_JAPC_CCS_DESCRIPTORS_ENABLED, "true");
+	    //System.setProperty(ParameterFactory.SYSPROP_JAPC_CCS_DESCRIPTORS_ENABLED, "true");
 		Parameter parameter = getJAPCParameter(url);
 
 		ValueDescriptor valueDescriptor = parameter.getValueDescriptor();
@@ -116,10 +116,9 @@ public class ApvObtainer
 
 		Parameter p = ParameterFactory.newInstance().newParameter(url);
 		Selector sl = SelectorFactory.newSelector(selector);
-		if(selector.toString().length() == 0)
-		{
-		}
+		if(selector.toString().length() == 0){}
 		return p.getValue(sl);
+
 	}
 
 	/**
