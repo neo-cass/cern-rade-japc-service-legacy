@@ -87,22 +87,26 @@ public class AcquiredParameterObtainer
         DataType lv_datatype = DataType.INT;
 
         // This if and under is only to parse ENUM
+
         if(url.length() > 0) {
 
             Parameter pt = ParameterFactory.newInstance().newParameter(url);
-   
+
+            
             Type tp = pt.getValueDescriptor().getType();
             
+            //System.out.println("type map or simple " + tp.toString());
             if(tp == Type.MAP)
             {
                 String new_url = new String(url + "#" + fieldName);
-                System.out.println("new urlk " + new_url);
+                
                 pt = ParameterFactory.newInstance().newParameter(new_url);
                 tp = pt.getValueDescriptor().getType();
             }
             
             
             if(tp == Type.SIMPLE) {
+
                 SimpleDescriptor valueDescr =  (SimpleDescriptor)pt.getValueDescriptor();
                                 
                 String dType = valueDescr.getValueType().toString();
@@ -115,6 +119,7 @@ public class AcquiredParameterObtainer
                 }
             }
         }
+
         switch (dataType) 
         {
             case BOOLEAN:

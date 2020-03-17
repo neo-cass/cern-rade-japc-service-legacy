@@ -99,7 +99,7 @@ public class JapcService extends HttpServlet
             throws ServletException 
     {
         //Please check for the future if this annotation will be used or not!
-       //System.setProperty("japc.ccs.descriptors.enabled", "true");   
+        System.setProperty("japc.ccs.descriptors.enabled", "true");   
 
         // loading Log4j properties
         ServletContext servletContext = config.getServletContext();

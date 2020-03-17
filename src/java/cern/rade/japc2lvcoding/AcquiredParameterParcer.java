@@ -138,7 +138,6 @@ public class AcquiredParameterParcer
 		    
 		    
 		    EnumTypeBitSize enumBitSize = simpleParameterValue.getEnumItem().getEnumType().getBitSize();
-		    System.out.println("bitsize : " + enumBitSize);
 		    EnumItem eis = simpleParameterValue.getEnumItem();
 		    
 		    //fieldData.setFieldType(DataType.INT);
