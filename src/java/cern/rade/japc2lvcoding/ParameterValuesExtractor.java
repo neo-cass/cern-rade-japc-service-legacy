@@ -183,7 +183,6 @@ public class ParameterValuesExtractor
     			
     			ArrayList<String> valueStrings = (ArrayList<String>) enumItem.getEnumType().valueStrings();
     			
-    			System.out.println(valueStrings.toString() + " Dataty " + dataType );
     			long code = enumItem.getCode();
     			//String strValue = enumItem.getString();
     
@@ -193,7 +192,6 @@ public class ParameterValuesExtractor
     			}
     			else if (dataType == DataType.ENUM16)
     			{
-    			    System.out.println("JE SUIS ICI");
     				container.writeEnum16((short) code, valueStrings, fieldName);
     			}
     			else if (dataType == DataType.ENUM32)
@@ -218,7 +216,6 @@ public class ParameterValuesExtractor
     			}
     			else if (dataType == DataType.ENUM)
     			{
-    			    System.out.println(fieldName);
     				container.writeEnum16((short) code, valueStrings, fieldName);
     				//container.writeString(fieldName, strValue);
     			} 

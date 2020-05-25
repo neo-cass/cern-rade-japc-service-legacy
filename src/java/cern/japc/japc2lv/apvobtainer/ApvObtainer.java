@@ -206,7 +206,7 @@ public class ApvObtainer
 	    Selector sl = SelectorFactory.newSelector(selector);
 	    
 	    if(p.getValueDescriptor().getType() == Type.SIMPLE)
-	    {            
+	    {
 	        p.setValue(sl, spv);
 	    }
 	    else

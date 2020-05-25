@@ -95,7 +95,6 @@ public class AcquiredParameterObtainer
             
             Type tp = pt.getValueDescriptor().getType();
             
-            //System.out.println("type map or simple " + tp.toString());
             if(tp == Type.MAP)
             {
                 String new_url = new String(url + "#" + fieldName);
@@ -110,7 +109,8 @@ public class AcquiredParameterObtainer
                 SimpleDescriptor valueDescr =  (SimpleDescriptor)pt.getValueDescriptor();
                                 
                 String dType = valueDescr.getValueType().toString();
-        
+                
+                
                 if(dType.compareTo("Enum") == 0)
                 {
                     lv_datatype = dataType;
@@ -611,6 +611,7 @@ public class AcquiredParameterObtainer
                 }
                 
                 SimpleDescriptor enumValueDescriptor = (SimpleDescriptor) p.getValueDescriptor();
+                
                 EnumType enumType = enumValueDescriptor.getEnumType();
 
 
@@ -633,7 +634,7 @@ public class AcquiredParameterObtainer
                 case INT:
                     int int_code = DataDecoder.decodeInt(data);
                     enumItem = enumType.valueOf(int_code);
-
+                    
                     break;
                 case LONG:
                     long long_code = DataDecoder.decodeLong(data);
@@ -649,9 +650,11 @@ public class AcquiredParameterObtainer
                 default:
                     throw new ParameterException("Unknown primitive datatype of enum") ;
                 }
-
+                
+                               
                 spv.setEnumItem(fieldName, enumItem);
                 mpv.setEnumItem(fieldName, enumItem);
+
               break;
             }
             default:
@@ -672,6 +675,7 @@ public class AcquiredParameterObtainer
         for (int i = 0; i < dataClusters.size(); i++)
         {
             //SimpleParameterValue spv = SimpleParameterValueFactory.newSimpleParameterValue();
+            spv = SimpleParameterValueFactory.newSimpleParameterValue();
             extractParameterValue(dataClusters.get(i), mpV, spv , useDecodedName, url);
         }
     }

@@ -125,9 +125,7 @@ public class RdaJapcManager
 	    System.out.println("start secure subscribe");
 		String userName = subscriber.getUserName();
 		String password = subscriber.getPassword();
-		 System.out.println(password + userName);
 		int requiredTokenId = subscriber.getRequiredTokenId();
-		 System.out.println(requiredTokenId);
 		
         
         
