@@ -46,8 +46,9 @@ public class RbacManager
 
 	public RbaToken login() throws LoginException, AuthenticationException
 	{
+	    RbaToken t;
+         t = client.loginExplicit(login,password);
 
-        RbaToken t = client.loginExplicit(login,password);
 
              // System.out.println(t.toString());
              // System.out.println("token logged but... "+ t.toString());

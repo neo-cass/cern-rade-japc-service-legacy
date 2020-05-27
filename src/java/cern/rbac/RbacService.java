@@ -52,11 +52,11 @@ public class RbacService extends HttpServlet
 	    ApplicationContext ctx = new ClassPathXmlApplicationContext("cern/japc-app.xml");
 		rbacCaller = (RbacCaller) ctx.getBean("rbacCallerBean");
 
-		LOGGER.info("[RBACK SERVICE] Starting expired token checker");
+		LOGGER.info("[RBAC SERVICE] Starting expired token checker");
 		ExpiredTokenChekingThread tokenChekingThread = new ExpiredTokenChekingThread();
 		tokenChekingThread.setName("Expired token checker");
 		tokenChekingThread.start();
-		LOGGER.info("[RBACK SERVICE] Started expired token checker");
+		LOGGER.info("[RBAC SERVICE] Started expired token checker");
 	}
 
 	@Override

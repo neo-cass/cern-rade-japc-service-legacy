@@ -21,6 +21,7 @@ import cern.japc.core.factory.SelectorFactory;
 import cern.japc.core.spi.AcquiredParameterValueImpl;
 import cern.japc.core.transaction.TransactionalParameter;
 import cern.rbac.Token;
+import cern.rbac.client.authentication.AuthenticationException;
 import cern.rbac.util.holder.MiddleTierRbaTokenHolder;
 
 
@@ -229,7 +230,7 @@ public class Controltest {
 //    }
 
 
-    public void getParameter(String url, String userName, String password, String appName) throws ParameterException, LoginException {
+    public void getParameter(String url, String userName, String password, String appName) throws ParameterException, AuthenticationException, LoginException {
 //        System.out.println("AcquiredParamerValue+ ApvObtainer +");
 
 
@@ -295,7 +296,7 @@ public class Controltest {
     
 
 
-    public void setParameter(String url, String userName, String password, String appName, SimpleParameterValue o) throws ParameterException, LoginException {
+    public void setParameter(String url, String userName, String password, String appName, SimpleParameterValue o) throws ParameterException, AuthenticationException, LoginException {
 //        System.out.println("AcquiredParamerValue+ ApvObtainer +");
 
 

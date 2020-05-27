@@ -8,6 +8,8 @@ import javax.security.auth.login.LoginException;
 
 import cern.rade.datacoding.DataContainer;
 import cern.rade.logging.ContainerLoggingWrapper;
+import cern.rbac.client.authentication.AuthenticationException;
+import cern.rbac.client.request.ServerRequestException;
 
 public class RbacCaller
 {
@@ -35,7 +37,7 @@ public class RbacCaller
 
 	public void loggedCreateNewToken(ContainerLoggingWrapper containerWrapper,DataContainer dataOutput,
 			ConcurrentLinkedQueue<RbacUser> rbacUserList)
-			        throws IOException, LoginException
+			        throws IOException, LoginException, AuthenticationException
 	{
 				
 	    DataContainer dataInput = containerWrapper.getDataContainer();
@@ -44,17 +46,20 @@ public class RbacCaller
 		String userName = dataInput.getString(Rbac2LvMethod.USER.getMethodName());
 		String password = dataInput.getString(Rbac2LvMethod.PASSWORD.getMethodName());
 		
-		Token token = new Token(applicationName, userName, password);
-		// System.out.println(token.toString());
-		token.login();
-
-
-		RbacUserManager.addTokenToRbacUserList(token, rbacUserList);
 		
-		DataContainer tokenContainer = TokenEncoder.saveToContainer(token);
-		dataOutput.writeCluster(Rbac2LvMethod.TOKEN.getMethodName(), tokenContainer);		
-	}
-	
+		        Token token = new Token(applicationName, userName, password);
+		        
+		    token.login();
+		    RbacUserManager.addTokenToRbacUserList(token, rbacUserList);
+		        
+		    DataContainer tokenContainer = TokenEncoder.saveToContainer(token);
+		    dataOutput.writeCluster(Rbac2LvMethod.TOKEN.getMethodName(), tokenContainer);   
+
+
+		}
+
+		
+		
 	public void loggedRemoveAllTokens(ContainerLoggingWrapper containerWrapper,
 	        ConcurrentLinkedQueue<RbacUser> rbacUserList)
 	                throws IOException 

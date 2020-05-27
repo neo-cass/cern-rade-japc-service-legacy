@@ -2,6 +2,7 @@ package cern.rbac;
 
 import javax.security.auth.login.LoginException;
 
+import cern.rbac.client.authentication.AuthenticationException;
 import cern.rbac.common.RbaToken;
 import cern.rbac.common.Role;
 import cern.rbac.common.TokenFormatException;
@@ -21,7 +22,6 @@ public class Token
 		this.login = login;
 		this.password = password;
 		
-		System.out.println(appName+login+password);
 		this.rbacManager = new RbacManager(appName, login, password);
 	}
 
@@ -34,15 +34,12 @@ public class Token
 		this.rbacManager = new RbacManager(appName, login, password);
 	}
 
-	public void login() throws LoginException
+	public void login() throws LoginException, AuthenticationException
 	{
 	    RbaToken t = null;
-        try {
-            t = rbacManager.login();
-        } catch (Exception e) {
-            // TODO Auto-generated catch block
-            e.printStackTrace();
-        }
+        
+	    t = rbacManager.login();
+
 		rbaToken = t;
 		
 	}
