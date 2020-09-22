@@ -15,8 +15,10 @@ import javax.servlet.http.HttpServlet;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.context.ApplicationContext;
-import org.springframework.context.support.ClassPathXmlApplicationContext;
+//import org.springframework.context.support.ClassPathXmlApplicationContext;
+import org.springframework.jmx.export.UnableToRegisterMBeanException;
 
+import cern.japc.common.ApplicationContextObtainer;
 import cern.rade.datacoding.ContainerType;
 import cern.rade.datacoding.DataContainer;
 import cern.rade.datacoding.encoderdecoder.DataContainerDecoder;
@@ -49,14 +51,21 @@ public class RbacService extends HttpServlet
 	        throws ServletException
 	{
 		// spring config
-	    ApplicationContext ctx = new ClassPathXmlApplicationContext("cern/japc-app.xml");
-		rbacCaller = (RbacCaller) ctx.getBean("rbacCallerBean");
-
-		LOGGER.info("[RBAC SERVICE] Starting expired token checker");
-		ExpiredTokenChekingThread tokenChekingThread = new ExpiredTokenChekingThread();
-		tokenChekingThread.setName("Expired token checker");
-		tokenChekingThread.start();
-		LOGGER.info("[RBAC SERVICE] Started expired token checker");
+	    try {
+                ApplicationContextObtainer  aco = ApplicationContextObtainer.GetInstance();
+                ApplicationContext ctx = aco.ctx;
+//        	    ApplicationContext ctx = new ClassPathXmlApplicationContext("cern/japc-app.xml");
+        		rbacCaller = (RbacCaller) ctx.getBean("rbacCallerBean");
+        
+        		LOGGER.info("[RBAC SERVICE] Starting expired token checker");
+        		ExpiredTokenChekingThread tokenChekingThread = new ExpiredTokenChekingThread();
+        		tokenChekingThread.setName("Expired token checker");
+        		tokenChekingThread.start();
+        		LOGGER.info("[RBAC SERVICE] Started expired token checker");
+            } catch (UnableToRegisterMBeanException e) 
+            {
+                LOGGER.error(e.getMessage());
+            }
 	}
 
 	@Override

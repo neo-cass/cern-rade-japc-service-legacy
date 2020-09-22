@@ -1,0 +1,25 @@
+[QUIET] - = Configuring CBNG for root project 'RADE_JAPC_RDA'
+[QUIET] - CBNG configuration:
+[QUIET] - -------------------
+[QUIET] - CBNG Version:       3.8.2
+[QUIET] - CBNG Core Version:  2.1.6
+[QUIET] - Artifactory URL:    http://artifactory.cern.ch
+[QUIET] - gradleConfigDir:    /opt/oddoa/accsoft-eclipse-pro/binary/binary.contents.7075-BCh-3115.winlinuxmac_3.8.2/commonbuild-ng-binaries/gradle/cbng-config
+[QUIET] - gradle Version:     5.4.1
+[QUIET] - Java Version:       1.8.0_121
+[QUIET] - -------------------
+[QUIET] - User of execution:  oddoa
+[QUIET] - Working directory:  /opt/oddoa/workspace
+[QUIET] - Host of execution:  cwo-864-pm04.cern.ch
+[QUIET] - Start of execution: Tue Sep 22 15:45:25 CEST 2020
+[QUIET] - Build ID:           200922-134525@10457@cwo-864-pm04.cern.ch@F6D5FE46
+[QUIET] - -------------------
+[QUIET] - Project directory:  /opt/oddoa/workspace/japc
+[QUIET] - Project build ID:   200922-134525@10457@cwo-864-pm04.cern.ch@32D3B608
+[QUIET] - Source compatibility set to default 1.8
+[QUIET] - Target compatibility set to default 1.8
+:clean
+
+
+BUILD SUCCESSFUL
+

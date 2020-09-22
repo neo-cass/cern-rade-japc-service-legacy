@@ -1,0 +1,56 @@
+[QUIET] - = Configuring CBNG for root project 'RADE_JAPC_RDA'
+[QUIET] - CBNG configuration:
+[QUIET] - -------------------
+[QUIET] - CBNG Version:       3.8.2
+[QUIET] - CBNG Core Version:  2.1.6
+[QUIET] - Artifactory URL:    http://artifactory.cern.ch
+[QUIET] - gradleConfigDir:    /opt/oddoa/accsoft-eclipse-pro/binary/binary.contents.7075-BCh-3115.winlinuxmac_3.8.2/commonbuild-ng-binaries/gradle/cbng-config
+[QUIET] - gradle Version:     5.4.1
+[QUIET] - Java Version:       1.8.0_121
+[QUIET] - -------------------
+[QUIET] - User of execution:  oddoa
+[QUIET] - Working directory:  /opt/oddoa/workspace
+[QUIET] - Host of execution:  cwo-864-pm04.cern.ch
+[QUIET] - Start of execution: Tue Sep 22 15:45:25 CEST 2020
+[QUIET] - Build ID:           200922-134525@10457@cwo-864-pm04.cern.ch@F6D5FE46
+[QUIET] - -------------------
+[QUIET] - Project directory:  /opt/oddoa/workspace/japc
+[QUIET] - Project build ID:   200922-134525@10457@cwo-864-pm04.cern.ch@32D3B608
+[INFO] - This is NOT a release server
+[INFO] - === Configuring CBNG project...
+[INFO] - Indexed GAVC Search enabled: true
+[INFO] - Could not get SVN repository from directory /opt/oddoa/workspace/japc. See debug log for stacktrace. Fallback using other clients.
+[INFO] - Could not get SVN repository from directory /opt/oddoa/workspace/japc. See debug log for stacktrace. Fallback using other clients.
+[INFO] - Set maven url in CbngArtifactUploaderPlugin to http://artifactory.cern.ch/beco-development-local
+[INFO] - Could not get SVN repository from directory /opt/oddoa/workspace/japc. See debug log for stacktrace. Fallback using other clients.
+[INFO] - Could not get SVN repository from directory /opt/oddoa/workspace/japc. See debug log for stacktrace. Fallback using other clients.
+[INFO] - Detected CB source set layout
+[INFO] - == JavadocGradle/javadoc afterEvaluate BEGIN
+[INFO] - == JavadocGradle/javadoc afterEvaluate END
+[INFO] - Evaluating root project 'RADE_JAPC_RDA' using build file '/opt/oddoa/workspace/japc/build.gradle'.
+[INFO] - == InitGradle/cbngTracing afterEvaluate BEGIN
+[INFO] - == InitGradle/cbngTracing afterEvaluate END
+[INFO] - == ConfigGradle afterEvaluate BEGIN
+[INFO] - == ConfigGradle afterEvaluate END
+[QUIET] - Source compatibility set to default 1.8
+[QUIET] - Target compatibility set to default 1.8
+[INFO] - Source compatibility is 1.8
+[INFO] - Target compatibility is 1.8
+[INFO] - == Configuring publication 'cbng' (afterEvaluate) BEGIN
+[INFO] - == Configuring publication 'cbng' (afterEvaluate) END
+[INFO] - == CommonTasksGradle/tasks.withType(Test) afterEvaluate BEGIN
+[INFO] - == CommonTasksGradle/tasks.withType(Test) afterEvaluate END
+[INFO] - All projects evaluated.
+[INFO] - Selected primary task 'clean' from project :
+[INFO] - Tasks to be executed: [task ':clean']
+[INFO] - :clean (Thread[Execution worker for ':',5,main]) started.
+[INFO] - Caching disabled for task ':clean' because:
+  Build cache is disabled
+[INFO] - Task ':clean' is not up-to-date because:
+  Task has not declared any outputs despite executing actions.
+:clean
+[INFO] - :clean (Thread[Execution worker for ':',5,main]) completed. Took 0.042 secs.
+
+
+BUILD SUCCESSFUL
+

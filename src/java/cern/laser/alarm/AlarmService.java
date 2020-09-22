@@ -14,8 +14,10 @@ import javax.servlet.http.HttpServletResponse;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.context.ApplicationContext;
-import org.springframework.context.support.ClassPathXmlApplicationContext;
+//import org.springframework.context.support.ClassPathXmlApplicationContext;
+import org.springframework.jmx.export.UnableToRegisterMBeanException;
 
+import cern.japc.common.ApplicationContextObtainer;
 import cern.japc.core.ParameterException;
 import cern.rade.datacoding.DataContainer;
 import cern.rade.datacoding.encoderdecoder.DataContainerDecoder;
@@ -43,8 +45,16 @@ public class AlarmService extends HttpServlet
 	@Override
 	public void init() throws ServletException
 	{
-	    ApplicationContext ctx = new ClassPathXmlApplicationContext("cern/japc-app.xml");
-		alarmCaller = (AlarmCaller) ctx.getBean("alarmCallerBean");
+	    try {
+                ApplicationContextObtainer  aco = ApplicationContextObtainer.GetInstance();
+                ApplicationContext ctx = aco.ctx;
+//        	    ApplicationContext ctx = new ClassPathXmlApplicationContext("cern/japc-app.xml");
+        		alarmCaller = (AlarmCaller) ctx.getBean("alarmCallerBean");
+            } 
+	    catch (UnableToRegisterMBeanException e) 
+            {
+                LOGGER.error(e.getMessage());
+            }
 	}
 
 /**

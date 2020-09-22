@@ -14,7 +14,8 @@ import javax.servlet.http.HttpServletResponse;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.context.ApplicationContext;
-import org.springframework.context.support.ClassPathXmlApplicationContext;
+//import org.springframework.context.support.ClassPathXmlApplicationContext;
+import org.springframework.jmx.export.UnableToRegisterMBeanException;
 
 import cern.rade.datacoding.ContainerType;
 import cern.rade.datacoding.DataContainer;
@@ -23,6 +24,9 @@ import cern.rade.datacoding.encoderdecoder.DataContainerEncoder;
 import cern.rade.japcnaming.Japc2LvMethod;
 import cern.rade.logging.ContainerLoggingWrapper;
 import cern.servicetools.ExceptionSender;
+//import cern.accsoft.cals.extr.domain.core.constants.ApplicationConfiguration;
+//import cern.accsoft.commons.core.velocity.spring.ApplicationContextFactory;
+import cern.japc.common.ApplicationContextObtainer;
 import cern.japc.core.ParameterException;
 
 public class TgmService extends HttpServlet {
@@ -33,8 +37,16 @@ public class TgmService extends HttpServlet {
 
 	@Override
 	public void init() throws ServletException {
-	    ApplicationContext ctx = new ClassPathXmlApplicationContext("cern/japc-app.xml");
-		tgmLvCaller = (TgmLvCaller) ctx.getBean("tgmCallerBean");
+	    try 
+	    {
+            ApplicationContextObtainer  aco = ApplicationContextObtainer.GetInstance();
+            ApplicationContext ctx = aco.ctx;
+//    	    ApplicationContext ctx = new ClassPathXmlApplicationContext("cern/japc-app.xml");
+    		tgmLvCaller = (TgmLvCaller) ctx.getBean("tgmCallerBean");
+        } catch (UnableToRegisterMBeanException e) 
+        {
+            LOGGER.error(e.getMessage());
+        }
 	}
 
 	@Override
