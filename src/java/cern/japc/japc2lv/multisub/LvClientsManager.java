@@ -6,8 +6,11 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.context.ApplicationContext;
 import org.springframework.context.support.ClassPathXmlApplicationContext;
+import org.springframework.jmx.export.UnableToRegisterMBeanException;
 import org.springframework.jmx.export.annotation.ManagedAttribute;
 import org.springframework.jmx.export.annotation.ManagedResource;
+
+import cern.japc.common.ApplicationContextObtainer;
 
 /**
  *
@@ -20,7 +23,8 @@ public class LvClientsManager
 {
 	private ConcurrentLinkedQueue<LvClient> lvClients;
     private final static Logger LOGGER = LoggerFactory.getLogger(LvClientsManager.class);
-
+    
+    private static DataToSendWriter dataToSendWriter;
 
 	@ManagedAttribute(description = "Extracts a number of labview clients belonging to one SubscriptionManager ")
 	public int getClientsNumber() 
@@ -100,10 +104,22 @@ public class LvClientsManager
 	private LvClient createLvClient(String clientMachineName) 
 	{
 
-	    ApplicationContext ctx = new ClassPathXmlApplicationContext("cern/japc-app.xml");
+	    
+	    try {
+            ApplicationContextObtainer  aco = ApplicationContextObtainer.GetInstance();
+            ApplicationContext ctx = aco.ctx;
+//          ApplicationContext ctx = new ClassPathXmlApplicationContext("cern/japc-app.xml");
+             dataToSendWriter = (DataToSendWriter)ctx.getBean("dataToSendWriter");        } 
+    catch (UnableToRegisterMBeanException e) 
+        {
+            LOGGER.error(e.getMessage());
+        }
+
+	    
+	    
 		ConcurrentLinkedQueue<Subscription> subscribers = new ConcurrentLinkedQueue<Subscription>();
 		ConcurrentLinkedQueue<Integer> spareIds = new ConcurrentLinkedQueue<Integer>();
-		DataToSendWriter dataToSendWriter = (DataToSendWriter)ctx.getBean("dataToSendWriter");
+		
 		Sender sender = new Sender(subscribers, dataToSendWriter);
 		
 		Notifier notifier = new Notifier(subscribers);
