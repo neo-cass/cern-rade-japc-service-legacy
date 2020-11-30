@@ -65,7 +65,10 @@ public class AcquiredParameterObtainer
     public void extractParameterValue(DataCluster dataCluster, MapParameterValue mpv, SimpleParameterValue spv, boolean useDecodedName, String url) 
                     throws IOException, ParameterException
     {
+
         DataType dataType = dataCluster.getType();
+        
+
         
         // field name from type descriptor
         String fieldName = null;
@@ -82,18 +85,29 @@ public class AcquiredParameterObtainer
             fieldName = fieldName.substring(4);
         }
         
+        
+        // for command property only
+        boolean cmdprop = false;
+        
+        if (fieldName.contains("cp")) {
+            cmdprop = true;
+            fieldName = fieldName.substring(4);
+        }
+        
 
         byte[] data = dataCluster.getData();
         DataType lv_datatype = DataType.INT;
 
         // This if and under is only to parse ENUM
 
-        if(url.length() > 0) {
+        if(url.length() > 0 && cmdprop == false) {
 
             Parameter pt = ParameterFactory.newInstance().newParameter(url);
 
+
             
             Type tp = pt.getValueDescriptor().getType();
+            
             
             if(tp == Type.MAP)
             {
@@ -106,8 +120,10 @@ public class AcquiredParameterObtainer
             
             if(tp == Type.SIMPLE) {
 
+
                 SimpleDescriptor valueDescr =  (SimpleDescriptor)pt.getValueDescriptor();
                                 
+
                 String dType = valueDescr.getValueType().toString();
                 
                 
@@ -119,6 +135,7 @@ public class AcquiredParameterObtainer
                 }
             }
         }
+
 
         switch (dataType) 
         {
@@ -164,6 +181,7 @@ public class AcquiredParameterObtainer
             }
             case INT:
             {
+
                 int value = DataDecoder.decodeInt(data);
             //    spv = ParameterValueFactory.newParameterValue(value);
                 mpv.setInt(fieldName, value);

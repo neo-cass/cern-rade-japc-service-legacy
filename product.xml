@@ -4,60 +4,60 @@
 		<desc>LVservices</desc>
 		<href></href>
 		<dependencies>
-			<dep product="japc-svc-ccs" version="PRO" />
+			<dep product="japc-svc-ccs" groupId="cern.japc" version="PRO" />
 		
-			<dep product="accsoft-commons-cache" version="PRO" />
+			<dep product="accsoft-commons-cache" groupId="cern.accsoft.commons" version="PRO" />
 			
-			<dep product="rbac-client" version="PRO" />
-			<dep product="rbac-util" version="PRO" />
-			<dep product="accsoft-commons-testing" version="PRO" />	
+			<dep product="rbac-client" groupId="cern.accsoft.security" version="PRO" />
+			<dep product="rbac-util" groupId="cern.accsoft.security" version="PRO" />
+			<dep product="accsoft-commons-testing" groupId="cern.accsoft.commons" version="PRO" />	
 			
 			
-			<dep product="accsoft-commons-value" version="PRO" />			
+			<dep product="accsoft-commons-value" groupId="cern.accsoft.commons" version="PRO" />			
 					
-		    <dep product="accsoft-timing-tgmserver" version="PRO"/>
-        	<dep product="accsoft-timing-cbcmgserver" version="PRO"/>		
-        	<dep product="accsoft-cals-extr-client" version="PRO" />
+		    <dep product="accsoft-timing-tgmserver" groupId="cern.accsoft.timing" version="PRO"/>
+        	<dep product="accsoft-timing-cbcmgserver" groupId="cern.accsoft.timing" version="PRO"/>		
+        	<dep product="accsoft-cals-extr-client" groupId="cern.accsoft.cals" version="PRO" />
 			
-			<dep product="commons-beanutils" version="PRO" />
-			<dep product="commons-codec" version="PRO" />
-			<dep product="commons-collections" version="PRO" />
+			<dep product="commons-beanutils" groupId="commons-beanutils" version="PRO" />
+			<dep product="commons-codec" groupId="commons-codec" version="PRO" />
+			<dep product="commons-collections" groupId="commons-collections" version="PRO" />
 			
 			<!--  For testing RDA3 for servers running still RDA2 but also for RDA3 Servers -->
-			<dep product="cmw-fwk" version="PRO" />
+			<dep product="cmw-fwk" groupId="cern.cmw" version="PRO" />
 			
-			<dep product="japc" version="PRO" />
-			<dep product="japc-ext-remote" version="PRO" />	
-			<dep product="japc-ext-cmwrda3" version="PRO" />
-			<dep product="japc-servlet" version="PRO" />
-			<dep product="japc-ext-tgm" version="PRO" />
-			<dep product="fesa-japc-core" version="PRO"/>
-			<dep product="japc-value" version="PRO"/>
+			<dep product="japc" groupId="cern.japc" version="PRO" />
+			<dep product="japc-ext-remote" groupId="cern.japc" version="PRO" />	
+			<dep product="japc-ext-cmwrda3" groupId="cern.japc" version="PRO" />
+			<dep product="japc-servlet" groupId="cern.japc" version="PRO" />
+			<dep product="japc-ext-tgm" groupId="cern.japc" version="PRO" />
+			<dep product="fesa-japc-core" groupId="cern.japc" version="PRO"/>
+			<dep product="japc-value" groupId="cern.japc" version="PRO"/>
 			<!--  <dep product="lhc-concentration-blm-client" version="PRO"/> -->
-			<dep product="lhc-concentration-client" version="PRO"/>
-			<dep product="lhc-concentration-server" version="PRO"/>
+			<dep product="lhc-concentration-client" groupId="cern.lhc.concentration" version="PRO"/>
+			<dep product="lhc-concentration-server" groupId="cern.lhc.concentration" version="PRO"/>
 			
-			<dep product="jta" version="PRO" />		
-			<dep product="spring-aop" version="PRO" />
-			<dep product="spring-context" version="PRO" />
-			<dep product="spring-beans" version="PRO" />
-			<dep product="spring-aspects" version="PRO" />
-			<dep product="spring-webmvc" version="PRO" />
-			<dep product="commons-logging" version="PRO" />
-			<dep product="ojdbc6" version="11.2.0.3" />
-			<dep product="orai18n" version="PRO" />
-			<dep product="logkit" version="1.2" />
-			<dep product="log4j" version="PRO" />
-			<dep product="junit" version="PRO" />
-			<dep product="laser-source-ext" version="PRO" />
-			<dep product="mockito-core" version="PRO" />
-			<dep product="cglib" version="PRO" />
+			<dep product="jta" groupId="javax.transaction" version="PRO" />		
+			<dep product="spring-aop" groupId="org.springframework" version="PRO" />
+			<dep product="spring-context" groupId="org.springframework" version="PRO" />
+			<dep product="spring-beans" groupId="org.springframework" version="PRO" />
+			<dep product="spring-aspects" groupId="org.springframework" version="PRO" />
+			<dep product="spring-webmvc" groupId="org.springframework" version="PRO" />
+			<dep product="commons-logging" groupId="commons-logging" version="PRO" />
+			<dep product="ojdbc6" groupId="oracle" version="11.2.0.3" />
+			<dep product="orai18n" groupId="com.oracle" version="PRO" />
+			<dep product="logkit" groupId="logkit" version="1.2" />
+			<dep product="log4j" groupId="log4j" version="PRO" />
+			<dep product="junit" groupId="junit" version="PRO" />
+			<dep product="laser-source-ext" groupId="cern.laser" version="PRO" />
+			<dep product="mockito-core" groupId="org.mockito" version="PRO" />
+			<dep product="cglib" groupId="cglib" version="PRO" />
 
-			<dep product="slf4j-api" version="PRO" />   
-			<dep product="slf4j-log4j12" version="PRO"/>	
-			<dep product="accsoft-ccs-ccda-client" version="PRO" />
+			<dep product="slf4j-api" groupId="org.slf4j" version="PRO" />   
+			<dep product="slf4j-log4j12" groupId="org.slf4j" version="PRO"/>	
+			<dep product="accsoft-ccs-ccda-client" groupId="cern.accsoft.ccda" version="PRO" />
 			<!-- for spring AOP -->
-			<dep product="asm-all" version="PRO" />
+			<dep product="asm-all" groupId="org.ow2.asm" version="PRO" />
 
 		</dependencies>
 		 <application>
