@@ -478,6 +478,7 @@ public class Java2LvCaller
         MapParameterValue mpV = MapParameterValueFactory.newMapParameterValue();
         SimpleParameterValue spv = SimpleParameterValueFactory.newSimpleParameterValue();
         
+
         // generation JAPC parameter data to set      
         
         if (inputData.getByName(Japc2LvMethod.IS_OLD_VERSION.getMethodName()) != null)
@@ -494,7 +495,6 @@ public class Java2LvCaller
         else if (inputData.isFieldSingleValue(Japc2LvMethod.DATA.getMethodName()))
         {
             DataCluster data = inputData.getByName(Japc2LvMethod.DATA.getMethodName());
-
             acqParameterObtainer.extractParameterValue(data, mpV, spv, true, url);
         }
         else

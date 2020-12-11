@@ -225,7 +225,6 @@ public class JapcService extends HttpServlet
                         case SET_SECURE_PARAMETER:
                         case SET_SECURE_BY_LOCATION_PARAMETER:
                         {
-                                             
                             paramName = dataInput.getString(Japc2LvMethod.URL.getMethodName()) + " + "
                                     + dataInput.getString(Japc2LvMethod.SELECTOR.getMethodName());
                             

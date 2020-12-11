@@ -86,19 +86,22 @@ public class AcquiredParameterObtainer
         }
         
         
-        // for command property only
-        boolean cmdprop = false;
-        
-        if (fieldName.contains("cp")) {
-            cmdprop = true;
-            fieldName = fieldName.substring(4);
-        }
+
         
 
         byte[] data = dataCluster.getData();
         DataType lv_datatype = DataType.INT;
 
         // This if and under is only to parse ENUM
+        
+        // for command property only
+        boolean cmdprop = false;
+        
+        if (fieldName.contains("cp")) {
+            cmdprop = true;
+            fieldName = fieldName.substring(4);
+            dataType = DataType.NULL;
+        }
 
         if(url.length() > 0 && cmdprop == false) {
 
@@ -674,6 +677,10 @@ public class AcquiredParameterObtainer
                 mpv.setEnumItem(fieldName, enumItem);
 
               break;
+            }
+            case NULL:
+            {
+                break;
             }
             default:
             {
