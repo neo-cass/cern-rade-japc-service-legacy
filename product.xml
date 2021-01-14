@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <products>
-	<product name="RADE_JAPC_RDA" version="1.0.3" directory="lhc">
+	<product name="RADE_JAPC_RDA" version="1.0.4" directory="lhc">
 		<desc>LVservices</desc>
 		<href></href>
 		<dependencies>
@@ -17,7 +17,6 @@
 					
 		    <dep product="accsoft-timing-tgmserver" groupId="cern.accsoft.timing" version="PRO"/>
         	<dep product="accsoft-timing-cbcmgserver" groupId="cern.accsoft.timing" version="PRO"/>		
-        	<dep product="accsoft-cals-extr-client" groupId="cern.accsoft.cals" version="PRO" />
 			
 			<dep product="commons-beanutils" groupId="commons-beanutils" version="PRO" />
 			<dep product="commons-codec" groupId="commons-codec" version="PRO" />
