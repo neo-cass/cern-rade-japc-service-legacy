@@ -105,8 +105,7 @@ public class Token
 					+ "[IS AUTH REQUIRED] " + wrapper.getIsAuthRequired()
 					+ "\n" + "[USER NAME] " + wrapper.getUserName() + "\n"
 					+ "[ROLES] " + wrapper.getRoles() + "\n"
-					+ "[EXTRA FIELDS] \n" + "[RENEW TILL] "
-					+ wrapper.getRenewTill() + "\n" + "[TOKEN TYPE] "
+					+ "[EXTRA FIELDS] \n"  + "[TOKEN TYPE] "
 					+ wrapper.getTokenType() + "\n" + "[ROLES HINT] "
 					+ wrapper.getRolesHint() + "\n";
 			return out;
@@ -127,7 +126,6 @@ public class Token
 		private String locationName = new String();
 		private String locationAdress = new String();
 		private String isAuthRequired = new String();
-		private String renewTill = new String();
 		private String tokenType = new String();
 		private String rolesHint = new String();
 
@@ -177,7 +175,6 @@ public class Token
 		{
 			if (rbaToken.getExtra() != null)
 			{
-				setRenewTill(String.valueOf(rbaToken.getExtra().getRenewTill().getTime()));
 				setTokenType(String.valueOf(rbaToken.getExtra().getTokenType()));
 
 				String[] rolesHintArr = roleArrToStringArr(rbaToken.getExtra().getRolesHint());
@@ -196,7 +193,6 @@ public class Token
 			} 
 			else
 			{
-				setRenewTill("NULL");
 				setTokenType("NULL");
 				setRolesHint("NULL");
 			}
@@ -307,16 +303,6 @@ public class Token
 		public void setIsAuthRequired(String isAuthRequired)
 		{
 			this.isAuthRequired = isAuthRequired;
-		}
-
-		public String getRenewTill()
-		{
-			return renewTill;
-		}
-
-		public void setRenewTill(String renewTill)
-		{
-			this.renewTill = renewTill;
 		}
 
 		public String getTokenType() 
