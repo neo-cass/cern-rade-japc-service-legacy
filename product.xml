@@ -33,8 +33,8 @@
 			<dep product="fesa-japc-core" groupId="cern.japc" version="PRO"/>
 			<dep product="japc-value" groupId="cern.japc" version="PRO"/>
 			<!--  <dep product="lhc-concentration-blm-client" version="PRO"/> -->
-			<dep product="lhc-concentration-client" groupId="cern.lhc.concentration" version="PRO"/>
-			<dep product="lhc-concentration-server" groupId="cern.lhc.concentration" version="PRO"/>
+			<!--<dep product="lhc-concentration-client" groupId="cern.lhc.concentration" version="PRO"/>
+			<dep product="lhc-concentration-server" groupId="cern.lhc.concentration" version="PRO"/>-->
 			
 			<dep product="jta" groupId="javax.transaction" version="PRO" />		
 			<dep product="spring-aop" groupId="org.springframework" version="PRO" />
@@ -53,10 +53,12 @@
 			<dep product="cglib" groupId="cglib" version="PRO" />
 
 			<dep product="slf4j-api" groupId="org.slf4j" version="PRO" />   
-			<dep product="slf4j-log4j12" groupId="org.slf4j" version="PRO"/>	
+			<dep product="log4j-over-slf4j" groupId="org.slf4j" version="PRO"/>
 			<dep product="accsoft-ccs-ccda-client" groupId="cern.accsoft.ccda" version="PRO" />
 			<!-- for spring AOP -->
 			<dep product="asm-all" groupId="org.ow2.asm" version="PRO" />
+			<dep product="mail" groupId="javax.mail" version="PRO" />
+			
 
 		</dependencies>
 		 <application>
