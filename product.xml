@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <products>
-	<product name="RADE_JAPC_RDA" version="1.0.5" directory="lhc">
+	<product name="rade-japc-rda" version="1.0.5" directory="lhc">
 		<desc>LVservices</desc>
 		<href></href>
 		<dependencies>
@@ -58,8 +58,6 @@
 			<!-- for spring AOP -->
 			<dep product="asm-all" groupId="org.ow2.asm" version="PRO" />
 			<dep product="mail" groupId="javax.mail" version="PRO" />
-			
-
 		</dependencies>
 		 <application>
    
