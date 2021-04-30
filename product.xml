@@ -51,9 +51,11 @@
 			<dep product="laser-source-ext" groupId="cern.laser" version="PRO" />
 			<dep product="mockito-core" groupId="org.mockito" version="PRO" />
 			<dep product="cglib" groupId="cglib" version="PRO" />
-
+			
+			<dep product="slf4j-simple" groupId="org.slf4j" version="PRO"/>	
 			<dep product="slf4j-api" groupId="org.slf4j" version="PRO" />   
 			<dep product="log4j-over-slf4j" groupId="org.slf4j" version="PRO"/>
+			
 			<dep product="accsoft-ccs-ccda-client" groupId="cern.accsoft.ccda" version="PRO" />
 			<!-- for spring AOP -->
 			<dep product="asm-all" groupId="org.ow2.asm" version="PRO" />
