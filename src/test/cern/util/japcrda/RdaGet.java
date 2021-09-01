@@ -11,9 +11,9 @@ public class RdaGet
 {
 	public static void main(String[] args) throws ParameterException
 	{
-           String url = "PR.BPM/Setting";
-           String selector = "CPS.USER.ZERO";
-	   
+           String url = "LNE.VVGBH.0434/State#value";
+           String selector = "";
+           System.out.println("running get");
             Parameter p = null;
             Selector sl = null;
             p = ParameterFactory.newInstance().newParameter(url);
@@ -21,6 +21,6 @@ public class RdaGet
             AcquiredParameterValue apv;
             apv = p.getValue(sl);
            
-//            System.out.println(apv);
+            System.out.println(apv);
     }
 }

@@ -1,8 +1,6 @@
 package cern.japc.japc2lv.apvobtainer;
 
-import java.util.List;
 import java.util.concurrent.ConcurrentLinkedQueue;
-
 import cern.japc.core.AcquiredParameterValue;
 import cern.japc.value.MapParameterValue;
 import cern.japc.core.Parameter;
@@ -13,7 +11,6 @@ import cern.japc.value.SimpleParameterValue;
 import cern.japc.value.ValueDescriptor;
 import cern.japc.core.factory.ParameterFactory;
 import cern.japc.core.factory.SelectorFactory;
-import cern.japc.japc2lv.japcinformation.JapcInfoDataObtainer;
 import cern.japc.value.MapDescriptor;
 import cern.japc.value.Type;
 import cern.rbac.RbacService;
@@ -22,6 +19,7 @@ import cern.rbac.RbacUserManager;
 import cern.rbac.Token;
 import cern.rbac.common.RbaToken;
 import cern.rbac.util.holder.MiddleTierRbaTokenHolder;
+
 
 /**
  * Get and set information from AcquiredParameter
@@ -113,10 +111,8 @@ public class ApvObtainer
 	 */
 	public AcquiredParameterValue getJparameter(String url, String selector) throws ParameterException
 	{
-
 		Parameter p = ParameterFactory.newInstance().newParameter(url);
 		Selector sl = SelectorFactory.newSelector(selector);
-		if(selector.toString().length() == 0){}
 		return p.getValue(sl);
 
 	}

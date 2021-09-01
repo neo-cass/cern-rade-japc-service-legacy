@@ -1,21 +1,22 @@
-[QUIET] - = Configuring CBNG for root project 'RADE_JAPC_RDA'
+[QUIET] - = Configuring CBNG for root project 'rade-japc-rda'
+[INFO] - Could not find DependencyResolver instance among the project properties. Expected property was: resolver
 [QUIET] - CBNG configuration:
 [QUIET] - -------------------
-[QUIET] - CBNG Version:       3.8.2
+[QUIET] - CBNG Version:       3.9.5
 [QUIET] - CBNG Core Version:  2.1.6
 [QUIET] - Artifactory URL:    http://artifactory.cern.ch
-[QUIET] - gradleConfigDir:    /opt/oddoa/accsoft-eclipse-pro/binary/binary.contents.7075-BCh-3115.winlinuxmac_3.8.2/commonbuild-ng-binaries/gradle/cbng-config
+[QUIET] - gradleConfigDir:    /opt/oddoa/accsoft-eclipse-pro/binary/binary.contents.7075-BCh-3115.winlinuxmac_3.9.5/commonbuild-ng-binaries/gradle/cbng-config
 [QUIET] - gradle Version:     5.4.1
-[QUIET] - Java Version:       1.8.0_121
+[QUIET] - Java Version:       11.0.2
 [QUIET] - -------------------
 [QUIET] - User of execution:  oddoa
 [QUIET] - Working directory:  /opt/oddoa/workspace
 [QUIET] - Host of execution:  cwo-864-pm04.cern.ch
-[QUIET] - Start of execution: Tue Sep 22 15:45:25 CEST 2020
-[QUIET] - Build ID:           200922-134525@10457@cwo-864-pm04.cern.ch@F6D5FE46
+[QUIET] - Start of execution: Wed Sep 01 23:00:13 CEST 2021
+[QUIET] - Build ID:           210901-210013@15653@cwo-864-pm04.cern.ch@E3972A5C
 [QUIET] - -------------------
 [QUIET] - Project directory:  /opt/oddoa/workspace/japc
-[QUIET] - Project build ID:   200922-134525@10457@cwo-864-pm04.cern.ch@32D3B608
+[QUIET] - Project build ID:   210901-210013@15653@cwo-864-pm04.cern.ch@6D7712EF
 [INFO] - This is NOT a release server
 [INFO] - === Configuring CBNG project...
 [INFO] - Indexed GAVC Search enabled: true
@@ -25,15 +26,16 @@
 [INFO] - Could not get SVN repository from directory /opt/oddoa/workspace/japc. See debug log for stacktrace. Fallback using other clients.
 [INFO] - Could not get SVN repository from directory /opt/oddoa/workspace/japc. See debug log for stacktrace. Fallback using other clients.
 [INFO] - Detected CB source set layout
-[INFO] - == JavadocGradle/javadoc afterEvaluate BEGIN
-[INFO] - == JavadocGradle/javadoc afterEvaluate END
-[INFO] - Evaluating root project 'RADE_JAPC_RDA' using build file '/opt/oddoa/workspace/japc/build.gradle'.
+[INFO] - Compiling script '/opt/oddoa/accsoft-eclipse-pro/binary/binary.contents.7075-BCh-3115.winlinuxmac_3.9.5/commonbuild-ng-binaries/gradle/cbng-config/fesajapcgen.gradle' using SubsetScriptTransformer.
+[INFO] - Compiling script '/opt/oddoa/accsoft-eclipse-pro/binary/binary.contents.7075-BCh-3115.winlinuxmac_3.9.5/commonbuild-ng-binaries/gradle/cbng-config/fesajapcgen.gradle' using BuildScriptTransformer.
+[INFO] - Evaluating root project 'rade-japc-rda' using build file '/opt/oddoa/workspace/japc/build.gradle'.
 [INFO] - == InitGradle/cbngTracing afterEvaluate BEGIN
 [INFO] - == InitGradle/cbngTracing afterEvaluate END
 [INFO] - == ConfigGradle afterEvaluate BEGIN
 [INFO] - == ConfigGradle afterEvaluate END
 [QUIET] - Source compatibility set to default 1.8
 [QUIET] - Target compatibility set to default 1.8
+[QUIET] - Release flag enabled with version 1.8
 [INFO] - Source compatibility is 1.8
 [INFO] - Target compatibility is 1.8
 [INFO] - == Configuring publication 'cbng' (afterEvaluate) BEGIN
@@ -41,15 +43,709 @@
 [INFO] - == CommonTasksGradle/tasks.withType(Test) afterEvaluate BEGIN
 [INFO] - == CommonTasksGradle/tasks.withType(Test) afterEvaluate END
 [INFO] - All projects evaluated.
-[INFO] - Selected primary task 'clean' from project :
-[INFO] - Tasks to be executed: [task ':clean']
-[INFO] - :clean (Thread[Execution worker for ':',5,main]) started.
-[INFO] - Caching disabled for task ':clean' because:
+[INFO] - Selected primary task 'eclipse' from project :
+[INFO] - Tasks to be executed: [task ':eclipseClasspath', task ':eclipseJdt', task ':eclipseProject', task ':eclipse']
+[INFO] - :eclipseClasspath (Thread[Execution worker for ':',5,main]) started.
+[INFO] - Caching disabled for task ':eclipseClasspath' because:
   Build cache is disabled
-[INFO] - Task ':clean' is not up-to-date because:
-  Task has not declared any outputs despite executing actions.
-:clean
-[INFO] - :clean (Thread[Execution worker for ':',5,main]) completed. Took 0.042 secs.
+[INFO] - Task ':eclipseClasspath' is not up-to-date because:
+  Task.upToDateWhen is false.
+[INFO] - == Resolving :runtimeClasspath
+[INFO] - Resolved (runtimeClasspath) cern.japc:japc-svc-ccs:PRO to cern.japc:japc-svc-ccs:7.11.1
+[INFO] - Resolved (runtimeClasspath) cern.accsoft.commons:accsoft-commons-cache:PRO to cern.accsoft.commons:accsoft-commons-cache:3.1.1
+[INFO] - Resolved (runtimeClasspath) cern.accsoft.security:rbac-client:PRO to cern.accsoft.security:rbac-client:6.6.4
+[INFO] - Resolved (runtimeClasspath) cern.accsoft.security:rbac-util:PRO to cern.accsoft.security:rbac-util:4.9.3
+[INFO] - Resolved (runtimeClasspath) cern.accsoft.commons:accsoft-commons-testing:PRO to cern.accsoft.commons:accsoft-commons-testing:2.2.0
+[INFO] - Resolved (runtimeClasspath) cern.accsoft.commons:accsoft-commons-value:PRO to cern.accsoft.commons:accsoft-commons-value:7.8.1
+[INFO] - Resolved (runtimeClasspath) cern.accsoft.timing:accsoft-timing-tgmserver:PRO to cern.accsoft.timing:accsoft-timing-tgmserver:1.0.3
+[INFO] - Resolved (runtimeClasspath) cern.accsoft.timing:accsoft-timing-cbcmgserver:PRO to cern.accsoft.timing:accsoft-timing-cbcmgserver:1.0.1
+[INFO] - Resolved (runtimeClasspath) commons-beanutils:commons-beanutils:PRO to commons-beanutils:commons-beanutils:1.9.4
+[INFO] - Resolved (runtimeClasspath) commons-codec:commons-codec:PRO to commons-codec:commons-codec:1.15
+[INFO] - Resolved (runtimeClasspath) commons-collections:commons-collections:PRO to commons-collections:commons-collections:3.2.2
+[INFO] - Resolved (runtimeClasspath) cern.cmw:cmw-fwk:PRO to cern.cmw:cmw-fwk:1.6.5
+[INFO] - Resolved (runtimeClasspath) cern.japc:japc:PRO to cern.japc:japc:7.10.9
+[INFO] - Resolved (runtimeClasspath) cern.japc:japc-ext-remote:PRO to cern.japc:japc-ext-remote:7.10.7
+[INFO] - Resolved (runtimeClasspath) cern.japc:japc-ext-cmwrda3:PRO to cern.japc:japc-ext-cmwrda3:7.10.6
+[INFO] - Resolved (runtimeClasspath) cern.japc:japc-servlet:PRO to cern.japc:japc-servlet:7.10.5
+[INFO] - Resolved (runtimeClasspath) cern.japc:japc-ext-tgm:PRO to cern.japc:japc-ext-tgm:7.10.5
+[INFO] - Resolved (runtimeClasspath) cern.japc:fesa-japc-core:PRO to cern.japc:fesa-japc-core:7.10.5
+[INFO] - Resolved (runtimeClasspath) cern.japc:japc-value:PRO to cern.japc:japc-value:7.10.8
+[INFO] - Resolved (runtimeClasspath) javax.transaction:jta:PRO to javax.transaction:jta:1.1
+[INFO] - Resolved (runtimeClasspath) org.springframework:spring-aop:PRO to org.springframework:spring-aop:5.2.9.RELEASE
+[INFO] - Resolved (runtimeClasspath) org.springframework:spring-context:PRO to org.springframework:spring-context:5.2.9.RELEASE
+[INFO] - Resolved (runtimeClasspath) org.springframework:spring-beans:PRO to org.springframework:spring-beans:5.2.9.RELEASE
+[INFO] - Resolved (runtimeClasspath) org.springframework:spring-aspects:PRO to org.springframework:spring-aspects:5.2.9.RELEASE
+[INFO] - Resolved (runtimeClasspath) org.springframework:spring-webmvc:PRO to org.springframework:spring-webmvc:5.2.9.RELEASE
+[INFO] - Resolved (runtimeClasspath) commons-logging:commons-logging:PRO to commons-logging:commons-logging:1.2
+[INFO] - Resolved (runtimeClasspath) com.oracle:orai18n:PRO to com.oracle:orai18n:12.1.1
+[INFO] - Resolved (runtimeClasspath) log4j:log4j:PRO to log4j:log4j:1.2.17
+[INFO] - Resolved (runtimeClasspath) junit:junit:PRO to junit:junit:4.13.1
+[INFO] - Resolved (runtimeClasspath) cern.laser:laser-source-ext:PRO to cern.laser:laser-source-ext:1.7.1
+[INFO] - Resolved (runtimeClasspath) org.mockito:mockito-core:PRO to org.mockito:mockito-core:3.5.15
+:eclipseClasspath
+[WARN] - Could not find a PRO alias of product cglib, try to get latest instead
+[INFO] - Resolved (runtimeClasspath) cglib:cglib:PRO to cglib:cglib:2.2
+[INFO] - Resolved (runtimeClasspath) org.slf4j:slf4j-simple:PRO to org.slf4j:slf4j-simple:1.7.25
+[INFO] - Resolved (runtimeClasspath) org.slf4j:slf4j-api:PRO to org.slf4j:slf4j-api:1.7.25
+[INFO] - Resolved (runtimeClasspath) org.slf4j:log4j-over-slf4j:PRO to org.slf4j:log4j-over-slf4j:1.7.25
+[INFO] - Resolved (runtimeClasspath) cern.accsoft.ccda:accsoft-ccs-ccda-client:PRO to cern.accsoft.ccda:accsoft-ccs-ccda-client:1.4.0
+[INFO] - Resolved (runtimeClasspath) org.ow2.asm:asm-all:PRO to org.ow2.asm:asm-all:5.2
+[INFO] - Resolved (runtimeClasspath) javax.mail:mail:PRO to javax.mail:mail:1.5.0-b01
+[INFO] - Downloading http://artifactory.cern.ch/development/cern/japc/japc-svc-ccs/7.11.1/japc-svc-ccs-7.11.1.pom to /tmp/gradle_download15249677360391494769bin
+[INFO] - Downloading http://artifactory.cern.ch/development/cern/accsoft/security/rbac-util/4.9.3/rbac-util-4.9.3.pom to /tmp/gradle_download5865886656123109766bin
+[INFO] - Downloading http://artifactory.cern.ch/development/cern/accsoft/security/rbac-client/6.6.4/rbac-client-6.6.4.pom to /tmp/gradle_download8549538846445910067bin
+[INFO] - Downloading http://artifactory.cern.ch/development/cern/accsoft/commons/accsoft-commons-cache/3.1.1/accsoft-commons-cache-3.1.1.pom to /tmp/gradle_download10184105116454607609bin
+[INFO] - Downloading http://artifactory.cern.ch/development/cern/accsoft/commons/accsoft-commons-value/7.8.1/accsoft-commons-value-7.8.1.pom to /tmp/gradle_download1504058753156861866bin
+[INFO] - Downloading http://artifactory.cern.ch/development/cern/accsoft/timing/accsoft-timing-tgmserver/1.0.3/accsoft-timing-tgmserver-1.0.3.pom to /tmp/gradle_download12021279345371355236bin
+[INFO] - Downloading http://artifactory.cern.ch/development/cern/accsoft/timing/accsoft-timing-cbcmgserver/1.0.1/accsoft-timing-cbcmgserver-1.0.1.pom to /tmp/gradle_download14619114892976151838bin
+[INFO] - Downloading http://artifactory.cern.ch/development/commons-beanutils/commons-beanutils/1.9.4/commons-beanutils-1.9.4.pom to /tmp/gradle_download2130886459423787431bin
+[INFO] - Downloading http://artifactory.cern.ch/development/cern/cmw/cmw-fwk/1.6.5/cmw-fwk-1.6.5.pom to /tmp/gradle_download1351816305833118985bin
+[INFO] - Downloading http://artifactory.cern.ch/development/commons-codec/commons-codec/1.15/commons-codec-1.15.pom to /tmp/gradle_download12301452672343212247bin
+[INFO] - Downloading http://artifactory.cern.ch/development/cern/japc/japc/7.10.9/japc-7.10.9.pom to /tmp/gradle_download9369271880430084558bin
+[INFO] - Downloading http://artifactory.cern.ch/development/org/apache/commons/commons-parent/52/commons-parent-52.pom to /tmp/gradle_download2776373127941578155bin
+[INFO] - Downloading http://artifactory.cern.ch/development/cern/japc/japc-ext-remote/7.10.7/japc-ext-remote-7.10.7.pom to /tmp/gradle_download15804133640818556733bin
+[INFO] - Downloading http://artifactory.cern.ch/development/cern/japc/japc-ext-cmwrda3/7.10.6/japc-ext-cmwrda3-7.10.6.pom to /tmp/gradle_download5235534052626587048bin
+[INFO] - Downloading http://artifactory.cern.ch/development/cern/japc/japc-servlet/7.10.5/japc-servlet-7.10.5.pom to /tmp/gradle_download12656721367142201bin
+[INFO] - Downloading http://artifactory.cern.ch/development/cern/japc/japc-ext-tgm/7.10.5/japc-ext-tgm-7.10.5.pom to /tmp/gradle_download2721441574019670221bin
+[INFO] - Downloading http://artifactory.cern.ch/development/cern/japc/fesa-japc-core/7.10.5/fesa-japc-core-7.10.5.pom to /tmp/gradle_download8975997899251475719bin
+[INFO] - Downloading http://artifactory.cern.ch/development/javax/transaction/jta/1.1/jta-1.1.pom to /tmp/gradle_download2065700093419878629bin
+[INFO] - Downloading http://artifactory.cern.ch/development/cern/japc/japc-value/7.10.8/japc-value-7.10.8.pom to /tmp/gradle_download6502126888057934267bin
+[INFO] - Downloading http://artifactory.cern.ch/development/org/springframework/spring-aop/5.2.9.RELEASE/spring-aop-5.2.9.RELEASE.pom to /tmp/gradle_download14038903228275101491bin
+[INFO] - Downloading http://artifactory.cern.ch/development/org/springframework/spring-context/5.2.9.RELEASE/spring-context-5.2.9.RELEASE.pom to /tmp/gradle_download1498811850384740088bin
+[INFO] - Downloading http://artifactory.cern.ch/development/org/springframework/spring-beans/5.2.9.RELEASE/spring-beans-5.2.9.RELEASE.pom to /tmp/gradle_download3868691263931826457bin
+[INFO] - Downloading http://artifactory.cern.ch/development/org/springframework/spring-aspects/5.2.9.RELEASE/spring-aspects-5.2.9.RELEASE.pom to /tmp/gradle_download3865437396142740031bin
+[INFO] - Downloading http://artifactory.cern.ch/development/org/springframework/spring-webmvc/5.2.9.RELEASE/spring-webmvc-5.2.9.RELEASE.pom to /tmp/gradle_download15153365222870460363bin
+[INFO] - Downloading http://artifactory.cern.ch/development/log4j/log4j/1.2.17/log4j-1.2.17.pom to /tmp/gradle_download3134573830100716203bin
+[INFO] - Downloading http://artifactory.cern.ch/development/com/oracle/orai18n/12.1.1/orai18n-12.1.1.pom to /tmp/gradle_download2881200638286556517bin
+[INFO] - Downloading http://artifactory.cern.ch/development/logkit/logkit/1.2/logkit-1.2.pom to /tmp/gradle_download8099094997984467003bin
+[INFO] - Downloading http://artifactory.cern.ch/development/junit/junit/4.13.1/junit-4.13.1.pom to /tmp/gradle_download11659478738975577652bin
+[INFO] - Downloading http://artifactory.cern.ch/development/cglib/cglib/2.2/cglib-2.2.pom to /tmp/gradle_download905570766507206996bin
+[INFO] - Downloading http://artifactory.cern.ch/development/cern/laser/laser-source-ext/1.7.1/laser-source-ext-1.7.1.pom to /tmp/gradle_download8499045858978033156bin
+[INFO] - Downloading http://artifactory.cern.ch/development/org/slf4j/slf4j-simple/1.7.25/slf4j-simple-1.7.25.pom to /tmp/gradle_download7013996913453218117bin
+[INFO] - Downloading http://artifactory.cern.ch/development/org/mockito/mockito-core/3.5.15/mockito-core-3.5.15.pom to /tmp/gradle_download10690714993621465968bin
+[INFO] - Downloading http://artifactory.cern.ch/development/org/slf4j/log4j-over-slf4j/1.7.25/log4j-over-slf4j-1.7.25.pom to /tmp/gradle_download8247661158011309109bin
+[INFO] - Downloading http://artifactory.cern.ch/development/cern/accsoft/ccda/accsoft-ccs-ccda-client/1.4.0/accsoft-ccs-ccda-client-1.4.0.pom to /tmp/gradle_download5209779052419898308bin
+[INFO] - Downloading http://artifactory.cern.ch/development/org/ow2/asm/asm-all/5.2/asm-all-5.2.pom to /tmp/gradle_download6472322723348684623bin
+[INFO] - Downloading http://artifactory.cern.ch/development/javax/mail/mail/1.5.0-b01/mail-1.5.0-b01.pom to /tmp/gradle_download8285838073485230441bin
+[INFO] - Downloading http://artifactory.cern.ch/development/cern/accsoft/commons/accsoft-commons-testing/2.2.0/accsoft-commons-testing-2.2.0.pom to /tmp/gradle_download5495443929799769761bin
+[INFO] - Downloading http://artifactory.cern.ch/development/org/ow2/asm/asm-parent/5.2/asm-parent-5.2.pom to /tmp/gradle_download17110829366198072825bin
+[INFO] - Downloading http://artifactory.cern.ch/development/com/sun/mail/all/1.5.0-b01/all-1.5.0-b01.pom to /tmp/gradle_download8713585499918289163bin
+[INFO] - Downloading http://artifactory.cern.ch/development/org/ow2/ow2/1.3/ow2-1.3.pom to /tmp/gradle_download293378981884751049bin
+[INFO] - Downloading http://artifactory.cern.ch/development/org/slf4j/slf4j-api/1.7.26/slf4j-api-1.7.26.pom to /tmp/gradle_download13898305610950219642bin
+[INFO] - Downloading http://artifactory.cern.ch/development/org/slf4j/slf4j-parent/1.7.26/slf4j-parent-1.7.26.pom to /tmp/gradle_download14759059938629738456bin
+[INFO] - Downloading http://artifactory.cern.ch/development/cern/accsoft/commons/accsoft-commons-ccs/1.1.1/accsoft-commons-ccs-1.1.1.pom to /tmp/gradle_download4438443338463131456bin
+[INFO] - Downloading http://artifactory.cern.ch/development/cern/accsoft/commons/accsoft-commons-util/4.4.5/accsoft-commons-util-4.4.5.pom to /tmp/gradle_download14116014400823788721bin
+[INFO] - Downloading http://artifactory.cern.ch/development/net/sf/ehcache/ehcache-core/1.7.2/ehcache-core-1.7.2.pom to /tmp/gradle_download8959704850469613336bin
+[INFO] - Downloading http://artifactory.cern.ch/development/net/sf/ehcache/ehcache-parent/2.0/ehcache-parent-2.0.pom to /tmp/gradle_download9527296324692477866bin
+[INFO] - Downloading http://artifactory.cern.ch/development/cern/cmw/cmw-util/2.3.1/cmw-util-2.3.1.pom to /tmp/gradle_download11355264679932485714bin
+[INFO] - Downloading http://artifactory.cern.ch/development/cern/cmw/cmw-data/2.3.1/cmw-data-2.3.1.pom to /tmp/gradle_download2600354668679405912bin
+[INFO] - Downloading http://artifactory.cern.ch/development/io/github/openfeign/feign-core/10.5.1/feign-core-10.5.1.pom to /tmp/gradle_download1347181579912484115bin
+[INFO] - Downloading http://artifactory.cern.ch/development/com/fasterxml/jackson/core/jackson-databind/2.10.5/jackson-databind-2.10.5.pom to /tmp/gradle_download5743605679793703437bin
+[INFO] - Downloading http://artifactory.cern.ch/development/io/github/openfeign/feign-jackson/10.5.1/feign-jackson-10.5.1.pom to /tmp/gradle_download2127176733894284870bin
+[INFO] - Downloading http://artifactory.cern.ch/development/com/fasterxml/jackson/jackson-base/2.10.5/jackson-base-2.10.5.pom to /tmp/gradle_download4304335966517266557bin
+[INFO] - Downloading http://artifactory.cern.ch/development/io/github/openfeign/feign-okhttp/10.5.1/feign-okhttp-10.5.1.pom to /tmp/gradle_download2440773375761969038bin
+[INFO] - Downloading http://artifactory.cern.ch/development/io/github/openfeign/parent/10.5.1/parent-10.5.1.pom to /tmp/gradle_download838633449865659422bin
+[INFO] - Downloading http://artifactory.cern.ch/development/com/fasterxml/jackson/jackson-bom/2.10.5/jackson-bom-2.10.5.pom to /tmp/gradle_download7094452639969475628bin
+[INFO] - Downloading http://artifactory.cern.ch/development/com/netflix/archaius/archaius-core/0.7.6/archaius-core-0.7.6.pom to /tmp/gradle_download4816640412748854004bin
+[INFO] - Downloading http://artifactory.cern.ch/development/io/github/openfeign/feign-ribbon/10.5.1/feign-ribbon-10.5.1.pom to /tmp/gradle_download15508150512385424440bin
+[INFO] - Downloading http://artifactory.cern.ch/development/com/google/guava/guava/29.0-jre/guava-29.0-jre.pom to /tmp/gradle_download13922889400609408708bin
+[INFO] - Downloading http://artifactory.cern.ch/development/com/fasterxml/jackson/jackson-parent/2.10/jackson-parent-2.10.pom to /tmp/gradle_download9899954868638411557bin
+[INFO] - Downloading http://artifactory.cern.ch/development/cern/accsoft/security/rbac-common/2.5.3/rbac-common-2.5.3.pom to /tmp/gradle_download247615821187017879bin
+[INFO] - Downloading http://artifactory.cern.ch/development/com/google/guava/guava-parent/29.0-jre/guava-parent-29.0-jre.pom to /tmp/gradle_download16605563467219935382bin
+[INFO] - Downloading http://artifactory.cern.ch/development/com/fasterxml/oss-parent/38/oss-parent-38.pom to /tmp/gradle_download1920974610504761958bin
+[INFO] - Downloading http://artifactory.cern.ch/development/io/github/openfeign/form/feign-form/3.8.0/feign-form-3.8.0.pom to /tmp/gradle_download18145911125932401567bin
+[INFO] - Downloading http://artifactory.cern.ch/development/io/github/openfeign/form/parent/3.8.0/parent-3.8.0.pom to /tmp/gradle_download13809651574255629991bin
+[INFO] - Downloading http://artifactory.cern.ch/development/cern/cmw/cmw-rda3/3.1.3/cmw-rda3-3.1.3.pom to /tmp/gradle_download15120351099811855436bin
+[INFO] - Downloading http://artifactory.cern.ch/development/cern/cmw/cmw-directory-client/2.5.1/cmw-directory-client-2.5.1.pom to /tmp/gradle_download17069602277390060194bin
+[INFO] - Downloading http://artifactory.cern.ch/development/org/slf4j/slf4j-api/1.7.30/slf4j-api-1.7.30.pom to /tmp/gradle_download4132834286358705430bin
+[INFO] - Downloading http://artifactory.cern.ch/development/org/slf4j/slf4j-parent/1.7.30/slf4j-parent-1.7.30.pom to /tmp/gradle_download7955760889278235521bin
+[INFO] - Downloading http://artifactory.cern.ch/development/io/dropwizard/metrics/metrics-core/3.1.2/metrics-core-3.1.2.pom to /tmp/gradle_download15772915875829843482bin
+[INFO] - Downloading http://artifactory.cern.ch/development/cern/acet/acet-health-metrics/0.1.8/acet-health-metrics-0.1.8.pom to /tmp/gradle_download17512259791641342766bin
+[INFO] - Downloading http://artifactory.cern.ch/development/org/apache/activemq/activemq-client/5.16.1/activemq-client-5.16.1.pom to /tmp/gradle_download9075295003897336596bin
+[INFO] - Downloading http://artifactory.cern.ch/development/cern/devops/co-bugfix-dependencies/0.1.1/co-bugfix-dependencies-0.1.1.pom to /tmp/gradle_download6734527671420154788bin
+[INFO] - Downloading http://artifactory.cern.ch/development/io/dropwizard/metrics/metrics-parent/3.1.2/metrics-parent-3.1.2.pom to /tmp/gradle_download10216917631096481000bin
+[INFO] - Downloading http://artifactory.cern.ch/development/cern/devops/co-bugfix-enforced-dependencies/0.1.1/co-bugfix-enforced-dependencies-0.1.1.pom to /tmp/gradle_download9591437723769921997bin
+[INFO] - Downloading http://artifactory.cern.ch/development/org/apache/activemq/activemq-parent/5.16.1/activemq-parent-5.16.1.pom to /tmp/gradle_download13120654867258584758bin
+[INFO] - Downloading http://artifactory.cern.ch/development/org/apache/apache/18/apache-18.pom to /tmp/gradle_download581621129169243009bin
+[INFO] - Downloading http://artifactory.cern.ch/development/javax/servlet/servlet-api/3.1.0/servlet-api-3.1.0.pom to /tmp/gradle_download4498077850615012970bin
+[INFO] - Downloading http://artifactory.cern.ch/development/cern/accsoft/commons/accsoft-commons-domain/2.10.4/accsoft-commons-domain-2.10.4.pom to /tmp/gradle_download6690094273680456762bin
+[INFO] - Downloading http://artifactory.cern.ch/development/cern/accsoft/timing/tgm/accsoft-timing-tgm-srv/4.4.0/accsoft-timing-tgm-srv-4.4.0.pom to /tmp/gradle_download712157528684909354bin
+[INFO] - Downloading http://artifactory.cern.ch/development/cern/accsoft/timing/tgm/accsoft-timing-tgm-client/4.4.0/accsoft-timing-tgm-client-4.4.0.pom to /tmp/gradle_download2289224656002092360bin
+[INFO] - Downloading http://artifactory.cern.ch/development/org/springframework/spring-core/5.2.9.RELEASE/spring-core-5.2.9.RELEASE.pom to /tmp/gradle_download16381290903726587115bin
+[INFO] - Downloading http://artifactory.cern.ch/development/org/springframework/spring-expression/5.2.9.RELEASE/spring-expression-5.2.9.RELEASE.pom to /tmp/gradle_download6376883433555892848bin
+[INFO] - Downloading http://artifactory.cern.ch/development/org/aspectj/aspectjweaver/1.9.6/aspectjweaver-1.9.6.pom to /tmp/gradle_download9880424957101555826bin
+[INFO] - Downloading http://artifactory.cern.ch/development/org/springframework/spring-web/5.2.9.RELEASE/spring-web-5.2.9.RELEASE.pom to /tmp/gradle_download7084217213501138326bin
+[INFO] - Downloading http://artifactory.cern.ch/development/org/hamcrest/hamcrest-core/1.3/hamcrest-core-1.3.pom to /tmp/gradle_download10328161932821869411bin
+[INFO] - Replacing relocation: jta:jta:1.0.1b => javax.transaction:jta:1.0.1B (project: rade-japc-rda, configuration: runtimeClasspath)
+[INFO] - Replacing relocation: com.progress.sonic:sonic-client:6.1 => com.progress.sonic:sonic-client:6.1.0 (project: rade-japc-rda, configuration: runtimeClasspath)
+[INFO] - Replacing relocation: com.progress.sonic:sonic-crypto:6.1 => com.progress.sonic:sonic-crypto:6.1.0 (project: rade-japc-rda, configuration: runtimeClasspath)
+[INFO] - Replacing relocation: com.progress.sonic:sonic-selector:6.1 => com.progress.sonic:sonic-selector:6.1.0 (project: rade-japc-rda, configuration: runtimeClasspath)
+[INFO] - Replacing relocation: xml-apis:xml-apis:2.8.0 => xml-apis:xml-apis:1.0.b2 (project: rade-japc-rda, configuration: runtimeClasspath)
+[INFO] - Downloading http://artifactory.cern.ch/development/cern/laser/laser-util/2.4.0/laser-util-2.4.0.pom to /tmp/gradle_download17762592884992010075bin
+[INFO] - Downloading http://artifactory.cern.ch/development/cern/accsoft/commons/accsoft-commons-mom/0.9.14/accsoft-commons-mom-0.9.14.pom to /tmp/gradle_download13906107271630828575bin
+[INFO] - Downloading http://artifactory.cern.ch/development/cern/laser/laser-source/1.1.4/laser-source-1.1.4.pom to /tmp/gradle_download10062287094130910662bin
+[INFO] - Downloading http://artifactory.cern.ch/development/castor/castor/0.9.5.1/castor-0.9.5.1.pom to /tmp/gradle_download3461535339041398508bin
+[INFO] - Downloading http://artifactory.cern.ch/development/com/progress/sonic/sonic-client/6.1.0/sonic-client-6.1.0.pom to /tmp/gradle_download12890488763231519932bin
+[INFO] - Downloading http://artifactory.cern.ch/development/xerces/xercesImpl/2.6.2/xercesImpl-2.6.2.pom to /tmp/gradle_download16777088458121971142bin
+[INFO] - Downloading http://artifactory.cern.ch/development/com/progress/sonic/sonic-crypto/6.1.0/sonic-crypto-6.1.0.pom to /tmp/gradle_download5988633106010868739bin
+[INFO] - Downloading http://artifactory.cern.ch/development/com/progress/sonic/sonic-selector/6.1.0/sonic-selector-6.1.0.pom to /tmp/gradle_download11482768500673226198bin
+[INFO] - Downloading http://artifactory.cern.ch/development/xml-apis/xml-apis/1.0.b2/xml-apis-1.0.b2.pom to /tmp/gradle_download5231433382501952873bin
+[INFO] - Downloading http://artifactory.cern.ch/development/javax/jms/jms/1.1/jms-1.1.pom to /tmp/gradle_download5883912700844530001bin
+[INFO] - Downloading http://artifactory.cern.ch/development/net/bytebuddy/byte-buddy-agent/1.10.15/byte-buddy-agent-1.10.15.pom to /tmp/gradle_download4396669065268208641bin
+[INFO] - Downloading http://artifactory.cern.ch/development/net/bytebuddy/byte-buddy/1.10.15/byte-buddy-1.10.15.pom to /tmp/gradle_download17834789457248773884bin
+[INFO] - Cache entries evicted. In-memory cache of /tmp/bob_cache_oddoa/caches/journal-1/file-access.bin: Size{357} MaxSize{400}, CacheStats{hitCount=0, missCount=0, loadSuccessCount=0, loadExceptionCount=0, totalLoadTime=0, evictionCount=1} 
+Performance may suffer from in-memory cache misses. Increase max heap size of Gradle build process to reduce cache misses.
+[INFO] - Downloading http://artifactory.cern.ch/development/org/objenesis/objenesis/3.1/objenesis-3.1.pom to /tmp/gradle_download15272102357592058975bin
+[INFO] - Downloading http://artifactory.cern.ch/development/net/bytebuddy/byte-buddy-parent/1.10.15/byte-buddy-parent-1.10.15.pom to /tmp/gradle_download6855637610314580847bin
+[INFO] - Downloading http://artifactory.cern.ch/development/org/objenesis/objenesis-parent/3.1/objenesis-parent-3.1.pom to /tmp/gradle_download13826833251661461967bin
+[INFO] - Downloading http://artifactory.cern.ch/development/asm/asm/3.1/asm-3.1.pom to /tmp/gradle_download3540401654530069823bin
+[INFO] - Downloading http://artifactory.cern.ch/development/asm/asm-parent/3.1/asm-parent-3.1.pom to /tmp/gradle_download12788037272737185080bin
+[INFO] - Downloading http://artifactory.cern.ch/development/cern/accsoft/ccda/accsoft-ccs-ccda-client-core/1.4.0/accsoft-ccs-ccda-client-core-1.4.0.pom to /tmp/gradle_download5397492834376360000bin
+[INFO] - Downloading http://artifactory.cern.ch/development/cern/accsoft/ccda/accsoft-ccs-ccda-client-domain/1.4.0/accsoft-ccs-ccda-client-domain-1.4.0.pom to /tmp/gradle_download668100077096899177bin
+[INFO] - Downloading http://artifactory.cern.ch/development/javax/activation/activation/1.1/activation-1.1.pom to /tmp/gradle_download9065757337423442484bin
+[INFO] - Downloading http://artifactory.cern.ch/development/cern/accsoft/commons/accsoft-commons-domain/2.11.3/accsoft-commons-domain-2.11.3.pom to /tmp/gradle_download3515915661928123358bin
+[INFO] - Downloading http://artifactory.cern.ch/development/cern/accsoft/ccda/accsoft-ccs-ccda-client-hardware/1.3.19/accsoft-ccs-ccda-client-hardware-1.3.19.pom to /tmp/gradle_download2158127641997529094bin
+[INFO] - Downloading http://artifactory.cern.ch/development/cern/accsoft/ccs/accsoft-ccs-ccm-client/1.0.33/accsoft-ccs-ccm-client-1.0.33.pom to /tmp/gradle_download12630701787017087220bin
+[INFO] - Downloading http://artifactory.cern.ch/development/cern/accsoft/ccda/accsoft-ccs-ccda-client-fesa/1.3.19/accsoft-ccs-ccda-client-fesa-1.3.19.pom to /tmp/gradle_download15157922568270073210bin
+[INFO] - Downloading http://artifactory.cern.ch/development/com/fasterxml/jackson/core/jackson-annotations/2.10.5/jackson-annotations-2.10.5.pom to /tmp/gradle_download15095926997147590626bin
+[INFO] - Downloading http://artifactory.cern.ch/development/com/fasterxml/jackson/core/jackson-core/2.10.5/jackson-core-2.10.5.pom to /tmp/gradle_download11629583706110684208bin
+[INFO] - Downloading http://artifactory.cern.ch/development/com/squareup/okhttp3/okhttp/3.6.0/okhttp-3.6.0.pom to /tmp/gradle_download3623796179731692277bin
+[INFO] - Downloading http://artifactory.cern.ch/development/com/squareup/okhttp3/parent/3.6.0/parent-3.6.0.pom to /tmp/gradle_download6916347346858271820bin
+[INFO] - Downloading http://artifactory.cern.ch/development/com/netflix/ribbon/ribbon-core/2.3.0/ribbon-core-2.3.0.pom to /tmp/gradle_download12258986622061124599bin
+[INFO] - Downloading http://artifactory.cern.ch/development/com/netflix/ribbon/ribbon-loadbalancer/2.3.0/ribbon-loadbalancer-2.3.0.pom to /tmp/gradle_download2662902607028182203bin
+[INFO] - Downloading http://artifactory.cern.ch/development/com/google/errorprone/error_prone_annotations/2.3.4/error_prone_annotations-2.3.4.pom to /tmp/gradle_download18116997873459979333bin
+[INFO] - Downloading http://artifactory.cern.ch/development/org/checkerframework/checker-qual/2.11.1/checker-qual-2.11.1.pom to /tmp/gradle_download13169725825234939901bin
+[INFO] - Downloading http://artifactory.cern.ch/development/com/google/j2objc/j2objc-annotations/1.3/j2objc-annotations-1.3.pom to /tmp/gradle_download10312942479298708389bin
+[INFO] - Downloading http://artifactory.cern.ch/development/com/google/errorprone/error_prone_parent/2.3.4/error_prone_parent-2.3.4.pom to /tmp/gradle_download8667282642859684496bin
+[INFO] - Downloading http://artifactory.cern.ch/development/commons-configuration/commons-configuration/1.8/commons-configuration-1.8.pom to /tmp/gradle_download872252326727961337bin
+[INFO] - Downloading http://artifactory.cern.ch/development/org/apache/commons/commons-parent/23/commons-parent-23.pom to /tmp/gradle_download17911493884037826723bin
+[INFO] - Downloading http://artifactory.cern.ch/development/cern/cmw/cmw-directory-http-client/1.0.3/cmw-directory-http-client-1.0.3.pom to /tmp/gradle_download794872590199665286bin
+[INFO] - Downloading http://artifactory.cern.ch/development/org/zeromq/jeromq/0.4.3/jeromq-0.4.3.pom to /tmp/gradle_download9044241674111399009bin
+[INFO] - Downloading http://artifactory.cern.ch/development/org/zeromq/jzmq-jni/3.1.1.1/jzmq-jni-3.1.1.1.pom to /tmp/gradle_download16070308851883418034bin
+[INFO] - Downloading http://artifactory.cern.ch/development/org/fusesource/hawtbuf/hawtbuf/1.11/hawtbuf-1.11.pom to /tmp/gradle_download15323571294844851327bin
+[INFO] - Downloading http://artifactory.cern.ch/development/org/apache/geronimo/specs/geronimo-j2ee-management_1.1_spec/1.0.1/geronimo-j2ee-management_1.1_spec-1.0.1.pom to /tmp/gradle_download1240107028915758809bin
+[INFO] - Downloading http://artifactory.cern.ch/development/org/apache/geronimo/specs/geronimo-jms_1.1_spec/1.1.1/geronimo-jms_1.1_spec-1.1.1.pom to /tmp/gradle_download2886172718002925972bin
+[INFO] - Downloading http://artifactory.cern.ch/development/org/fusesource/hawtbuf/hawtbuf-project/1.11/hawtbuf-project-1.11.pom to /tmp/gradle_download6246250685085001457bin
+[INFO] - Downloading http://artifactory.cern.ch/development/org/apache/geronimo/specs/specs/1.4/specs-1.4.pom to /tmp/gradle_download13889840488843495470bin
+[INFO] - Downloading http://artifactory.cern.ch/development/org/fusesource/fusesource-pom/1.10/fusesource-pom-1.10.pom to /tmp/gradle_download10842230260616958718bin
+[INFO] - Downloading http://artifactory.cern.ch/development/org/apache/geronimo/genesis/config/project-config/1.2/project-config-1.2.pom to /tmp/gradle_download16288884506284980433bin
+[INFO] - Downloading http://artifactory.cern.ch/development/org/apache/geronimo/genesis/config/config/1.2/config-1.2.pom to /tmp/gradle_download6301094449089857737bin
+[INFO] - Downloading http://artifactory.cern.ch/development/org/apache/geronimo/genesis/genesis/1.2/genesis-1.2.pom to /tmp/gradle_download881144821964438904bin
+[INFO] - Downloading http://artifactory.cern.ch/development/cern/accsoft/timing/tgm/accsoft-timing-tgm-api/4.4.0/accsoft-timing-tgm-api-4.4.0.pom to /tmp/gradle_download4414744213121928474bin
+[INFO] - Downloading http://artifactory.cern.ch/development/org/glassfish/jaxb/jaxb-runtime/2.3.2/jaxb-runtime-2.3.2.pom to /tmp/gradle_download9861393548602928811bin
+[INFO] - Downloading http://artifactory.cern.ch/development/com/sun/xml/bind/mvn/jaxb-runtime-parent/2.3.2/jaxb-runtime-parent-2.3.2.pom to /tmp/gradle_download9421298830096530639bin
+[INFO] - Downloading http://artifactory.cern.ch/development/com/sun/xml/bind/mvn/jaxb-parent/2.3.2/jaxb-parent-2.3.2.pom to /tmp/gradle_download16074896901722200015bin
+[INFO] - Downloading http://artifactory.cern.ch/development/com/sun/xml/bind/jaxb-bom-ext/2.3.2/jaxb-bom-ext-2.3.2.pom to /tmp/gradle_download4869495717315543020bin
+[INFO] - Downloading http://artifactory.cern.ch/development/org/glassfish/jaxb/jaxb-bom/2.3.2/jaxb-bom-2.3.2.pom to /tmp/gradle_download10416084074200988665bin
+[INFO] - Downloading http://artifactory.cern.ch/development/org/eclipse/ee4j/project/1.0.5/project-1.0.5.pom to /tmp/gradle_download15712689918220564463bin
+[INFO] - Downloading http://artifactory.cern.ch/development/org/springframework/spring-jcl/5.2.9.RELEASE/spring-jcl-5.2.9.RELEASE.pom to /tmp/gradle_download8624707756577175277bin
+[INFO] - Downloading http://artifactory.cern.ch/development/commons-configuration/commons-configuration/1.10/commons-configuration-1.10.pom to /tmp/gradle_download15160453847362953374bin
+[INFO] - Downloading http://artifactory.cern.ch/development/cern/accsoft/ccda/accsoft-ccs-ccda-core/1.4.0/accsoft-ccs-ccda-core-1.4.0.pom to /tmp/gradle_download1082614742912303088bin
+[INFO] - Downloading http://artifactory.cern.ch/development/com/fasterxml/jackson/datatype/jackson-datatype-jsr310/2.10.5/jackson-datatype-jsr310-2.10.5.pom to /tmp/gradle_download11557586504096860257bin
+[INFO] - Downloading http://artifactory.cern.ch/development/com/fasterxml/jackson/module/jackson-modules-java8/2.10.5/jackson-modules-java8-2.10.5.pom to /tmp/gradle_download6389632320305247399bin
+[INFO] - Downloading http://artifactory.cern.ch/development/cern/accsoft/ccda/accsoft-ccs-ccda-client-domain-core/1.4.0/accsoft-ccs-ccda-client-domain-core-1.4.0.pom to /tmp/gradle_download12568051611930443293bin
+[INFO] - Downloading http://artifactory.cern.ch/development/cern/accsoft/ccda/accsoft-ccs-ccda-client-fesa-domain/1.3.19/accsoft-ccs-ccda-client-fesa-domain-1.3.19.pom to /tmp/gradle_download6355206149167811268bin
+[INFO] - Downloading http://artifactory.cern.ch/development/cern/accsoft/ccda/accsoft-ccs-ccda-client-hardware-domain/1.3.19/accsoft-ccs-ccda-client-hardware-domain-1.3.19.pom to /tmp/gradle_download6213356803045959465bin
+[INFO] - Downloading http://artifactory.cern.ch/development/cern/accsoft/commons/accsoft-commons-remoting/2.2.1/accsoft-commons-remoting-2.2.1.pom to /tmp/gradle_download8733214155699464673bin
+[INFO] - Downloading http://artifactory.cern.ch/development/com/squareup/okio/okio/1.11.0/okio-1.11.0.pom to /tmp/gradle_download291239211169903748bin
+[INFO] - Downloading http://artifactory.cern.ch/development/com/squareup/okio/okio-parent/1.11.0/okio-parent-1.11.0.pom to /tmp/gradle_download10690685952831831382bin
+[INFO] - Downloading http://artifactory.cern.ch/development/com/google/code/findbugs/annotations/2.0.0/annotations-2.0.0.pom to /tmp/gradle_download16127563541199624086bin
+[INFO] - Downloading http://artifactory.cern.ch/development/commons-lang/commons-lang/2.6/commons-lang-2.6.pom to /tmp/gradle_download10688626429252919141bin
+[INFO] - Downloading http://artifactory.cern.ch/development/org/apache/commons/commons-parent/17/commons-parent-17.pom to /tmp/gradle_download11242258077164847782bin
+[INFO] - Downloading http://artifactory.cern.ch/development/io/reactivex/rxjava/1.0.9/rxjava-1.0.9.pom to /tmp/gradle_download7299432614700117502bin
+[INFO] - Downloading http://artifactory.cern.ch/development/com/netflix/servo/servo-core/0.10.1/servo-core-0.10.1.pom to /tmp/gradle_download10565096924291568906bin
+[INFO] - Downloading http://artifactory.cern.ch/development/com/netflix/netflix-commons/netflix-commons-util/0.1.1/netflix-commons-util-0.1.1.pom to /tmp/gradle_download2102722290129727002bin
+[INFO] - Downloading http://artifactory.cern.ch/development/com/netflix/netflix-commons/netflix-statistics/0.1.1/netflix-statistics-0.1.1.pom to /tmp/gradle_download287428005615529738bin
+[INFO] - Downloading http://artifactory.cern.ch/development/org/zeromq/jnacl/0.1.0/jnacl-0.1.0.pom to /tmp/gradle_download1822712786757363367bin
+[INFO] - Downloading http://artifactory.cern.ch/development/cern/cmw/cmw-directory-common/1.0.0/cmw-directory-common-1.0.0.pom to /tmp/gradle_download13818359254246771923bin
+[INFO] - Downloading http://artifactory.cern.ch/development/jakarta/xml/bind/jakarta.xml.bind-api/2.3.2/jakarta.xml.bind-api-2.3.2.pom to /tmp/gradle_download4118384571300684174bin
+[INFO] - Downloading http://artifactory.cern.ch/development/org/glassfish/jaxb/txw2/2.3.2/txw2-2.3.2.pom to /tmp/gradle_download15910181519463415466bin
+[INFO] - Downloading http://artifactory.cern.ch/development/org/jvnet/staxex/stax-ex/1.8.1/stax-ex-1.8.1.pom to /tmp/gradle_download3029593702201746411bin
+[INFO] - Downloading http://artifactory.cern.ch/development/com/sun/xml/fastinfoset/FastInfoset/1.2.16/FastInfoset-1.2.16.pom to /tmp/gradle_download2808194579150121213bin
+[INFO] - Cache entries evicted. In-memory cache of /tmp/bob_cache_oddoa/caches/journal-1/file-access.bin: Size{383} MaxSize{400}, CacheStats{hitCount=0, missCount=0, loadSuccessCount=0, loadExceptionCount=0, totalLoadTime=0, evictionCount=41} 
+Performance may suffer from in-memory cache misses. Increase max heap size of Gradle build process to reduce cache misses.
+[INFO] - Downloading http://artifactory.cern.ch/development/com/sun/xml/bind/mvn/jaxb-txw-parent/2.3.2/jaxb-txw-parent-2.3.2.pom to /tmp/gradle_download1610913313028981201bin
+[INFO] - Downloading http://artifactory.cern.ch/development/jakarta/xml/bind/jakarta.xml.bind-api-parent/2.3.2/jakarta.xml.bind-api-parent-2.3.2.pom to /tmp/gradle_download3483354747837960398bin
+[INFO] - Downloading http://artifactory.cern.ch/development/com/sun/xml/fastinfoset/fastinfoset-project/1.2.16/fastinfoset-project-1.2.16.pom to /tmp/gradle_download15925456443251448793bin
+[INFO] - Downloading http://artifactory.cern.ch/development/jakarta/activation/jakarta.activation-api/1.2.1/jakarta.activation-api-1.2.1.pom to /tmp/gradle_download8457880280652116736bin
+[INFO] - Downloading http://artifactory.cern.ch/development/com/sun/activation/all/1.2.1/all-1.2.1.pom to /tmp/gradle_download10758403309721078658bin
+[INFO] - Downloading http://artifactory.cern.ch/development/com/sun/istack/istack-commons-runtime/3.0.8/istack-commons-runtime-3.0.8.pom to /tmp/gradle_download3868712355378427680bin
+[INFO] - Downloading http://artifactory.cern.ch/development/org/eclipse/ee4j/project/1.0.2/project-1.0.2.pom to /tmp/gradle_download14098338828767035907bin
+[INFO] - Downloading http://artifactory.cern.ch/development/com/sun/istack/istack-commons/3.0.8/istack-commons-3.0.8.pom to /tmp/gradle_download1678477121884936595bin
+[INFO] - Downloading http://artifactory.cern.ch/development/com/netflix/servo/servo-internal/0.10.1/servo-internal-0.10.1.pom to /tmp/gradle_download8765897671347706363bin
+[QUIET] - Resolved cern.japc:japc-svc-ccs:7.11.1 -> [cern.accsoft.ccda:accsoft-ccs-ccda-client:1.4.0, cern.accsoft.ccda:accsoft-ccs-ccda-client-core:1.4.0, cern.accsoft.ccda:accsoft-ccs-ccda-client-domain:1.4.0, cern.accsoft.ccda:accsoft-ccs-ccda-client-domain-core:1.4.0, cern.accsoft.ccda:accsoft-ccs-ccda-client-fesa:1.3.19, cern.accsoft.ccda:accsoft-ccs-ccda-client-fesa-domain:1.3.19, cern.accsoft.ccda:accsoft-ccs-ccda-client-hardware:1.3.19, cern.accsoft.ccda:accsoft-ccs-ccda-client-hardware-domain:1.3.19, cern.accsoft.ccda:accsoft-ccs-ccda-core:1.4.0, cern.accsoft.ccs:accsoft-ccs-ccm-client:1.0.33, cern.accsoft.commons:accsoft-commons-ccs:1.1.1, cern.accsoft.commons:accsoft-commons-domain:2.11.3, cern.accsoft.commons:accsoft-commons-remoting:2.2.1, cern.accsoft.commons:accsoft-commons-util:4.4.5, cern.accsoft.security:rbac-client:6.6.4, cern.accsoft.security:rbac-common:2.5.3, cern.accsoft.security:rbac-util:4.9.3, cern.accsoft.timing.tgm:accsoft-timing-tgm-api:4.4.0, cern.accsoft.timing.tgm:accsoft-timing-tgm-client:4.4.0, cern.accsoft.timing.tgm:accsoft-timing-tgm-srv:4.4.0, cern.cmw:cmw-data:2.3.1, cern.cmw:cmw-directory-client:2.5.1, cern.cmw:cmw-directory-common:1.0.0, cern.cmw:cmw-directory-http-client:1.0.3, cern.cmw:cmw-log-logger-core:1.6.0, cern.cmw:cmw-rda3:3.1.3, cern.cmw:cmw-util:2.3.1, cern.japc:japc:7.10.9, cern.japc:japc-ext-cmwrda3:7.10.6, cern.japc:japc-ext-tgm:7.10.5, cern.japc:japc-value:7.10.8, com.fasterxml.jackson.core:jackson-annotations:2.10.5, com.fasterxml.jackson.core:jackson-core:2.10.5, com.fasterxml.jackson.core:jackson-databind:2.10.5, com.fasterxml.jackson.datatype:jackson-datatype-jsr310:2.10.5, com.google.code.findbugs:annotations:2.0.0, com.google.code.findbugs:jsr305:3.0.2, com.google.errorprone:error_prone_annotations:2.3.4, com.google.guava:failureaccess:1.0.1, com.google.guava:guava:29.0-jre, com.google.guava:listenablefuture:9999.0-empty-to-avoid-conflict-with-guava, com.google.j2objc:j2objc-annotations:1.3, com.netflix.archaius:archaius-core:0.7.6, com.netflix.netflix-commons:netflix-commons-util:0.1.1, com.netflix.netflix-commons:netflix-statistics:0.1.1, com.netflix.ribbon:ribbon-core:2.3.0, com.netflix.ribbon:ribbon-loadbalancer:2.3.0, com.netflix.servo:servo-core:0.10.1, com.netflix.servo:servo-internal:0.10.1, com.squareup.okhttp3:okhttp:3.6.0, com.squareup.okio:okio:1.11.0, com.sun.istack:istack-commons-runtime:3.0.8, com.sun.xml.fastinfoset:FastInfoset:1.2.16, commons-codec:commons-codec:1.15, commons-configuration:commons-configuration:1.10, commons-lang:commons-lang:2.6, commons-logging:commons-logging:1.2, io.github.openfeign:feign-core:10.5.1, io.github.openfeign:feign-jackson:10.5.1, io.github.openfeign:feign-okhttp:10.5.1, io.github.openfeign:feign-ribbon:10.5.1, io.github.openfeign.form:feign-form:3.8.0, io.reactivex:rxjava:1.0.9, jakarta.activation:jakarta.activation-api:1.2.1, jakarta.xml.bind:jakarta.xml.bind-api:2.3.2, org.apache.commons:commons-lang3:3.11, org.checkerframework:checker-qual:2.11.1, org.glassfish.jaxb:jaxb-runtime:2.3.2, org.glassfish.jaxb:txw2:2.3.2, org.jvnet.staxex:stax-ex:1.8.1, org.slf4j:slf4j-api:1.7.30, org.springframework:spring-aop:5.2.9.RELEASE, org.springframework:spring-beans:5.2.9.RELEASE, org.springframework:spring-context:5.2.9.RELEASE, org.springframework:spring-core:5.2.9.RELEASE, org.springframework:spring-expression:5.2.9.RELEASE, org.springframework:spring-jcl:5.2.9.RELEASE, org.springframework:spring-web:5.2.9.RELEASE, org.zeromq:jeromq:0.4.3, org.zeromq:jnacl:0.1.0, org.zeromq:jzmq-jni:3.1.1.1]
+[QUIET] - Resolved cern.accsoft.commons:accsoft-commons-cache:3.1.1 -> [cern.accsoft.commons:accsoft-commons-util:4.4.5, com.google.code.findbugs:jsr305:3.0.2, net.sf.ehcache:ehcache-core:1.7.2, org.slf4j:slf4j-api:1.7.30]
+[QUIET] - Resolved cern.accsoft.security:rbac-client:6.6.4 -> [cern.accsoft.commons:accsoft-commons-util:4.4.5, cern.accsoft.security:rbac-common:2.5.3, cern.cmw:cmw-data:2.3.1, cern.cmw:cmw-util:2.3.1, com.fasterxml.jackson.core:jackson-annotations:2.10.5, com.fasterxml.jackson.core:jackson-core:2.10.5, com.fasterxml.jackson.core:jackson-databind:2.10.5, com.google.code.findbugs:annotations:2.0.0, com.google.code.findbugs:jsr305:3.0.2, com.google.errorprone:error_prone_annotations:2.3.4, com.google.guava:failureaccess:1.0.1, com.google.guava:guava:29.0-jre, com.google.guava:listenablefuture:9999.0-empty-to-avoid-conflict-with-guava, com.google.j2objc:j2objc-annotations:1.3, com.netflix.archaius:archaius-core:0.7.6, com.netflix.netflix-commons:netflix-commons-util:0.1.1, com.netflix.netflix-commons:netflix-statistics:0.1.1, com.netflix.ribbon:ribbon-core:2.3.0, com.netflix.ribbon:ribbon-loadbalancer:2.3.0, com.netflix.servo:servo-core:0.10.1, com.netflix.servo:servo-internal:0.10.1, com.squareup.okhttp3:okhttp:3.6.0, com.squareup.okio:okio:1.11.0, commons-codec:commons-codec:1.15, commons-configuration:commons-configuration:1.10, commons-lang:commons-lang:2.6, commons-logging:commons-logging:1.2, io.github.openfeign:feign-core:10.5.1, io.github.openfeign:feign-jackson:10.5.1, io.github.openfeign:feign-okhttp:10.5.1, io.github.openfeign:feign-ribbon:10.5.1, io.github.openfeign.form:feign-form:3.8.0, io.reactivex:rxjava:1.0.9, org.checkerframework:checker-qual:2.11.1, org.slf4j:slf4j-api:1.7.30]
+[QUIET] - Resolved cern.accsoft.security:rbac-util:4.9.3 -> [cern.accsoft.commons:accsoft-commons-util:4.4.5, cern.accsoft.security:rbac-client:6.6.4, cern.accsoft.security:rbac-common:2.5.3, cern.cmw:cmw-data:2.3.1, cern.cmw:cmw-util:2.3.1, com.fasterxml.jackson.core:jackson-annotations:2.10.5, com.fasterxml.jackson.core:jackson-core:2.10.5, com.fasterxml.jackson.core:jackson-databind:2.10.5, com.google.code.findbugs:annotations:2.0.0, com.google.code.findbugs:jsr305:3.0.2, com.google.errorprone:error_prone_annotations:2.3.4, com.google.guava:failureaccess:1.0.1, com.google.guava:guava:29.0-jre, com.google.guava:listenablefuture:9999.0-empty-to-avoid-conflict-with-guava, com.google.j2objc:j2objc-annotations:1.3, com.netflix.archaius:archaius-core:0.7.6, com.netflix.netflix-commons:netflix-commons-util:0.1.1, com.netflix.netflix-commons:netflix-statistics:0.1.1, com.netflix.ribbon:ribbon-core:2.3.0, com.netflix.ribbon:ribbon-loadbalancer:2.3.0, com.netflix.servo:servo-core:0.10.1, com.netflix.servo:servo-internal:0.10.1, com.squareup.okhttp3:okhttp:3.6.0, com.squareup.okio:okio:1.11.0, commons-codec:commons-codec:1.15, commons-configuration:commons-configuration:1.10, commons-lang:commons-lang:2.6, commons-logging:commons-logging:1.2, io.github.openfeign:feign-core:10.5.1, io.github.openfeign:feign-jackson:10.5.1, io.github.openfeign:feign-okhttp:10.5.1, io.github.openfeign:feign-ribbon:10.5.1, io.github.openfeign.form:feign-form:3.8.0, io.reactivex:rxjava:1.0.9, org.checkerframework:checker-qual:2.11.1, org.slf4j:slf4j-api:1.7.30]
+[QUIET] - Resolved cern.accsoft.commons:accsoft-commons-testing:2.2.0 -> []
+[QUIET] - Resolved cern.accsoft.commons:accsoft-commons-value:7.8.1 -> [cern.accsoft.commons:accsoft-commons-util:4.4.5, cern.japc:japc-value:7.10.8, com.google.code.findbugs:jsr305:3.0.2, org.slf4j:slf4j-api:1.7.30]
+[QUIET] - Resolved cern.accsoft.timing:accsoft-timing-tgmserver:1.0.3 -> []
+[QUIET] - Resolved cern.accsoft.timing:accsoft-timing-cbcmgserver:1.0.1 -> []
+[QUIET] - Resolved commons-beanutils:commons-beanutils:1.9.4 -> [commons-collections:commons-collections:3.2.2, commons-logging:commons-logging:1.2]
+[QUIET] - Resolved commons-codec:commons-codec:1.15 -> []
+[QUIET] - Resolved commons-collections:commons-collections:3.2.2 -> []
+[QUIET] - Resolved cern.cmw:cmw-fwk:1.6.5 -> [cern.accsoft.commons:accsoft-commons-util:4.4.5, cern.accsoft.security:rbac-client:6.6.4, cern.accsoft.security:rbac-common:2.5.3, cern.cmw:cmw-data:2.3.1, cern.cmw:cmw-directory-common:1.0.0, cern.cmw:cmw-directory-http-client:1.0.3, cern.cmw:cmw-rda3:3.1.3, cern.cmw:cmw-util:2.3.1, com.fasterxml.jackson.core:jackson-annotations:2.10.5, com.fasterxml.jackson.core:jackson-core:2.10.5, com.fasterxml.jackson.core:jackson-databind:2.10.5, com.google.code.findbugs:annotations:2.0.0, com.google.code.findbugs:jsr305:3.0.2, com.google.errorprone:error_prone_annotations:2.3.4, com.google.guava:failureaccess:1.0.1, com.google.guava:guava:29.0-jre, com.google.guava:listenablefuture:9999.0-empty-to-avoid-conflict-with-guava, com.google.j2objc:j2objc-annotations:1.3, com.netflix.archaius:archaius-core:0.7.6, com.netflix.netflix-commons:netflix-commons-util:0.1.1, com.netflix.netflix-commons:netflix-statistics:0.1.1, com.netflix.ribbon:ribbon-core:2.3.0, com.netflix.ribbon:ribbon-loadbalancer:2.3.0, com.netflix.servo:servo-core:0.10.1, com.netflix.servo:servo-internal:0.10.1, com.squareup.okhttp3:okhttp:3.6.0, com.squareup.okio:okio:1.11.0, commons-codec:commons-codec:1.15, commons-configuration:commons-configuration:1.10, commons-lang:commons-lang:2.6, commons-logging:commons-logging:1.2, io.github.openfeign:feign-core:10.5.1, io.github.openfeign:feign-jackson:10.5.1, io.github.openfeign:feign-okhttp:10.5.1, io.github.openfeign:feign-ribbon:10.5.1, io.github.openfeign.form:feign-form:3.8.0, io.reactivex:rxjava:1.0.9, org.checkerframework:checker-qual:2.11.1, org.slf4j:slf4j-api:1.7.30, org.zeromq:jeromq:0.4.3, org.zeromq:jnacl:0.1.0, org.zeromq:jzmq-jni:3.1.1.1]
+[QUIET] - Resolved cern.japc:japc:7.10.9 -> [cern.accsoft.commons:accsoft-commons-util:4.4.5, cern.cmw:cmw-directory-client:2.5.1, cern.cmw:cmw-util:2.3.1, cern.japc:japc-value:7.10.8, com.google.code.findbugs:jsr305:3.0.2, org.slf4j:slf4j-api:1.7.30]
+[QUIET] - Resolved cern.japc:japc-ext-remote:7.10.7 -> [cern.accsoft.commons:accsoft-commons-util:4.4.5, cern.acet:acet-health-metrics:0.1.8, cern.cmw:cmw-directory-client:2.5.1, cern.cmw:cmw-util:2.3.1, cern.japc:japc:7.10.9, cern.japc:japc-value:7.10.8, com.google.code.findbugs:jsr305:3.0.2, io.dropwizard.metrics:metrics-core:3.1.2, org.apache.activemq:activemq-client:5.16.1, org.apache.geronimo.specs:geronimo-j2ee-management_1.1_spec:1.0.1, org.apache.geronimo.specs:geronimo-jms_1.1_spec:1.1.1, org.fusesource.hawtbuf:hawtbuf:1.11, org.slf4j:slf4j-api:1.7.30, org.springframework:spring-aop:5.2.9.RELEASE, org.springframework:spring-beans:5.2.9.RELEASE, org.springframework:spring-context:5.2.9.RELEASE, org.springframework:spring-core:5.2.9.RELEASE, org.springframework:spring-expression:5.2.9.RELEASE, org.springframework:spring-jcl:5.2.9.RELEASE]
+[QUIET] - Resolved cern.japc:japc-ext-cmwrda3:7.10.6 -> [cern.accsoft.commons:accsoft-commons-util:4.4.5, cern.accsoft.security:rbac-client:6.6.4, cern.accsoft.security:rbac-common:2.5.3, cern.accsoft.security:rbac-util:4.9.3, cern.cmw:cmw-data:2.3.1, cern.cmw:cmw-directory-client:2.5.1, cern.cmw:cmw-directory-common:1.0.0, cern.cmw:cmw-directory-http-client:1.0.3, cern.cmw:cmw-rda3:3.1.3, cern.cmw:cmw-util:2.3.1, cern.japc:japc:7.10.9, cern.japc:japc-value:7.10.8, com.fasterxml.jackson.core:jackson-annotations:2.10.5, com.fasterxml.jackson.core:jackson-core:2.10.5, com.fasterxml.jackson.core:jackson-databind:2.10.5, com.google.code.findbugs:annotations:2.0.0, com.google.code.findbugs:jsr305:3.0.2, com.google.errorprone:error_prone_annotations:2.3.4, com.google.guava:failureaccess:1.0.1, com.google.guava:guava:29.0-jre, com.google.guava:listenablefuture:9999.0-empty-to-avoid-conflict-with-guava, com.google.j2objc:j2objc-annotations:1.3, com.netflix.archaius:archaius-core:0.7.6, com.netflix.netflix-commons:netflix-commons-util:0.1.1, com.netflix.netflix-commons:netflix-statistics:0.1.1, com.netflix.ribbon:ribbon-core:2.3.0, com.netflix.ribbon:ribbon-loadbalancer:2.3.0, com.netflix.servo:servo-core:0.10.1, com.netflix.servo:servo-internal:0.10.1, com.squareup.okhttp3:okhttp:3.6.0, com.squareup.okio:okio:1.11.0, commons-codec:commons-codec:1.15, commons-configuration:commons-configuration:1.10, commons-lang:commons-lang:2.6, commons-logging:commons-logging:1.2, io.github.openfeign:feign-core:10.5.1, io.github.openfeign:feign-jackson:10.5.1, io.github.openfeign:feign-okhttp:10.5.1, io.github.openfeign:feign-ribbon:10.5.1, io.github.openfeign.form:feign-form:3.8.0, io.reactivex:rxjava:1.0.9, org.checkerframework:checker-qual:2.11.1, org.slf4j:slf4j-api:1.7.30, org.zeromq:jeromq:0.4.3, org.zeromq:jnacl:0.1.0, org.zeromq:jzmq-jni:3.1.1.1]
+[QUIET] - Resolved cern.japc:japc-servlet:7.10.5 -> [cern.accsoft.commons:accsoft-commons-util:4.4.5, cern.cmw:cmw-directory-client:2.5.1, cern.cmw:cmw-util:2.3.1, cern.japc:japc:7.10.9, cern.japc:japc-value:7.10.8, com.google.code.findbugs:jsr305:3.0.2, javax.servlet:servlet-api:3.1.0, org.slf4j:slf4j-api:1.7.30]
+[QUIET] - Resolved cern.japc:japc-ext-tgm:7.10.5 -> [cern.accsoft.commons:accsoft-commons-domain:2.11.3, cern.accsoft.commons:accsoft-commons-util:4.4.5, cern.accsoft.security:rbac-client:6.6.4, cern.accsoft.security:rbac-common:2.5.3, cern.accsoft.security:rbac-util:4.9.3, cern.accsoft.timing.tgm:accsoft-timing-tgm-api:4.4.0, cern.accsoft.timing.tgm:accsoft-timing-tgm-client:4.4.0, cern.accsoft.timing.tgm:accsoft-timing-tgm-srv:4.4.0, cern.cmw:cmw-data:2.3.1, cern.cmw:cmw-directory-client:2.5.1, cern.cmw:cmw-directory-common:1.0.0, cern.cmw:cmw-directory-http-client:1.0.3, cern.cmw:cmw-log-logger-core:1.6.0, cern.cmw:cmw-rda3:3.1.3, cern.cmw:cmw-util:2.3.1, cern.japc:japc:7.10.9, cern.japc:japc-ext-cmwrda3:7.10.6, cern.japc:japc-value:7.10.8, com.fasterxml.jackson.core:jackson-annotations:2.10.5, com.fasterxml.jackson.core:jackson-core:2.10.5, com.fasterxml.jackson.core:jackson-databind:2.10.5, com.google.code.findbugs:annotations:2.0.0, com.google.code.findbugs:jsr305:3.0.2, com.google.errorprone:error_prone_annotations:2.3.4, com.google.guava:failureaccess:1.0.1, com.google.guava:guava:29.0-jre, com.google.guava:listenablefuture:9999.0-empty-to-avoid-conflict-with-guava, com.google.j2objc:j2objc-annotations:1.3, com.netflix.archaius:archaius-core:0.7.6, com.netflix.netflix-commons:netflix-commons-util:0.1.1, com.netflix.netflix-commons:netflix-statistics:0.1.1, com.netflix.ribbon:ribbon-core:2.3.0, com.netflix.ribbon:ribbon-loadbalancer:2.3.0, com.netflix.servo:servo-core:0.10.1, com.netflix.servo:servo-internal:0.10.1, com.squareup.okhttp3:okhttp:3.6.0, com.squareup.okio:okio:1.11.0, com.sun.istack:istack-commons-runtime:3.0.8, com.sun.xml.fastinfoset:FastInfoset:1.2.16, commons-codec:commons-codec:1.15, commons-configuration:commons-configuration:1.10, commons-lang:commons-lang:2.6, commons-logging:commons-logging:1.2, io.github.openfeign:feign-core:10.5.1, io.github.openfeign:feign-jackson:10.5.1, io.github.openfeign:feign-okhttp:10.5.1, io.github.openfeign:feign-ribbon:10.5.1, io.github.openfeign.form:feign-form:3.8.0, io.reactivex:rxjava:1.0.9, jakarta.activation:jakarta.activation-api:1.2.1, jakarta.xml.bind:jakarta.xml.bind-api:2.3.2, org.apache.commons:commons-lang3:3.11, org.checkerframework:checker-qual:2.11.1, org.glassfish.jaxb:jaxb-runtime:2.3.2, org.glassfish.jaxb:txw2:2.3.2, org.jvnet.staxex:stax-ex:1.8.1, org.slf4j:slf4j-api:1.7.30, org.zeromq:jeromq:0.4.3, org.zeromq:jnacl:0.1.0, org.zeromq:jzmq-jni:3.1.1.1]
+[QUIET] - Resolved cern.japc:fesa-japc-core:7.10.5 -> [cern.accsoft.commons:accsoft-commons-util:4.4.5, cern.cmw:cmw-directory-client:2.5.1, cern.cmw:cmw-util:2.3.1, cern.japc:japc:7.10.9, cern.japc:japc-value:7.10.8, com.google.code.findbugs:jsr305:3.0.2, commons-logging:commons-logging:1.2, org.slf4j:slf4j-api:1.7.30]
+[QUIET] - Resolved cern.japc:japc-value:7.10.8 -> [cern.accsoft.commons:accsoft-commons-util:4.4.5, com.google.code.findbugs:jsr305:3.0.2, org.slf4j:slf4j-api:1.7.30]
+[QUIET] - Resolved javax.transaction:jta:1.1 -> []
+[QUIET] - Resolved org.springframework:spring-aop:5.2.9.RELEASE -> [org.springframework:spring-beans:5.2.9.RELEASE, org.springframework:spring-core:5.2.9.RELEASE, org.springframework:spring-jcl:5.2.9.RELEASE]
+[QUIET] - Resolved org.springframework:spring-context:5.2.9.RELEASE -> [org.springframework:spring-aop:5.2.9.RELEASE, org.springframework:spring-beans:5.2.9.RELEASE, org.springframework:spring-core:5.2.9.RELEASE, org.springframework:spring-expression:5.2.9.RELEASE, org.springframework:spring-jcl:5.2.9.RELEASE]
+[QUIET] - Resolved org.springframework:spring-beans:5.2.9.RELEASE -> [org.springframework:spring-core:5.2.9.RELEASE, org.springframework:spring-jcl:5.2.9.RELEASE]
+[QUIET] - Resolved org.springframework:spring-aspects:5.2.9.RELEASE -> [org.aspectj:aspectjweaver:1.9.6]
+[QUIET] - Resolved org.springframework:spring-webmvc:5.2.9.RELEASE -> [org.springframework:spring-aop:5.2.9.RELEASE, org.springframework:spring-beans:5.2.9.RELEASE, org.springframework:spring-context:5.2.9.RELEASE, org.springframework:spring-core:5.2.9.RELEASE, org.springframework:spring-expression:5.2.9.RELEASE, org.springframework:spring-jcl:5.2.9.RELEASE, org.springframework:spring-web:5.2.9.RELEASE]
+[QUIET] - Resolved commons-logging:commons-logging:1.2 -> []
+[QUIET] - Resolved com.oracle:orai18n:12.1.1 -> []
+[QUIET] - Resolved logkit:logkit:1.2 -> []
+[QUIET] - Resolved log4j:log4j:1.2.17 -> []
+[QUIET] - Resolved junit:junit:4.13.1 -> [org.hamcrest:hamcrest-core:1.3]
+[QUIET] - Resolved cern.laser:laser-source-ext:1.7.1 -> [castor:castor:0.9.5.1, cern.accsoft.commons:accsoft-commons-mom:0.9.14, cern.laser:laser-source:1.1.4, cern.laser:laser-util:2.4.0, com.progress.sonic:sonic-client:6.1.0, com.progress.sonic:sonic-crypto:6.1.0, com.progress.sonic:sonic-selector:6.1.0, commons-logging:commons-logging:1.2, javax.jms:jms:1.1, javax.transaction:jta:1.1, log4j:log4j:1.2.17, org.springframework:spring-core:5.2.9.RELEASE, org.springframework:spring-jcl:5.2.9.RELEASE, xerces:xercesImpl:2.6.2, xml-apis:xml-apis:1.0.b2]
+[QUIET] - Resolved org.mockito:mockito-core:3.5.15 -> [net.bytebuddy:byte-buddy:1.10.15, net.bytebuddy:byte-buddy-agent:1.10.15, org.objenesis:objenesis:3.1]
+[QUIET] - Resolved cglib:cglib:2.2 -> [asm:asm:3.1]
+[QUIET] - Resolved org.slf4j:slf4j-simple:1.7.25 -> [org.slf4j:slf4j-api:1.7.30]
+[QUIET] - Resolved org.slf4j:log4j-over-slf4j:1.7.25 -> [org.slf4j:slf4j-api:1.7.30]
+[QUIET] - Resolved cern.accsoft.ccda:accsoft-ccs-ccda-client:1.4.0 -> [cern.accsoft.ccda:accsoft-ccs-ccda-client-core:1.4.0, cern.accsoft.ccda:accsoft-ccs-ccda-client-domain:1.4.0, cern.accsoft.ccda:accsoft-ccs-ccda-client-domain-core:1.4.0, cern.accsoft.ccda:accsoft-ccs-ccda-core:1.4.0, cern.accsoft.commons:accsoft-commons-util:4.4.5, cern.accsoft.security:rbac-client:6.6.4, cern.accsoft.security:rbac-common:2.5.3, cern.accsoft.security:rbac-util:4.9.3, cern.cmw:cmw-data:2.3.1, cern.cmw:cmw-util:2.3.1, com.fasterxml.jackson.core:jackson-annotations:2.10.5, com.fasterxml.jackson.core:jackson-core:2.10.5, com.fasterxml.jackson.core:jackson-databind:2.10.5, com.fasterxml.jackson.datatype:jackson-datatype-jsr310:2.10.5, com.google.code.findbugs:annotations:2.0.0, com.google.code.findbugs:jsr305:3.0.2, com.google.errorprone:error_prone_annotations:2.3.4, com.google.guava:failureaccess:1.0.1, com.google.guava:guava:29.0-jre, com.google.guava:listenablefuture:9999.0-empty-to-avoid-conflict-with-guava, com.google.j2objc:j2objc-annotations:1.3, com.netflix.archaius:archaius-core:0.7.6, com.netflix.netflix-commons:netflix-commons-util:0.1.1, com.netflix.netflix-commons:netflix-statistics:0.1.1, com.netflix.ribbon:ribbon-core:2.3.0, com.netflix.ribbon:ribbon-loadbalancer:2.3.0, com.netflix.servo:servo-core:0.10.1, com.netflix.servo:servo-internal:0.10.1, com.squareup.okhttp3:okhttp:3.6.0, com.squareup.okio:okio:1.11.0, commons-codec:commons-codec:1.15, commons-configuration:commons-configuration:1.10, commons-lang:commons-lang:2.6, commons-logging:commons-logging:1.2, io.github.openfeign:feign-core:10.5.1, io.github.openfeign:feign-jackson:10.5.1, io.github.openfeign:feign-okhttp:10.5.1, io.github.openfeign:feign-ribbon:10.5.1, io.github.openfeign.form:feign-form:3.8.0, io.reactivex:rxjava:1.0.9, org.checkerframework:checker-qual:2.11.1, org.slf4j:slf4j-api:1.7.30]
+[QUIET] - Resolved org.ow2.asm:asm-all:5.2 -> []
+[QUIET] - Resolved javax.mail:mail:1.5.0-b01 -> [javax.activation:activation:1.1]
+[QUIET] - Resolved cern.devops:co-bugfix-dependencies:0.1.4 -> []
+[QUIET] - Resolved cern.devops:co-bugfix-enforced-dependencies:0.1.4 -> []
+[QUIET] - Resolved org.slf4j:slf4j-api:1.7.30 -> []
+[INFO] - == Resolved :runtimeClasspath 
+[INFO] - Downloading http://artifactory.cern.ch/development/cern/japc/japc-ext-tgm/7.10.5/japc-ext-tgm-7.10.5.jar to /tmp/gradle_download566646656028142403bin
+[INFO] - Downloading http://artifactory.cern.ch/development/cern/japc/japc-svc-ccs/7.11.1/japc-svc-ccs-7.11.1.jar to /tmp/gradle_download15655906328385849912bin
+[INFO] - Downloading http://artifactory.cern.ch/development/cern/accsoft/commons/accsoft-commons-cache/3.1.1/accsoft-commons-cache-3.1.1.jar to /tmp/gradle_download5957983844325050726bin
+[INFO] - Downloading http://artifactory.cern.ch/development/cern/accsoft/commons/accsoft-commons-ccs/1.1.1/accsoft-commons-ccs-1.1.1.jar to /tmp/gradle_download8355578298241183273bin
+[INFO] - Downloading http://artifactory.cern.ch/development/cern/accsoft/timing/tgm/accsoft-timing-tgm-client/4.4.0/accsoft-timing-tgm-client-4.4.0.jar to /tmp/gradle_download13461028703469289935bin
+[INFO] - Downloading http://artifactory.cern.ch/development/cern/japc/japc-ext-cmwrda3/7.10.6/japc-ext-cmwrda3-7.10.6.jar to /tmp/gradle_download17163830070783055989bin
+[INFO] - Downloading http://artifactory.cern.ch/development/cern/accsoft/ccda/accsoft-ccs-ccda-client-fesa/1.3.19/accsoft-ccs-ccda-client-fesa-1.3.19.jar to /tmp/gradle_download16880786093704173357bin
+[INFO] - Downloading http://artifactory.cern.ch/development/cern/accsoft/ccda/accsoft-ccs-ccda-client-hardware/1.3.19/accsoft-ccs-ccda-client-hardware-1.3.19.jar to /tmp/gradle_download902053180392661497bin
+[INFO] - Downloading http://artifactory.cern.ch/development/cern/accsoft/ccda/accsoft-ccs-ccda-client/1.4.0/accsoft-ccs-ccda-client-1.4.0.jar to /tmp/gradle_download1769327388716139242bin
+[INFO] - Downloading http://artifactory.cern.ch/development/cern/accsoft/ccda/accsoft-ccs-ccda-client-core/1.4.0/accsoft-ccs-ccda-client-core-1.4.0.jar to /tmp/gradle_download12978858121461372687bin
+[INFO] - Downloading http://artifactory.cern.ch/development/cern/accsoft/ccs/accsoft-ccs-ccm-client/1.0.33/accsoft-ccs-ccm-client-1.0.33.jar to /tmp/gradle_download11118036389930876891bin
+[INFO] - Downloading http://artifactory.cern.ch/development/cern/accsoft/security/rbac-util/4.9.3/rbac-util-4.9.3.jar to /tmp/gradle_download6091450244301359808bin
+[INFO] - Downloading http://artifactory.cern.ch/development/cern/cmw/cmw-fwk/1.6.5/cmw-fwk-1.6.5.jar to /tmp/gradle_download11726677116306085983bin
+[INFO] - Downloading http://artifactory.cern.ch/development/cern/accsoft/security/rbac-client/6.6.4/rbac-client-6.6.4.jar to /tmp/gradle_download10024180869778395172bin
+[INFO] - Downloading http://artifactory.cern.ch/development/cern/accsoft/commons/accsoft-commons-testing/2.2.0/accsoft-commons-testing-2.2.0.jar to /tmp/gradle_download11869374268300116644bin
+[INFO] - Downloading http://artifactory.cern.ch/development/cern/accsoft/commons/accsoft-commons-value/7.8.1/accsoft-commons-value-7.8.1.jar to /tmp/gradle_download15061742337638625221bin
+[INFO] - Downloading http://artifactory.cern.ch/development/cern/accsoft/timing/accsoft-timing-tgmserver/1.0.3/accsoft-timing-tgmserver-1.0.3.jar to /tmp/gradle_download3948857886312499535bin
+[INFO] - Downloading http://artifactory.cern.ch/development/cern/accsoft/timing/accsoft-timing-cbcmgserver/1.0.1/accsoft-timing-cbcmgserver-1.0.1.jar to /tmp/gradle_download6613798366769025945bin
+[INFO] - Downloading http://artifactory.cern.ch/development/cern/accsoft/security/rbac-common/2.5.3/rbac-common-2.5.3.jar to /tmp/gradle_download489865398099672039bin
+[INFO] - Downloading http://artifactory.cern.ch/development/cern/japc/japc-ext-remote/7.10.7/japc-ext-remote-7.10.7.jar to /tmp/gradle_download16513552938725035191bin
+[INFO] - Downloading http://artifactory.cern.ch/development/commons-beanutils/commons-beanutils/1.9.4/commons-beanutils-1.9.4.jar to /tmp/gradle_download10914546009940387397bin
+[INFO] - Downloading http://artifactory.cern.ch/development/commons-codec/commons-codec/1.15/commons-codec-1.15.jar to /tmp/gradle_download1200807890586697240bin
+[INFO] - Downloading http://artifactory.cern.ch/development/cern/japc/japc-servlet/7.10.5/japc-servlet-7.10.5.jar to /tmp/gradle_download12100596690294852077bin
+[INFO] - Downloading http://artifactory.cern.ch/development/cern/japc/fesa-japc-core/7.10.5/fesa-japc-core-7.10.5.jar to /tmp/gradle_download1707245028520684994bin
+[INFO] - Downloading http://artifactory.cern.ch/development/cern/japc/japc/7.10.9/japc-7.10.9.jar to /tmp/gradle_download6219780239129371436bin
+[INFO] - Downloading http://artifactory.cern.ch/development/cern/japc/japc-value/7.10.8/japc-value-7.10.8.jar to /tmp/gradle_download8098207736442490402bin
+[INFO] - Downloading http://artifactory.cern.ch/development/cern/laser/laser-source-ext/1.7.1/laser-source-ext-1.7.1.jar to /tmp/gradle_download5152605993186715292bin
+[INFO] - Downloading http://artifactory.cern.ch/development/javax/transaction/jta/1.1/jta-1.1.jar to /tmp/gradle_download7263192482363814438bin
+[INFO] - Downloading http://artifactory.cern.ch/development/cern/accsoft/commons/accsoft-commons-remoting/2.2.1/accsoft-commons-remoting-2.2.1.jar to /tmp/gradle_download5396372845375961554bin
+[INFO] - Downloading http://artifactory.cern.ch/development/org/springframework/spring-webmvc/5.2.9.RELEASE/spring-webmvc-5.2.9.RELEASE.jar to /tmp/gradle_download16767414373218611171bin
+[INFO] - Downloading http://artifactory.cern.ch/development/org/springframework/spring-context/5.2.9.RELEASE/spring-context-5.2.9.RELEASE.jar to /tmp/gradle_download4126595012249493873bin
+[INFO] - Downloading http://artifactory.cern.ch/development/org/springframework/spring-aop/5.2.9.RELEASE/spring-aop-5.2.9.RELEASE.jar to /tmp/gradle_download8007368038649658981bin
+[INFO] - Downloading http://artifactory.cern.ch/development/org/springframework/spring-web/5.2.9.RELEASE/spring-web-5.2.9.RELEASE.jar to /tmp/gradle_download11649405405356877275bin
+[INFO] - Downloading http://artifactory.cern.ch/development/org/springframework/spring-beans/5.2.9.RELEASE/spring-beans-5.2.9.RELEASE.jar to /tmp/gradle_download3338826908876663576bin
+[INFO] - Downloading http://artifactory.cern.ch/development/cern/cmw/cmw-rda3/3.1.3/cmw-rda3-3.1.3.jar to /tmp/gradle_download8011720492182384578bin
+[INFO] - Downloading http://artifactory.cern.ch/development/cern/cmw/cmw-directory-http-client/1.0.3/cmw-directory-http-client-1.0.3.jar to /tmp/gradle_download1692443967309566299bin
+[INFO] - Downloading http://artifactory.cern.ch/development/org/springframework/spring-aspects/5.2.9.RELEASE/spring-aspects-5.2.9.RELEASE.jar to /tmp/gradle_download1060850168606483374bin
+[INFO] - Downloading http://artifactory.cern.ch/development/io/github/openfeign/feign-ribbon/10.5.1/feign-ribbon-10.5.1.jar to /tmp/gradle_download6749592442474184363bin
+[INFO] - Downloading http://artifactory.cern.ch/development/com/netflix/ribbon/ribbon-loadbalancer/2.3.0/ribbon-loadbalancer-2.3.0.jar to /tmp/gradle_download14317933437752569033bin
+[INFO] - Downloading http://artifactory.cern.ch/development/com/netflix/ribbon/ribbon-core/2.3.0/ribbon-core-2.3.0.jar to /tmp/gradle_download8652303854693262224bin
+[INFO] - Downloading http://artifactory.cern.ch/development/commons-configuration/commons-configuration/1.10/commons-configuration-1.10.jar to /tmp/gradle_download17100439469833105932bin
+[INFO] - Downloading http://artifactory.cern.ch/development/com/oracle/orai18n/12.1.1/orai18n-12.1.1.jar to /tmp/gradle_download11009891679179364053bin
+[INFO] - Downloading http://artifactory.cern.ch/development/com/netflix/archaius/archaius-core/0.7.6/archaius-core-0.7.6.jar to /tmp/gradle_download2360489912729602636bin
+[INFO] - Downloading http://artifactory.cern.ch/development/logkit/logkit/1.2/logkit-1.2.jar to /tmp/gradle_download1197562985567983028bin
+[INFO] - Cache entries evicted. In-memory cache of /tmp/bob_cache_oddoa/caches/journal-1/file-access.bin: Size{394} MaxSize{400}, CacheStats{hitCount=0, missCount=0, loadSuccessCount=0, loadExceptionCount=0, totalLoadTime=0, evictionCount=81} 
+Performance may suffer from in-memory cache misses. Increase max heap size of Gradle build process to reduce cache misses.
+[INFO] - Downloading http://artifactory.cern.ch/development/log4j/log4j/1.2.17/log4j-1.2.17.jar to /tmp/gradle_download7911454740389249874bin
+[INFO] - Downloading http://artifactory.cern.ch/development/junit/junit/4.13.1/junit-4.13.1.jar to /tmp/gradle_download7544012914187070544bin
+[INFO] - Downloading http://artifactory.cern.ch/development/cglib/cglib/2.2/cglib-2.2.jar to /tmp/gradle_download2570042478022822166bin
+[INFO] - Downloading http://artifactory.cern.ch/development/org/mockito/mockito-core/3.5.15/mockito-core-3.5.15.jar to /tmp/gradle_download12471578025671138407bin
+[INFO] - Downloading http://artifactory.cern.ch/development/org/slf4j/slf4j-simple/1.7.25/slf4j-simple-1.7.25.jar to /tmp/gradle_download1247980782380379426bin
+[INFO] - Downloading http://artifactory.cern.ch/development/org/slf4j/log4j-over-slf4j/1.7.25/log4j-over-slf4j-1.7.25.jar to /tmp/gradle_download13092016412892319432bin
+[INFO] - Downloading http://artifactory.cern.ch/development/cern/cmw/cmw-directory-client/2.5.1/cmw-directory-client-2.5.1.jar to /tmp/gradle_download8476614963555508914bin
+[INFO] - Downloading http://artifactory.cern.ch/development/cern/cmw/cmw-util/2.3.1/cmw-util-2.3.1.jar to /tmp/gradle_download18348485823289603878bin
+[INFO] - Downloading http://artifactory.cern.ch/development/cern/accsoft/commons/accsoft-commons-domain/2.11.3/accsoft-commons-domain-2.11.3.jar to /tmp/gradle_download682077513301929357bin
+[INFO] - Downloading http://artifactory.cern.ch/development/cern/accsoft/commons/accsoft-commons-util/4.4.5/accsoft-commons-util-4.4.5.jar to /tmp/gradle_download16456632977845603450bin
+[INFO] - Downloading http://artifactory.cern.ch/development/io/github/openfeign/form/feign-form/3.8.0/feign-form-3.8.0.jar to /tmp/gradle_download2510058487507355156bin
+[INFO] - Downloading http://artifactory.cern.ch/development/org/apache/activemq/activemq-client/5.16.1/activemq-client-5.16.1.jar to /tmp/gradle_download11223260576641864386bin
+[INFO] - Downloading http://artifactory.cern.ch/development/io/dropwizard/metrics/metrics-core/3.1.2/metrics-core-3.1.2.jar to /tmp/gradle_download2858893360458528321bin
+[INFO] - Downloading http://artifactory.cern.ch/development/cern/accsoft/timing/tgm/accsoft-timing-tgm-api/4.4.0/accsoft-timing-tgm-api-4.4.0.jar to /tmp/gradle_download9951518878230881866bin
+[INFO] - Downloading http://artifactory.cern.ch/development/com/netflix/netflix-commons/netflix-statistics/0.1.1/netflix-statistics-0.1.1.jar to /tmp/gradle_download12810334758483495444bin
+[INFO] - Downloading http://artifactory.cern.ch/development/com/netflix/servo/servo-core/0.10.1/servo-core-0.10.1.jar to /tmp/gradle_download11952264698455463463bin
+[INFO] - Downloading http://artifactory.cern.ch/development/com/netflix/netflix-commons/netflix-commons-util/0.1.1/netflix-commons-util-0.1.1.jar to /tmp/gradle_download9828460802522556846bin
+[INFO] - Downloading http://artifactory.cern.ch/development/javax/mail/mail/1.5.0-b01/mail-1.5.0-b01.jar to /tmp/gradle_download16296293014575086914bin
+[INFO] - Downloading http://artifactory.cern.ch/development/org/slf4j/slf4j-api/1.7.30/slf4j-api-1.7.30.jar to /tmp/gradle_download14473039311244613926bin
+[INFO] - Downloading http://artifactory.cern.ch/development/com/netflix/servo/servo-internal/0.10.1/servo-internal-0.10.1.jar to /tmp/gradle_download16122438121191446603bin
+[INFO] - Downloading http://artifactory.cern.ch/development/org/ow2/asm/asm-all/5.2/asm-all-5.2.jar to /tmp/gradle_download11232673239445778247bin
+[INFO] - Downloading http://artifactory.cern.ch/development/net/sf/ehcache/ehcache-core/1.7.2/ehcache-core-1.7.2.jar to /tmp/gradle_download15506301864746728180bin
+[INFO] - Downloading http://artifactory.cern.ch/development/cern/cmw/cmw-data/2.3.1/cmw-data-2.3.1.jar to /tmp/gradle_download127007522295251886bin
+[INFO] - Downloading http://artifactory.cern.ch/development/io/github/openfeign/feign-jackson/10.5.1/feign-jackson-10.5.1.jar to /tmp/gradle_download17485717126236393117bin
+[INFO] - Downloading http://artifactory.cern.ch/development/com/fasterxml/jackson/datatype/jackson-datatype-jsr310/2.10.5/jackson-datatype-jsr310-2.10.5.jar to /tmp/gradle_download433092253741927385bin
+[INFO] - Downloading http://artifactory.cern.ch/development/io/github/openfeign/feign-okhttp/10.5.1/feign-okhttp-10.5.1.jar to /tmp/gradle_download10503129198028874435bin
+[INFO] - Downloading http://artifactory.cern.ch/development/com/fasterxml/jackson/core/jackson-databind/2.10.5/jackson-databind-2.10.5.jar to /tmp/gradle_download7209609454351265299bin
+[INFO] - Downloading http://artifactory.cern.ch/development/com/google/guava/guava/29.0-jre/guava-29.0-jre.jar to /tmp/gradle_download5308582884728526951bin
+[INFO] - Downloading http://artifactory.cern.ch/development/cern/acet/acet-health-metrics/0.1.8/acet-health-metrics-0.1.8.jar to /tmp/gradle_download16549860033832833560bin
+[INFO] - Downloading http://artifactory.cern.ch/development/io/github/openfeign/feign-core/10.5.1/feign-core-10.5.1.jar to /tmp/gradle_download5188840212204128181bin
+[INFO] - Downloading http://artifactory.cern.ch/development/javax/servlet/servlet-api/3.1.0/servlet-api-3.1.0.jar to /tmp/gradle_download7586085962147854630bin
+[INFO] - Downloading http://artifactory.cern.ch/development/org/springframework/spring-core/5.2.9.RELEASE/spring-core-5.2.9.RELEASE.jar to /tmp/gradle_download3820012724347596421bin
+[INFO] - Downloading http://artifactory.cern.ch/development/org/springframework/spring-expression/5.2.9.RELEASE/spring-expression-5.2.9.RELEASE.jar to /tmp/gradle_download2190539373275364415bin
+[INFO] - Downloading http://artifactory.cern.ch/development/org/aspectj/aspectjweaver/1.9.6/aspectjweaver-1.9.6.jar to /tmp/gradle_download9988583125479025653bin
+[INFO] - Downloading http://artifactory.cern.ch/development/org/hamcrest/hamcrest-core/1.3/hamcrest-core-1.3.jar to /tmp/gradle_download6675527279506003637bin
+[INFO] - Downloading http://artifactory.cern.ch/development/cern/accsoft/commons/accsoft-commons-mom/0.9.14/accsoft-commons-mom-0.9.14.jar to /tmp/gradle_download10569949768919019912bin
+[INFO] - Downloading http://artifactory.cern.ch/development/castor/castor/0.9.5.1/castor-0.9.5.1.jar to /tmp/gradle_download6444789412349361346bin
+[INFO] - Downloading http://artifactory.cern.ch/development/javax/jms/jms/1.1/jms-1.1.jar to /tmp/gradle_download3047956856351304941bin
+[INFO] - Downloading http://artifactory.cern.ch/development/cern/laser/laser-source/1.1.4/laser-source-1.1.4.jar to /tmp/gradle_download13015761027906542242bin
+[INFO] - Downloading http://artifactory.cern.ch/development/cern/laser/laser-util/2.4.0/laser-util-2.4.0.jar to /tmp/gradle_download1778545815450977350bin
+[INFO] - Downloading http://artifactory.cern.ch/development/com/progress/sonic/sonic-client/6.1.0/sonic-client-6.1.0.jar to /tmp/gradle_download2828745792369252764bin
+[INFO] - Downloading http://artifactory.cern.ch/development/com/progress/sonic/sonic-crypto/6.1.0/sonic-crypto-6.1.0.jar to /tmp/gradle_download8771685031590384612bin
+[INFO] - Downloading http://artifactory.cern.ch/development/com/progress/sonic/sonic-selector/6.1.0/sonic-selector-6.1.0.jar to /tmp/gradle_download275882575737527753bin
+[INFO] - Downloading http://artifactory.cern.ch/development/xerces/xercesImpl/2.6.2/xercesImpl-2.6.2.jar to /tmp/gradle_download8125882195190502470bin
+[INFO] - Cache entries evicted. In-memory cache of /tmp/bob_cache_oddoa/caches/journal-1/file-access.bin: Size{400} MaxSize{400}, CacheStats{hitCount=0, missCount=0, loadSuccessCount=0, loadExceptionCount=0, totalLoadTime=0, evictionCount=121} 
+Performance may suffer from in-memory cache misses. Increase max heap size of Gradle build process to reduce cache misses.
+[INFO] - Downloading http://artifactory.cern.ch/development/xml-apis/xml-apis/1.0.b2/xml-apis-1.0.b2.jar to /tmp/gradle_download10246676038089633139bin
+[INFO] - Downloading http://artifactory.cern.ch/development/net/bytebuddy/byte-buddy/1.10.15/byte-buddy-1.10.15.jar to /tmp/gradle_download9512450459046478519bin
+[INFO] - Downloading http://artifactory.cern.ch/development/net/bytebuddy/byte-buddy-agent/1.10.15/byte-buddy-agent-1.10.15.jar to /tmp/gradle_download9203098122192667251bin
+[INFO] - Downloading http://artifactory.cern.ch/development/org/objenesis/objenesis/3.1/objenesis-3.1.jar to /tmp/gradle_download2543385780700270062bin
+[INFO] - Downloading http://artifactory.cern.ch/development/asm/asm/3.1/asm-3.1.jar to /tmp/gradle_download9381035364813964643bin
+[INFO] - Downloading http://artifactory.cern.ch/development/cern/accsoft/ccda/accsoft-ccs-ccda-client-fesa-domain/1.3.19/accsoft-ccs-ccda-client-fesa-domain-1.3.19.jar to /tmp/gradle_download18387255577387635687bin
+[INFO] - Downloading http://artifactory.cern.ch/development/javax/activation/activation/1.1/activation-1.1.jar to /tmp/gradle_download14817465560172689330bin
+[INFO] - Downloading http://artifactory.cern.ch/development/cern/accsoft/ccda/accsoft-ccs-ccda-client-domain/1.4.0/accsoft-ccs-ccda-client-domain-1.4.0.jar to /tmp/gradle_download17123116238573270020bin
+[INFO] - Downloading http://artifactory.cern.ch/development/com/fasterxml/jackson/core/jackson-annotations/2.10.5/jackson-annotations-2.10.5.jar to /tmp/gradle_download2282454296604074039bin
+[INFO] - Downloading http://artifactory.cern.ch/development/com/fasterxml/jackson/core/jackson-core/2.10.5/jackson-core-2.10.5.jar to /tmp/gradle_download9420884441962052977bin
+[INFO] - Downloading http://artifactory.cern.ch/development/com/squareup/okhttp3/okhttp/3.6.0/okhttp-3.6.0.jar to /tmp/gradle_download6728917279242257021bin
+[INFO] - Downloading http://artifactory.cern.ch/development/org/checkerframework/checker-qual/2.11.1/checker-qual-2.11.1.jar to /tmp/gradle_download13068532311788859364bin
+[INFO] - Downloading http://artifactory.cern.ch/development/org/zeromq/jzmq-jni/3.1.1.1/jzmq-jni-3.1.1.1.jar to /tmp/gradle_download5614223632315894091bin
+[INFO] - Downloading http://artifactory.cern.ch/development/com/google/errorprone/error_prone_annotations/2.3.4/error_prone_annotations-2.3.4.jar to /tmp/gradle_download6243733356281559840bin
+[INFO] - Downloading http://artifactory.cern.ch/development/com/google/j2objc/j2objc-annotations/1.3/j2objc-annotations-1.3.jar to /tmp/gradle_download16564825384195458898bin
+[INFO] - Downloading http://artifactory.cern.ch/development/org/zeromq/jeromq/0.4.3/jeromq-0.4.3.jar to /tmp/gradle_download3710896609165742058bin
+[INFO] - Downloading http://artifactory.cern.ch/development/org/apache/geronimo/specs/geronimo-jms_1.1_spec/1.1.1/geronimo-jms_1.1_spec-1.1.1.jar to /tmp/gradle_download2013168085068911292bin
+[INFO] - Downloading http://artifactory.cern.ch/development/org/apache/geronimo/specs/geronimo-j2ee-management_1.1_spec/1.0.1/geronimo-j2ee-management_1.1_spec-1.0.1.jar to /tmp/gradle_download8158409674478537605bin
+[INFO] - Downloading http://artifactory.cern.ch/development/org/fusesource/hawtbuf/hawtbuf/1.11/hawtbuf-1.11.jar to /tmp/gradle_download1776179813026304065bin
+[INFO] - Downloading http://artifactory.cern.ch/development/org/glassfish/jaxb/jaxb-runtime/2.3.2/jaxb-runtime-2.3.2.jar to /tmp/gradle_download1327466929335444219bin
+[INFO] - Downloading http://artifactory.cern.ch/development/org/springframework/spring-jcl/5.2.9.RELEASE/spring-jcl-5.2.9.RELEASE.jar to /tmp/gradle_download1944250930135111731bin
+[INFO] - Downloading http://artifactory.cern.ch/development/cern/accsoft/ccda/accsoft-ccs-ccda-core/1.4.0/accsoft-ccs-ccda-core-1.4.0.jar to /tmp/gradle_download11084860290763310444bin
+[INFO] - Downloading http://artifactory.cern.ch/development/cern/accsoft/ccda/accsoft-ccs-ccda-client-hardware-domain/1.3.19/accsoft-ccs-ccda-client-hardware-domain-1.3.19.jar to /tmp/gradle_download4550185473871268506bin
+[INFO] - Downloading http://artifactory.cern.ch/development/cern/accsoft/ccda/accsoft-ccs-ccda-client-domain-core/1.4.0/accsoft-ccs-ccda-client-domain-core-1.4.0.jar to /tmp/gradle_download1247188350363597197bin
+[INFO] - Downloading http://artifactory.cern.ch/development/com/squareup/okio/okio/1.11.0/okio-1.11.0.jar to /tmp/gradle_download6108738981180726030bin
+[INFO] - Downloading http://artifactory.cern.ch/development/com/google/code/findbugs/annotations/2.0.0/annotations-2.0.0.jar to /tmp/gradle_download3107120327327841824bin
+[INFO] - Downloading http://artifactory.cern.ch/development/commons-lang/commons-lang/2.6/commons-lang-2.6.jar to /tmp/gradle_download5077960187531517455bin
+[INFO] - Downloading http://artifactory.cern.ch/development/cern/cmw/cmw-directory-common/1.0.0/cmw-directory-common-1.0.0.jar to /tmp/gradle_download8239127898794475369bin
+[INFO] - Downloading http://artifactory.cern.ch/development/io/reactivex/rxjava/1.0.9/rxjava-1.0.9.jar to /tmp/gradle_download12749531843176630542bin
+[INFO] - Downloading http://artifactory.cern.ch/development/org/zeromq/jnacl/0.1.0/jnacl-0.1.0.jar to /tmp/gradle_download6131467724628263280bin
+[INFO] - Downloading http://artifactory.cern.ch/development/org/jvnet/staxex/stax-ex/1.8.1/stax-ex-1.8.1.jar to /tmp/gradle_download11120666026405551089bin
+[INFO] - Downloading http://artifactory.cern.ch/development/jakarta/xml/bind/jakarta.xml.bind-api/2.3.2/jakarta.xml.bind-api-2.3.2.jar to /tmp/gradle_download5026790266368809685bin
+[INFO] - Downloading http://artifactory.cern.ch/development/org/glassfish/jaxb/txw2/2.3.2/txw2-2.3.2.jar to /tmp/gradle_download6562627987671104010bin
+[INFO] - Downloading http://artifactory.cern.ch/development/cern/accsoft/timing/tgm/accsoft-timing-tgm-srv/4.4.0/accsoft-timing-tgm-srv-4.4.0.jar to /tmp/gradle_download5143751766278310624bin
+[INFO] - Downloading http://artifactory.cern.ch/development/com/sun/istack/istack-commons-runtime/3.0.8/istack-commons-runtime-3.0.8.jar to /tmp/gradle_download9374377134675049659bin
+[INFO] - Downloading http://artifactory.cern.ch/development/com/sun/xml/fastinfoset/FastInfoset/1.2.16/FastInfoset-1.2.16.jar to /tmp/gradle_download2506013072730495731bin
+[INFO] - Downloading http://artifactory.cern.ch/development/jakarta/activation/jakarta.activation-api/1.2.1/jakarta.activation-api-1.2.1.jar to /tmp/gradle_download5654377481801343289bin
+[INFO] - == Resolving :testRuntimeClasspath
+[INFO] - Resolved (testRuntimeClasspath) cern.japc:japc-svc-ccs:PRO to cern.japc:japc-svc-ccs:7.11.1
+[INFO] - Resolved (testRuntimeClasspath) cern.accsoft.commons:accsoft-commons-cache:PRO to cern.accsoft.commons:accsoft-commons-cache:3.1.1
+[INFO] - Resolved (testRuntimeClasspath) cern.accsoft.security:rbac-client:PRO to cern.accsoft.security:rbac-client:6.6.4
+[INFO] - Resolved (testRuntimeClasspath) cern.accsoft.security:rbac-util:PRO to cern.accsoft.security:rbac-util:4.9.3
+[INFO] - Resolved (testRuntimeClasspath) cern.accsoft.commons:accsoft-commons-testing:PRO to cern.accsoft.commons:accsoft-commons-testing:2.2.0
+[INFO] - Resolved (testRuntimeClasspath) cern.accsoft.commons:accsoft-commons-value:PRO to cern.accsoft.commons:accsoft-commons-value:7.8.1
+[INFO] - Resolved (testRuntimeClasspath) cern.accsoft.timing:accsoft-timing-tgmserver:PRO to cern.accsoft.timing:accsoft-timing-tgmserver:1.0.3
+[INFO] - Resolved (testRuntimeClasspath) cern.accsoft.timing:accsoft-timing-cbcmgserver:PRO to cern.accsoft.timing:accsoft-timing-cbcmgserver:1.0.1
+[INFO] - Resolved (testRuntimeClasspath) commons-beanutils:commons-beanutils:PRO to commons-beanutils:commons-beanutils:1.9.4
+[INFO] - Resolved (testRuntimeClasspath) commons-codec:commons-codec:PRO to commons-codec:commons-codec:1.15
+[INFO] - Resolved (testRuntimeClasspath) commons-collections:commons-collections:PRO to commons-collections:commons-collections:3.2.2
+[INFO] - Resolved (testRuntimeClasspath) cern.cmw:cmw-fwk:PRO to cern.cmw:cmw-fwk:1.6.5
+[INFO] - Resolved (testRuntimeClasspath) cern.japc:japc:PRO to cern.japc:japc:7.10.9
+[INFO] - Resolved (testRuntimeClasspath) cern.japc:japc-ext-remote:PRO to cern.japc:japc-ext-remote:7.10.7
+[INFO] - Resolved (testRuntimeClasspath) cern.japc:japc-ext-cmwrda3:PRO to cern.japc:japc-ext-cmwrda3:7.10.6
+[INFO] - Resolved (testRuntimeClasspath) cern.japc:japc-servlet:PRO to cern.japc:japc-servlet:7.10.5
+[INFO] - Resolved (testRuntimeClasspath) cern.japc:japc-ext-tgm:PRO to cern.japc:japc-ext-tgm:7.10.5
+[INFO] - Resolved (testRuntimeClasspath) cern.japc:fesa-japc-core:PRO to cern.japc:fesa-japc-core:7.10.5
+[INFO] - Resolved (testRuntimeClasspath) cern.japc:japc-value:PRO to cern.japc:japc-value:7.10.8
+[INFO] - Resolved (testRuntimeClasspath) javax.transaction:jta:PRO to javax.transaction:jta:1.1
+[INFO] - Resolved (testRuntimeClasspath) org.springframework:spring-aop:PRO to org.springframework:spring-aop:5.2.9.RELEASE
+[INFO] - Resolved (testRuntimeClasspath) org.springframework:spring-context:PRO to org.springframework:spring-context:5.2.9.RELEASE
+[INFO] - Resolved (testRuntimeClasspath) org.springframework:spring-beans:PRO to org.springframework:spring-beans:5.2.9.RELEASE
+[INFO] - Resolved (testRuntimeClasspath) org.springframework:spring-aspects:PRO to org.springframework:spring-aspects:5.2.9.RELEASE
+[INFO] - Resolved (testRuntimeClasspath) org.springframework:spring-webmvc:PRO to org.springframework:spring-webmvc:5.2.9.RELEASE
+[INFO] - Resolved (testRuntimeClasspath) commons-logging:commons-logging:PRO to commons-logging:commons-logging:1.2
+[INFO] - Resolved (testRuntimeClasspath) com.oracle:orai18n:PRO to com.oracle:orai18n:12.1.1
+[INFO] - Resolved (testRuntimeClasspath) log4j:log4j:PRO to log4j:log4j:1.2.17
+[INFO] - Resolved (testRuntimeClasspath) junit:junit:PRO to junit:junit:4.13.1
+[INFO] - Resolved (testRuntimeClasspath) cern.laser:laser-source-ext:PRO to cern.laser:laser-source-ext:1.7.1
+[INFO] - Resolved (testRuntimeClasspath) org.mockito:mockito-core:PRO to org.mockito:mockito-core:3.5.15
+[INFO] - Resolved (testRuntimeClasspath) cglib:cglib:PRO to cglib:cglib:2.2
+[INFO] - Resolved (testRuntimeClasspath) org.slf4j:slf4j-simple:PRO to org.slf4j:slf4j-simple:1.7.25
+[INFO] - Resolved (testRuntimeClasspath) org.slf4j:slf4j-api:PRO to org.slf4j:slf4j-api:1.7.25
+[INFO] - Resolved (testRuntimeClasspath) org.slf4j:log4j-over-slf4j:PRO to org.slf4j:log4j-over-slf4j:1.7.25
+[INFO] - Resolved (testRuntimeClasspath) cern.accsoft.ccda:accsoft-ccs-ccda-client:PRO to cern.accsoft.ccda:accsoft-ccs-ccda-client:1.4.0
+[INFO] - Resolved (testRuntimeClasspath) org.ow2.asm:asm-all:PRO to org.ow2.asm:asm-all:5.2
+[INFO] - Resolved (testRuntimeClasspath) javax.mail:mail:PRO to javax.mail:mail:1.5.0-b01
+[INFO] - Replacing relocation: jta:jta:1.0.1b => javax.transaction:jta:1.0.1B (project: rade-japc-rda, configuration: testRuntimeClasspath)
+[INFO] - Replacing relocation: com.progress.sonic:sonic-client:6.1 => com.progress.sonic:sonic-client:6.1.0 (project: rade-japc-rda, configuration: testRuntimeClasspath)
+[INFO] - Replacing relocation: com.progress.sonic:sonic-crypto:6.1 => com.progress.sonic:sonic-crypto:6.1.0 (project: rade-japc-rda, configuration: testRuntimeClasspath)
+[INFO] - Replacing relocation: com.progress.sonic:sonic-selector:6.1 => com.progress.sonic:sonic-selector:6.1.0 (project: rade-japc-rda, configuration: testRuntimeClasspath)
+[INFO] - Replacing relocation: xml-apis:xml-apis:2.8.0 => xml-apis:xml-apis:1.0.b2 (project: rade-japc-rda, configuration: testRuntimeClasspath)
+[INFO] - == Resolved :testRuntimeClasspath 
+[INFO] - == Resolving :compileClasspath
+[INFO] - Resolved (compileClasspath) cern.japc:japc-svc-ccs:PRO to cern.japc:japc-svc-ccs:7.11.1
+[INFO] - Resolved (compileClasspath) cern.accsoft.commons:accsoft-commons-cache:PRO to cern.accsoft.commons:accsoft-commons-cache:3.1.1
+[INFO] - Resolved (compileClasspath) cern.accsoft.security:rbac-client:PRO to cern.accsoft.security:rbac-client:6.6.4
+[INFO] - Resolved (compileClasspath) cern.accsoft.security:rbac-util:PRO to cern.accsoft.security:rbac-util:4.9.3
+[INFO] - Resolved (compileClasspath) cern.accsoft.commons:accsoft-commons-testing:PRO to cern.accsoft.commons:accsoft-commons-testing:2.2.0
+[INFO] - Resolved (compileClasspath) cern.accsoft.commons:accsoft-commons-value:PRO to cern.accsoft.commons:accsoft-commons-value:7.8.1
+[INFO] - Resolved (compileClasspath) cern.accsoft.timing:accsoft-timing-tgmserver:PRO to cern.accsoft.timing:accsoft-timing-tgmserver:1.0.3
+[INFO] - Resolved (compileClasspath) cern.accsoft.timing:accsoft-timing-cbcmgserver:PRO to cern.accsoft.timing:accsoft-timing-cbcmgserver:1.0.1
+[INFO] - Resolved (compileClasspath) commons-beanutils:commons-beanutils:PRO to commons-beanutils:commons-beanutils:1.9.4
+[INFO] - Resolved (compileClasspath) commons-codec:commons-codec:PRO to commons-codec:commons-codec:1.15
+[INFO] - Resolved (compileClasspath) commons-collections:commons-collections:PRO to commons-collections:commons-collections:3.2.2
+[INFO] - Resolved (compileClasspath) cern.cmw:cmw-fwk:PRO to cern.cmw:cmw-fwk:1.6.5
+[INFO] - Resolved (compileClasspath) cern.japc:japc:PRO to cern.japc:japc:7.10.9
+[INFO] - Resolved (compileClasspath) cern.japc:japc-ext-remote:PRO to cern.japc:japc-ext-remote:7.10.7
+[INFO] - Resolved (compileClasspath) cern.japc:japc-ext-cmwrda3:PRO to cern.japc:japc-ext-cmwrda3:7.10.6
+[INFO] - Resolved (compileClasspath) cern.japc:japc-servlet:PRO to cern.japc:japc-servlet:7.10.5
+[INFO] - Resolved (compileClasspath) cern.japc:japc-ext-tgm:PRO to cern.japc:japc-ext-tgm:7.10.5
+[INFO] - Resolved (compileClasspath) cern.japc:fesa-japc-core:PRO to cern.japc:fesa-japc-core:7.10.5
+[INFO] - Resolved (compileClasspath) cern.japc:japc-value:PRO to cern.japc:japc-value:7.10.8
+[INFO] - Resolved (compileClasspath) javax.transaction:jta:PRO to javax.transaction:jta:1.1
+[INFO] - Resolved (compileClasspath) org.springframework:spring-aop:PRO to org.springframework:spring-aop:5.2.9.RELEASE
+[INFO] - Resolved (compileClasspath) org.springframework:spring-context:PRO to org.springframework:spring-context:5.2.9.RELEASE
+[INFO] - Resolved (compileClasspath) org.springframework:spring-beans:PRO to org.springframework:spring-beans:5.2.9.RELEASE
+[INFO] - Resolved (compileClasspath) org.springframework:spring-aspects:PRO to org.springframework:spring-aspects:5.2.9.RELEASE
+[INFO] - Resolved (compileClasspath) org.springframework:spring-webmvc:PRO to org.springframework:spring-webmvc:5.2.9.RELEASE
+[INFO] - Resolved (compileClasspath) commons-logging:commons-logging:PRO to commons-logging:commons-logging:1.2
+[INFO] - Resolved (compileClasspath) com.oracle:orai18n:PRO to com.oracle:orai18n:12.1.1
+[INFO] - Resolved (compileClasspath) log4j:log4j:PRO to log4j:log4j:1.2.17
+[INFO] - Resolved (compileClasspath) junit:junit:PRO to junit:junit:4.13.1
+[INFO] - Resolved (compileClasspath) cern.laser:laser-source-ext:PRO to cern.laser:laser-source-ext:1.7.1
+[INFO] - Resolved (compileClasspath) org.mockito:mockito-core:PRO to org.mockito:mockito-core:3.5.15
+[INFO] - Resolved (compileClasspath) cglib:cglib:PRO to cglib:cglib:2.2
+[INFO] - Resolved (compileClasspath) org.slf4j:slf4j-simple:PRO to org.slf4j:slf4j-simple:1.7.25
+[INFO] - Resolved (compileClasspath) org.slf4j:slf4j-api:PRO to org.slf4j:slf4j-api:1.7.25
+[INFO] - Resolved (compileClasspath) org.slf4j:log4j-over-slf4j:PRO to org.slf4j:log4j-over-slf4j:1.7.25
+[INFO] - Resolved (compileClasspath) cern.accsoft.ccda:accsoft-ccs-ccda-client:PRO to cern.accsoft.ccda:accsoft-ccs-ccda-client:1.4.0
+[INFO] - Resolved (compileClasspath) org.ow2.asm:asm-all:PRO to org.ow2.asm:asm-all:5.2
+[INFO] - Resolved (compileClasspath) javax.mail:mail:PRO to javax.mail:mail:1.5.0-b01
+[INFO] - Replacing relocation: jta:jta:1.0.1b => javax.transaction:jta:1.0.1B (project: rade-japc-rda, configuration: compileClasspath)
+[INFO] - Replacing relocation: com.progress.sonic:sonic-client:6.1 => com.progress.sonic:sonic-client:6.1.0 (project: rade-japc-rda, configuration: compileClasspath)
+[INFO] - Replacing relocation: com.progress.sonic:sonic-crypto:6.1 => com.progress.sonic:sonic-crypto:6.1.0 (project: rade-japc-rda, configuration: compileClasspath)
+[INFO] - Replacing relocation: com.progress.sonic:sonic-selector:6.1 => com.progress.sonic:sonic-selector:6.1.0 (project: rade-japc-rda, configuration: compileClasspath)
+[INFO] - Replacing relocation: xml-apis:xml-apis:2.8.0 => xml-apis:xml-apis:1.0.b2 (project: rade-japc-rda, configuration: compileClasspath)
+[INFO] - == Resolved :compileClasspath 
+[INFO] - Resolved (testCompileClasspath) cern.japc:japc-svc-ccs:PRO to cern.japc:japc-svc-ccs:7.11.1
+[INFO] - Resolved (testCompileClasspath) cern.accsoft.commons:accsoft-commons-cache:PRO to cern.accsoft.commons:accsoft-commons-cache:3.1.1
+[INFO] - Resolved (testCompileClasspath) cern.accsoft.security:rbac-client:PRO to cern.accsoft.security:rbac-client:6.6.4
+[INFO] - Resolved (testCompileClasspath) cern.accsoft.security:rbac-util:PRO to cern.accsoft.security:rbac-util:4.9.3
+[INFO] - Resolved (testCompileClasspath) cern.accsoft.commons:accsoft-commons-testing:PRO to cern.accsoft.commons:accsoft-commons-testing:2.2.0
+[INFO] - Resolved (testCompileClasspath) cern.accsoft.commons:accsoft-commons-value:PRO to cern.accsoft.commons:accsoft-commons-value:7.8.1
+[INFO] - Resolved (testCompileClasspath) cern.accsoft.timing:accsoft-timing-tgmserver:PRO to cern.accsoft.timing:accsoft-timing-tgmserver:1.0.3
+[INFO] - Resolved (testCompileClasspath) cern.accsoft.timing:accsoft-timing-cbcmgserver:PRO to cern.accsoft.timing:accsoft-timing-cbcmgserver:1.0.1
+[INFO] - Resolved (testCompileClasspath) commons-beanutils:commons-beanutils:PRO to commons-beanutils:commons-beanutils:1.9.4
+[INFO] - Resolved (testCompileClasspath) commons-codec:commons-codec:PRO to commons-codec:commons-codec:1.15
+[INFO] - Resolved (testCompileClasspath) commons-collections:commons-collections:PRO to commons-collections:commons-collections:3.2.2
+[INFO] - Resolved (testCompileClasspath) cern.cmw:cmw-fwk:PRO to cern.cmw:cmw-fwk:1.6.5
+[INFO] - Resolved (testCompileClasspath) cern.japc:japc:PRO to cern.japc:japc:7.10.9
+[INFO] - Resolved (testCompileClasspath) cern.japc:japc-ext-remote:PRO to cern.japc:japc-ext-remote:7.10.7
+[INFO] - Resolved (testCompileClasspath) cern.japc:japc-ext-cmwrda3:PRO to cern.japc:japc-ext-cmwrda3:7.10.6
+[INFO] - Resolved (testCompileClasspath) cern.japc:japc-servlet:PRO to cern.japc:japc-servlet:7.10.5
+[INFO] - Resolved (testCompileClasspath) cern.japc:japc-ext-tgm:PRO to cern.japc:japc-ext-tgm:7.10.5
+[INFO] - Resolved (testCompileClasspath) cern.japc:fesa-japc-core:PRO to cern.japc:fesa-japc-core:7.10.5
+[INFO] - Resolved (testCompileClasspath) cern.japc:japc-value:PRO to cern.japc:japc-value:7.10.8
+[INFO] - Resolved (testCompileClasspath) javax.transaction:jta:PRO to javax.transaction:jta:1.1
+[INFO] - Resolved (testCompileClasspath) org.springframework:spring-aop:PRO to org.springframework:spring-aop:5.2.9.RELEASE
+[INFO] - Resolved (testCompileClasspath) org.springframework:spring-context:PRO to org.springframework:spring-context:5.2.9.RELEASE
+[INFO] - Resolved (testCompileClasspath) org.springframework:spring-beans:PRO to org.springframework:spring-beans:5.2.9.RELEASE
+[INFO] - Resolved (testCompileClasspath) org.springframework:spring-aspects:PRO to org.springframework:spring-aspects:5.2.9.RELEASE
+[INFO] - Resolved (testCompileClasspath) org.springframework:spring-webmvc:PRO to org.springframework:spring-webmvc:5.2.9.RELEASE
+[INFO] - Resolved (testCompileClasspath) commons-logging:commons-logging:PRO to commons-logging:commons-logging:1.2
+[INFO] - Resolved (testCompileClasspath) com.oracle:orai18n:PRO to com.oracle:orai18n:12.1.1
+[INFO] - Resolved (testCompileClasspath) log4j:log4j:PRO to log4j:log4j:1.2.17
+[INFO] - Resolved (testCompileClasspath) junit:junit:PRO to junit:junit:4.13.1
+[INFO] - Resolved (testCompileClasspath) cern.laser:laser-source-ext:PRO to cern.laser:laser-source-ext:1.7.1
+[INFO] - Resolved (testCompileClasspath) org.mockito:mockito-core:PRO to org.mockito:mockito-core:3.5.15
+[INFO] - Resolved (testCompileClasspath) cglib:cglib:PRO to cglib:cglib:2.2
+[INFO] - Resolved (testCompileClasspath) org.slf4j:slf4j-simple:PRO to org.slf4j:slf4j-simple:1.7.25
+[INFO] - Resolved (testCompileClasspath) org.slf4j:slf4j-api:PRO to org.slf4j:slf4j-api:1.7.25
+[INFO] - Resolved (testCompileClasspath) org.slf4j:log4j-over-slf4j:PRO to org.slf4j:log4j-over-slf4j:1.7.25
+[INFO] - Resolved (testCompileClasspath) cern.accsoft.ccda:accsoft-ccs-ccda-client:PRO to cern.accsoft.ccda:accsoft-ccs-ccda-client:1.4.0
+[INFO] - Resolved (testCompileClasspath) org.ow2.asm:asm-all:PRO to org.ow2.asm:asm-all:5.2
+[INFO] - Resolved (testCompileClasspath) javax.mail:mail:PRO to javax.mail:mail:1.5.0-b01
+[INFO] - Replacing relocation: jta:jta:1.0.1b => javax.transaction:jta:1.0.1B (project: rade-japc-rda, configuration: testCompileClasspath)
+[INFO] - Replacing relocation: com.progress.sonic:sonic-client:6.1 => com.progress.sonic:sonic-client:6.1.0 (project: rade-japc-rda, configuration: testCompileClasspath)
+[INFO] - Replacing relocation: com.progress.sonic:sonic-crypto:6.1 => com.progress.sonic:sonic-crypto:6.1.0 (project: rade-japc-rda, configuration: testCompileClasspath)
+[INFO] - Replacing relocation: com.progress.sonic:sonic-selector:6.1 => com.progress.sonic:sonic-selector:6.1.0 (project: rade-japc-rda, configuration: testCompileClasspath)
+[INFO] - Replacing relocation: xml-apis:xml-apis:2.8.0 => xml-apis:xml-apis:1.0.b2 (project: rade-japc-rda, configuration: testCompileClasspath)
+[INFO] - Downloading http://artifactory.cern.ch/development/cern/japc/japc-svc-ccs/7.11.1/japc-svc-ccs-7.11.1-sources.jar to /tmp/gradle_download13902965556185185054bin
+[INFO] - Downloading http://artifactory.cern.ch/development/cern/accsoft/commons/accsoft-commons-cache/3.1.1/accsoft-commons-cache-3.1.1-sources.jar to /tmp/gradle_download2924823966394087143bin
+[INFO] - Cache entries evicted. In-memory cache of /tmp/bob_cache_oddoa/caches/journal-1/file-access.bin: Size{400} MaxSize{400}, CacheStats{hitCount=0, missCount=0, loadSuccessCount=0, loadExceptionCount=0, totalLoadTime=0, evictionCount=161} 
+Performance may suffer from in-memory cache misses. Increase max heap size of Gradle build process to reduce cache misses.
+[INFO] - Downloading http://artifactory.cern.ch/development/cern/accsoft/commons/accsoft-commons-ccs/1.1.1/accsoft-commons-ccs-1.1.1-sources.jar to /tmp/gradle_download4063182867099017134bin
+[INFO] - Downloading http://artifactory.cern.ch/development/cern/japc/japc-ext-tgm/7.10.5/japc-ext-tgm-7.10.5-sources.jar to /tmp/gradle_download18091270155593486134bin
+[INFO] - Downloading http://artifactory.cern.ch/development/cern/accsoft/timing/tgm/accsoft-timing-tgm-srv/4.4.0/accsoft-timing-tgm-srv-4.4.0-sources.jar to /tmp/gradle_download17379331771123970324bin
+[INFO] - Downloading http://artifactory.cern.ch/development/cern/accsoft/timing/tgm/accsoft-timing-tgm-client/4.4.0/accsoft-timing-tgm-client-4.4.0-sources.jar to /tmp/gradle_download3644974444688673363bin
+[INFO] - Downloading http://artifactory.cern.ch/development/cern/japc/japc-ext-cmwrda3/7.10.6/japc-ext-cmwrda3-7.10.6-sources.jar to /tmp/gradle_download17666706254347440361bin
+[INFO] - Downloading http://artifactory.cern.ch/development/cern/accsoft/ccda/accsoft-ccs-ccda-client-fesa/1.3.19/accsoft-ccs-ccda-client-fesa-1.3.19-sources.jar to /tmp/gradle_download4074898154826484144bin
+[INFO] - Downloading http://artifactory.cern.ch/development/cern/accsoft/ccda/accsoft-ccs-ccda-client-hardware/1.3.19/accsoft-ccs-ccda-client-hardware-1.3.19-sources.jar to /tmp/gradle_download1633842630696783780bin
+[INFO] - Downloading http://artifactory.cern.ch/development/cern/accsoft/ccda/accsoft-ccs-ccda-client/1.4.0/accsoft-ccs-ccda-client-1.4.0-sources.jar to /tmp/gradle_download1701249008779201885bin
+[INFO] - Downloading http://artifactory.cern.ch/development/cern/accsoft/ccda/accsoft-ccs-ccda-client-core/1.4.0/accsoft-ccs-ccda-client-core-1.4.0-sources.jar to /tmp/gradle_download3238083168911863495bin
+[INFO] - Downloading http://artifactory.cern.ch/development/cern/accsoft/ccs/accsoft-ccs-ccm-client/1.0.33/accsoft-ccs-ccm-client-1.0.33-sources.jar to /tmp/gradle_download1026678097218342183bin
+[INFO] - Downloading http://artifactory.cern.ch/development/cern/accsoft/security/rbac-util/4.9.3/rbac-util-4.9.3-sources.jar to /tmp/gradle_download17799654833463750623bin
+[INFO] - Downloading http://artifactory.cern.ch/development/cern/cmw/cmw-fwk/1.6.5/cmw-fwk-1.6.5-sources.jar to /tmp/gradle_download9920946882110967051bin
+[INFO] - Downloading http://artifactory.cern.ch/development/cern/accsoft/security/rbac-client/6.6.4/rbac-client-6.6.4-sources.jar to /tmp/gradle_download9485757803666746110bin
+[INFO] - Downloading http://artifactory.cern.ch/development/cern/accsoft/commons/accsoft-commons-testing/2.2.0/accsoft-commons-testing-2.2.0-sources.jar to /tmp/gradle_download17222080914786124380bin
+[INFO] - Downloading http://artifactory.cern.ch/development/cern/accsoft/commons/accsoft-commons-value/7.8.1/accsoft-commons-value-7.8.1-sources.jar to /tmp/gradle_download2819160732638185650bin
+[INFO] - Downloading http://artifactory.cern.ch/development/cern/accsoft/timing/accsoft-timing-tgmserver/1.0.3/accsoft-timing-tgmserver-1.0.3-sources.jar to /tmp/gradle_download5141220758508160756bin
+[INFO] - Downloading http://artifactory.cern.ch/development/cern/accsoft/timing/accsoft-timing-cbcmgserver/1.0.1/accsoft-timing-cbcmgserver-1.0.1-sources.jar to /tmp/gradle_download6043255437153195220bin
+[INFO] - Downloading http://artifactory.cern.ch/development/commons-beanutils/commons-beanutils/1.9.4/commons-beanutils-1.9.4-sources.jar to /tmp/gradle_download16077844177484359117bin
+[INFO] - Downloading http://artifactory.cern.ch/development/cern/accsoft/security/rbac-common/2.5.3/rbac-common-2.5.3-sources.jar to /tmp/gradle_download1967263341563861845bin
+[INFO] - Downloading http://artifactory.cern.ch/development/commons-codec/commons-codec/1.15/commons-codec-1.15-sources.jar to /tmp/gradle_download14869517590647399270bin
+[INFO] - Downloading http://artifactory.cern.ch/development/commons-collections/commons-collections/3.2.2/commons-collections-3.2.2-sources.jar to /tmp/gradle_download11692156461896681899bin
+[INFO] - Downloading http://artifactory.cern.ch/development/cern/japc/japc-ext-remote/7.10.7/japc-ext-remote-7.10.7-sources.jar to /tmp/gradle_download3475606787857039726bin
+[INFO] - Downloading http://artifactory.cern.ch/development/cern/japc/japc-servlet/7.10.5/japc-servlet-7.10.5-sources.jar to /tmp/gradle_download13776691567831211840bin
+[INFO] - Downloading http://artifactory.cern.ch/development/cern/japc/fesa-japc-core/7.10.5/fesa-japc-core-7.10.5-sources.jar to /tmp/gradle_download16331145822822644890bin
+[INFO] - Downloading http://artifactory.cern.ch/development/cern/japc/japc/7.10.9/japc-7.10.9-sources.jar to /tmp/gradle_download17318267482794298325bin
+[INFO] - Downloading http://artifactory.cern.ch/development/cern/japc/japc-value/7.10.8/japc-value-7.10.8-sources.jar to /tmp/gradle_download7499054366088726840bin
+[INFO] - Downloading http://artifactory.cern.ch/development/cern/laser/laser-source-ext/1.7.1/laser-source-ext-1.7.1-sources.jar to /tmp/gradle_download167633749633214706bin
+[INFO] - Downloading http://artifactory.cern.ch/development/javax/transaction/jta/1.1/jta-1.1-sources.jar to /tmp/gradle_download14025066045347234251bin
+[INFO] - Downloading http://artifactory.cern.ch/development/org/springframework/spring-webmvc/5.2.9.RELEASE/spring-webmvc-5.2.9.RELEASE-sources.jar to /tmp/gradle_download9230547436767229374bin
+[INFO] - Downloading http://artifactory.cern.ch/development/cern/accsoft/commons/accsoft-commons-remoting/2.2.1/accsoft-commons-remoting-2.2.1-sources.jar to /tmp/gradle_download16915354651739009927bin
+[INFO] - Downloading http://artifactory.cern.ch/development/org/springframework/spring-context/5.2.9.RELEASE/spring-context-5.2.9.RELEASE-sources.jar to /tmp/gradle_download8590503867435683326bin
+[INFO] - Downloading http://artifactory.cern.ch/development/org/springframework/spring-aop/5.2.9.RELEASE/spring-aop-5.2.9.RELEASE-sources.jar to /tmp/gradle_download17589045221078349459bin
+[INFO] - Downloading http://artifactory.cern.ch/development/org/springframework/spring-web/5.2.9.RELEASE/spring-web-5.2.9.RELEASE-sources.jar to /tmp/gradle_download8307994859992486065bin
+[INFO] - Downloading http://artifactory.cern.ch/development/org/springframework/spring-beans/5.2.9.RELEASE/spring-beans-5.2.9.RELEASE-sources.jar to /tmp/gradle_download16783649697919680016bin
+[INFO] - Downloading http://artifactory.cern.ch/development/org/springframework/spring-aspects/5.2.9.RELEASE/spring-aspects-5.2.9.RELEASE-sources.jar to /tmp/gradle_download9844729679903278903bin
+[INFO] - Downloading http://artifactory.cern.ch/development/commons-configuration/commons-configuration/1.10/commons-configuration-1.10-sources.jar to /tmp/gradle_download6731950517177903801bin
+[INFO] - Downloading http://artifactory.cern.ch/development/commons-logging/commons-logging/1.2/commons-logging-1.2-sources.jar to /tmp/gradle_download3131758974794347458bin
+[INFO] - Resource missing. [HTTP HEAD: http://artifactory.cern.ch/development/com/oracle/orai18n/12.1.1/orai18n-12.1.1-sources.jar]
+[INFO] - Resource missing. [HTTP HEAD: http://artifactory.cern.ch/development/logkit/logkit/1.2/logkit-1.2-sources.jar]
+[INFO] - Downloading http://artifactory.cern.ch/development/log4j/log4j/1.2.17/log4j-1.2.17-sources.jar to /tmp/gradle_download10896999949076087438bin
+[INFO] - Downloading http://artifactory.cern.ch/development/junit/junit/4.13.1/junit-4.13.1-sources.jar to /tmp/gradle_download4474582157019509206bin
+[INFO] - Downloading http://artifactory.cern.ch/development/org/mockito/mockito-core/3.5.15/mockito-core-3.5.15-sources.jar to /tmp/gradle_download15886221861170815668bin
+[INFO] - Cache entries evicted. In-memory cache of /tmp/bob_cache_oddoa/caches/journal-1/file-access.bin: Size{400} MaxSize{400}, CacheStats{hitCount=0, missCount=0, loadSuccessCount=0, loadExceptionCount=0, totalLoadTime=0, evictionCount=201} 
+Performance may suffer from in-memory cache misses. Increase max heap size of Gradle build process to reduce cache misses.
+[INFO] - Downloading http://artifactory.cern.ch/development/cglib/cglib/2.2/cglib-2.2-sources.jar to /tmp/gradle_download866467471835366115bin
+[INFO] - Downloading http://artifactory.cern.ch/development/org/slf4j/slf4j-simple/1.7.25/slf4j-simple-1.7.25-sources.jar to /tmp/gradle_download1814293425965971023bin
+[INFO] - Downloading http://artifactory.cern.ch/development/org/slf4j/log4j-over-slf4j/1.7.25/log4j-over-slf4j-1.7.25-sources.jar to /tmp/gradle_download16669626525335887250bin
+[INFO] - Downloading http://artifactory.cern.ch/development/cern/cmw/cmw-rda3/3.1.3/cmw-rda3-3.1.3-sources.jar to /tmp/gradle_download6577703381538083176bin
+[INFO] - Downloading http://artifactory.cern.ch/development/cern/cmw/cmw-directory-client/2.5.1/cmw-directory-client-2.5.1-sources.jar to /tmp/gradle_download11446169254506632828bin
+[INFO] - Downloading http://artifactory.cern.ch/development/cern/accsoft/commons/accsoft-commons-domain/2.11.3/accsoft-commons-domain-2.11.3-sources.jar to /tmp/gradle_download6598852101303118664bin
+[INFO] - Downloading http://artifactory.cern.ch/development/cern/cmw/cmw-directory-http-client/1.0.3/cmw-directory-http-client-1.0.3-sources.jar to /tmp/gradle_download17846482400985986770bin
+[INFO] - Downloading http://artifactory.cern.ch/development/cern/accsoft/commons/accsoft-commons-util/4.4.5/accsoft-commons-util-4.4.5-sources.jar to /tmp/gradle_download7018908606342995823bin
+[INFO] - Downloading http://artifactory.cern.ch/development/cern/cmw/cmw-util/2.3.1/cmw-util-2.3.1-sources.jar to /tmp/gradle_download5820569896921773230bin
+[INFO] - Downloading http://artifactory.cern.ch/development/io/github/openfeign/form/feign-form/3.8.0/feign-form-3.8.0-sources.jar to /tmp/gradle_download2556493306270525232bin
+[INFO] - Downloading http://artifactory.cern.ch/development/org/apache/activemq/activemq-client/5.16.1/activemq-client-5.16.1-sources.jar to /tmp/gradle_download798207418405216118bin
+[INFO] - Downloading http://artifactory.cern.ch/development/io/dropwizard/metrics/metrics-core/3.1.2/metrics-core-3.1.2-sources.jar to /tmp/gradle_download5731158535656369778bin
+[INFO] - Downloading http://artifactory.cern.ch/development/cern/cmw/cmw-log-logger-core/1.6.0/cmw-log-logger-core-1.6.0-sources.jar to /tmp/gradle_download17169767955183347639bin
+[INFO] - Downloading http://artifactory.cern.ch/development/cern/accsoft/timing/tgm/accsoft-timing-tgm-api/4.4.0/accsoft-timing-tgm-api-4.4.0-sources.jar to /tmp/gradle_download8708185795071983425bin
+[INFO] - Downloading http://artifactory.cern.ch/development/org/slf4j/slf4j-api/1.7.30/slf4j-api-1.7.30-sources.jar to /tmp/gradle_download12478815891243954593bin
+[INFO] - Downloading http://artifactory.cern.ch/development/org/ow2/asm/asm-all/5.2/asm-all-5.2-sources.jar to /tmp/gradle_download14015295253493833920bin
+[INFO] - Downloading http://artifactory.cern.ch/development/javax/mail/mail/1.5.0-b01/mail-1.5.0-b01-sources.jar to /tmp/gradle_download8113134078121949581bin
+[INFO] - Downloading http://artifactory.cern.ch/development/net/sf/ehcache/ehcache-core/1.7.2/ehcache-core-1.7.2-sources.jar to /tmp/gradle_download9512045185559293180bin
+[INFO] - Downloading http://artifactory.cern.ch/development/cern/cmw/cmw-data/2.3.1/cmw-data-2.3.1-sources.jar to /tmp/gradle_download9233468562814906679bin
+[INFO] - Downloading http://artifactory.cern.ch/development/io/github/openfeign/feign-jackson/10.5.1/feign-jackson-10.5.1-sources.jar to /tmp/gradle_download18187994128453174785bin
+[INFO] - Downloading http://artifactory.cern.ch/development/com/fasterxml/jackson/datatype/jackson-datatype-jsr310/2.10.5/jackson-datatype-jsr310-2.10.5-sources.jar to /tmp/gradle_download1158433853728954141bin
+[INFO] - Downloading http://artifactory.cern.ch/development/com/fasterxml/jackson/core/jackson-databind/2.10.5/jackson-databind-2.10.5-sources.jar to /tmp/gradle_download13763578666178273318bin
+[INFO] - Downloading http://artifactory.cern.ch/development/io/github/openfeign/feign-okhttp/10.5.1/feign-okhttp-10.5.1-sources.jar to /tmp/gradle_download5689445694513552255bin
+[INFO] - Downloading http://artifactory.cern.ch/development/io/github/openfeign/feign-ribbon/10.5.1/feign-ribbon-10.5.1-sources.jar to /tmp/gradle_download8358990798804364097bin
+[INFO] - Downloading http://artifactory.cern.ch/development/io/github/openfeign/feign-core/10.5.1/feign-core-10.5.1-sources.jar to /tmp/gradle_download13258005487299609578bin
+[INFO] - Downloading http://artifactory.cern.ch/development/com/google/guava/guava/29.0-jre/guava-29.0-jre-sources.jar to /tmp/gradle_download10073111319231570704bin
+[INFO] - Downloading http://artifactory.cern.ch/development/com/netflix/archaius/archaius-core/0.7.6/archaius-core-0.7.6-sources.jar to /tmp/gradle_download3580543269499282152bin
+[INFO] - Downloading http://artifactory.cern.ch/development/cern/acet/acet-health-metrics/0.1.8/acet-health-metrics-0.1.8-sources.jar to /tmp/gradle_download13234678050317435940bin
+[INFO] - Resource missing. [HTTP HEAD: http://artifactory.cern.ch/development/javax/servlet/servlet-api/3.1.0/servlet-api-3.1.0-sources.jar]
+[INFO] - Downloading http://artifactory.cern.ch/development/org/apache/commons/commons-lang3/3.11/commons-lang3-3.11-sources.jar to /tmp/gradle_download11014484907729763530bin
+[INFO] - Downloading http://artifactory.cern.ch/development/org/springframework/spring-expression/5.2.9.RELEASE/spring-expression-5.2.9.RELEASE-sources.jar to /tmp/gradle_download8690518180626528443bin
+[INFO] - Downloading http://artifactory.cern.ch/development/org/springframework/spring-core/5.2.9.RELEASE/spring-core-5.2.9.RELEASE-sources.jar to /tmp/gradle_download6115312507643873466bin
+[INFO] - Downloading http://artifactory.cern.ch/development/org/aspectj/aspectjweaver/1.9.6/aspectjweaver-1.9.6-sources.jar to /tmp/gradle_download2694475071122504491bin
+[INFO] - Downloading http://artifactory.cern.ch/development/org/hamcrest/hamcrest-core/1.3/hamcrest-core-1.3-sources.jar to /tmp/gradle_download1072742013035330416bin
+[INFO] - Resource missing. [HTTP HEAD: http://artifactory.cern.ch/development/cern/accsoft/commons/accsoft-commons-mom/0.9.14/accsoft-commons-mom-0.9.14-sources.jar]
+[INFO] - Resource missing. [HTTP HEAD: http://artifactory.cern.ch/development/castor/castor/0.9.5.1/castor-0.9.5.1-sources.jar]
+[INFO] - Resource missing. [HTTP HEAD: http://artifactory.cern.ch/development/javax/jms/jms/1.1/jms-1.1-sources.jar]
+[INFO] - Downloading http://artifactory.cern.ch/development/cern/laser/laser-source/1.1.4/laser-source-1.1.4-sources.jar to /tmp/gradle_download8880696698113693530bin
+[INFO] - Resource missing. [HTTP HEAD: http://artifactory.cern.ch/development/cern/laser/laser-util/2.4.0/laser-util-2.4.0-sources.jar]
+[INFO] - Resource missing. [HTTP HEAD: http://artifactory.cern.ch/development/com/progress/sonic/sonic-client/6.1.0/sonic-client-6.1.0-sources.jar]
+[INFO] - Resource missing. [HTTP HEAD: http://artifactory.cern.ch/development/com/progress/sonic/sonic-crypto/6.1.0/sonic-crypto-6.1.0-sources.jar]
+[INFO] - Resource missing. [HTTP HEAD: http://artifactory.cern.ch/development/com/progress/sonic/sonic-selector/6.1.0/sonic-selector-6.1.0-sources.jar]
+[INFO] - Downloading http://artifactory.cern.ch/development/xerces/xercesImpl/2.6.2/xercesImpl-2.6.2-sources.jar to /tmp/gradle_download3421065202489557349bin
+[INFO] - Downloading http://artifactory.cern.ch/development/xml-apis/xml-apis/1.0.b2/xml-apis-1.0.b2-sources.jar to /tmp/gradle_download11354456834684007440bin
+[INFO] - Downloading http://artifactory.cern.ch/development/net/bytebuddy/byte-buddy/1.10.15/byte-buddy-1.10.15-sources.jar to /tmp/gradle_download567692550665149607bin
+[INFO] - Downloading http://artifactory.cern.ch/development/net/bytebuddy/byte-buddy-agent/1.10.15/byte-buddy-agent-1.10.15-sources.jar to /tmp/gradle_download10836660765275065357bin
+[INFO] - Downloading http://artifactory.cern.ch/development/org/objenesis/objenesis/3.1/objenesis-3.1-sources.jar to /tmp/gradle_download7191941860637242240bin
+[INFO] - Downloading http://artifactory.cern.ch/development/asm/asm/3.1/asm-3.1-sources.jar to /tmp/gradle_download496116109095091634bin
+[INFO] - Cache entries evicted. In-memory cache of /tmp/bob_cache_oddoa/caches/journal-1/file-access.bin: Size{400} MaxSize{400}, CacheStats{hitCount=0, missCount=0, loadSuccessCount=0, loadExceptionCount=0, totalLoadTime=0, evictionCount=241} 
+Performance may suffer from in-memory cache misses. Increase max heap size of Gradle build process to reduce cache misses.
+[INFO] - Downloading http://artifactory.cern.ch/development/cern/accsoft/ccda/accsoft-ccs-ccda-client-fesa-domain/1.3.19/accsoft-ccs-ccda-client-fesa-domain-1.3.19-sources.jar to /tmp/gradle_download12691816295448012240bin
+[INFO] - Downloading http://artifactory.cern.ch/development/cern/accsoft/ccda/accsoft-ccs-ccda-client-domain/1.4.0/accsoft-ccs-ccda-client-domain-1.4.0-sources.jar to /tmp/gradle_download6823623120516085195bin
+[INFO] - Downloading http://artifactory.cern.ch/development/javax/activation/activation/1.1/activation-1.1-sources.jar to /tmp/gradle_download14798537291620879381bin
+[INFO] - Downloading http://artifactory.cern.ch/development/com/google/code/findbugs/jsr305/3.0.2/jsr305-3.0.2-sources.jar to /tmp/gradle_download2982988630032149978bin
+[INFO] - Downloading http://artifactory.cern.ch/development/com/fasterxml/jackson/core/jackson-annotations/2.10.5/jackson-annotations-2.10.5-sources.jar to /tmp/gradle_download2128241438137201033bin
+[INFO] - Downloading http://artifactory.cern.ch/development/com/fasterxml/jackson/core/jackson-core/2.10.5/jackson-core-2.10.5-sources.jar to /tmp/gradle_download8156320535000280964bin
+[INFO] - Downloading http://artifactory.cern.ch/development/com/squareup/okhttp3/okhttp/3.6.0/okhttp-3.6.0-sources.jar to /tmp/gradle_download1252212608800093650bin
+[INFO] - Downloading http://artifactory.cern.ch/development/com/netflix/ribbon/ribbon-core/2.3.0/ribbon-core-2.3.0-sources.jar to /tmp/gradle_download16868957959901528363bin
+[INFO] - Downloading http://artifactory.cern.ch/development/com/netflix/ribbon/ribbon-loadbalancer/2.3.0/ribbon-loadbalancer-2.3.0-sources.jar to /tmp/gradle_download10389929024279478820bin
+[INFO] - Downloading http://artifactory.cern.ch/development/com/google/guava/failureaccess/1.0.1/failureaccess-1.0.1-sources.jar to /tmp/gradle_download7048909209678200492bin
+[INFO] - Resource missing. [HTTP HEAD: http://artifactory.cern.ch/development/com/google/guava/listenablefuture/9999.0-empty-to-avoid-conflict-with-guava/listenablefuture-9999.0-empty-to-avoid-conflict-with-guava-sources.jar]
+[INFO] - Downloading http://artifactory.cern.ch/development/org/checkerframework/checker-qual/2.11.1/checker-qual-2.11.1-sources.jar to /tmp/gradle_download18440433694616872509bin
+[INFO] - Downloading http://artifactory.cern.ch/development/com/google/errorprone/error_prone_annotations/2.3.4/error_prone_annotations-2.3.4-sources.jar to /tmp/gradle_download6001007298854346425bin
+[INFO] - Downloading http://artifactory.cern.ch/development/com/google/j2objc/j2objc-annotations/1.3/j2objc-annotations-1.3-sources.jar to /tmp/gradle_download16465084737281327066bin
+[INFO] - Resource missing. [HTTP HEAD: http://artifactory.cern.ch/development/org/zeromq/jzmq-jni/3.1.1.1/jzmq-jni-3.1.1.1-sources.jar]
+[INFO] - Downloading http://artifactory.cern.ch/development/org/zeromq/jeromq/0.4.3/jeromq-0.4.3-sources.jar to /tmp/gradle_download13475021212692997038bin
+[INFO] - Downloading http://artifactory.cern.ch/development/org/apache/geronimo/specs/geronimo-jms_1.1_spec/1.1.1/geronimo-jms_1.1_spec-1.1.1-sources.jar to /tmp/gradle_download14045956297705879331bin
+[INFO] - Downloading http://artifactory.cern.ch/development/org/fusesource/hawtbuf/hawtbuf/1.11/hawtbuf-1.11-sources.jar to /tmp/gradle_download6369785228440952905bin
+[INFO] - Downloading http://artifactory.cern.ch/development/org/apache/geronimo/specs/geronimo-j2ee-management_1.1_spec/1.0.1/geronimo-j2ee-management_1.1_spec-1.0.1-sources.jar to /tmp/gradle_download5892682188437474359bin
+[INFO] - Downloading http://artifactory.cern.ch/development/org/glassfish/jaxb/jaxb-runtime/2.3.2/jaxb-runtime-2.3.2-sources.jar to /tmp/gradle_download2821324499670420421bin
+[INFO] - Downloading http://artifactory.cern.ch/development/org/springframework/spring-jcl/5.2.9.RELEASE/spring-jcl-5.2.9.RELEASE-sources.jar to /tmp/gradle_download4121381395334032483bin
+[INFO] - Downloading http://artifactory.cern.ch/development/cern/accsoft/ccda/accsoft-ccs-ccda-core/1.4.0/accsoft-ccs-ccda-core-1.4.0-sources.jar to /tmp/gradle_download1440213756259731331bin
+[INFO] - Downloading http://artifactory.cern.ch/development/cern/accsoft/ccda/accsoft-ccs-ccda-client-hardware-domain/1.3.19/accsoft-ccs-ccda-client-hardware-domain-1.3.19-sources.jar to /tmp/gradle_download13484438734401224460bin
+[INFO] - Downloading http://artifactory.cern.ch/development/cern/accsoft/ccda/accsoft-ccs-ccda-client-domain-core/1.4.0/accsoft-ccs-ccda-client-domain-core-1.4.0-sources.jar to /tmp/gradle_download11510787887281164025bin
+[INFO] - Downloading http://artifactory.cern.ch/development/com/squareup/okio/okio/1.11.0/okio-1.11.0-sources.jar to /tmp/gradle_download14323706934395619319bin
+[INFO] - Downloading http://artifactory.cern.ch/development/org/zeromq/jnacl/0.1.0/jnacl-0.1.0-sources.jar to /tmp/gradle_download3918054110817435434bin
+[INFO] - Downloading http://artifactory.cern.ch/development/cern/cmw/cmw-directory-common/1.0.0/cmw-directory-common-1.0.0-sources.jar to /tmp/gradle_download9125874571234180131bin
+[INFO] - Downloading http://artifactory.cern.ch/development/org/jvnet/staxex/stax-ex/1.8.1/stax-ex-1.8.1-sources.jar to /tmp/gradle_download12545424157331822429bin
+[INFO] - Downloading http://artifactory.cern.ch/development/jakarta/xml/bind/jakarta.xml.bind-api/2.3.2/jakarta.xml.bind-api-2.3.2-sources.jar to /tmp/gradle_download4062971125680001233bin
+[INFO] - Downloading http://artifactory.cern.ch/development/org/glassfish/jaxb/txw2/2.3.2/txw2-2.3.2-sources.jar to /tmp/gradle_download13184362876967310213bin
+[INFO] - Downloading http://artifactory.cern.ch/development/com/sun/istack/istack-commons-runtime/3.0.8/istack-commons-runtime-3.0.8-sources.jar to /tmp/gradle_download12298377298522977920bin
+[INFO] - Downloading http://artifactory.cern.ch/development/com/sun/xml/fastinfoset/FastInfoset/1.2.16/FastInfoset-1.2.16-sources.jar to /tmp/gradle_download15486042807553434016bin
+[INFO] - Downloading http://artifactory.cern.ch/development/jakarta/activation/jakarta.activation-api/1.2.1/jakarta.activation-api-1.2.1-sources.jar to /tmp/gradle_download9676248775511951862bin
+[INFO] - Downloading http://artifactory.cern.ch/development/commons-lang/commons-lang/2.6/commons-lang-2.6-sources.jar to /tmp/gradle_download4580794569405651388bin
+[INFO] - Downloading http://artifactory.cern.ch/development/com/netflix/netflix-commons/netflix-statistics/0.1.1/netflix-statistics-0.1.1-sources.jar to /tmp/gradle_download13644544965925444445bin
+[INFO] - Downloading http://artifactory.cern.ch/development/com/netflix/servo/servo-core/0.10.1/servo-core-0.10.1-sources.jar to /tmp/gradle_download16417962756789674431bin
+[INFO] - Downloading http://artifactory.cern.ch/development/com/netflix/netflix-commons/netflix-commons-util/0.1.1/netflix-commons-util-0.1.1-sources.jar to /tmp/gradle_download1160165172256302552bin
+[INFO] - Downloading http://artifactory.cern.ch/development/com/netflix/servo/servo-internal/0.10.1/servo-internal-0.10.1-sources.jar to /tmp/gradle_download11040352003325961530bin
+[INFO] - Resource missing. [HTTP HEAD: http://artifactory.cern.ch/development/com/google/code/findbugs/annotations/2.0.0/annotations-2.0.0-sources.jar]
+[INFO] - Downloading http://artifactory.cern.ch/development/io/reactivex/rxjava/1.0.9/rxjava-1.0.9-sources.jar to /tmp/gradle_download10845652072863278104bin
+[WARN] - Removed duplicate source folder from Eclipse .classpath: src/java
+[WARN] - Removed duplicate source folder from Eclipse .classpath: src/test
+[INFO] - Upgrade Eclipse .classpath output dir from bin/default to bin/default
+[INFO] - :eclipseClasspath (Thread[Execution worker for ':',5,main]) completed. Took 33.124 secs.
+[INFO] - :eclipseJdt (Thread[Execution worker for ':',5,main]) started.
+[INFO] - Caching disabled for task ':eclipseJdt' because:
+  Build cache is disabled
+[INFO] - Task ':eclipseJdt' is not up-to-date because:
+  Task.upToDateWhen is false.
+:eclipseJdt
+[INFO] - :eclipseJdt (Thread[Execution worker for ':',5,main]) completed. Took 0.001 secs.
+[INFO] - :eclipseProject (Thread[Execution worker for ':',5,main]) started.
+[INFO] - Caching disabled for task ':eclipseProject' because:
+  Build cache is disabled
+[INFO] - Task ':eclipseProject' is not up-to-date because:
+  Task.upToDateWhen is false.
+:eclipseProject
+[INFO] - :eclipseProject (Thread[Execution worker for ':',5,main]) completed. Took 0.005 secs.
+[INFO] - :eclipse (Thread[Execution worker for ':',5,main]) started.
+[INFO] - Skipping task ':eclipse' as it has no actions.
+:eclipse
+[INFO] - :eclipse (Thread[Execution worker for ':',5,main]) completed. Took 0.0 secs.
+
+
+---------------------------------------------------------
+Summary of warnings and errors
+---------------------------------------------------------
+
+ - [WARN] - Could not find a PRO alias of product cglib, try to get latest instead
+ - [WARN] - Removed duplicate source folder from Eclipse .classpath: src/java
+ - [WARN] - Removed duplicate source folder from Eclipse .classpath: src/test
 
 
 BUILD SUCCESSFUL
