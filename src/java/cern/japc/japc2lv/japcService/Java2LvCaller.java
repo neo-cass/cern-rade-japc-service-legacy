@@ -192,8 +192,7 @@ public class Java2LvCaller
         //TODO: implement this!
         // if (version_number == empty? then skip connectionId check and don't throw
         
-        
-
+    
         
         if (connectionId.compareTo("-1") == 0){
             throw new IllegalArgumentException("LvClient not found, the subscription cannot be created");
@@ -474,22 +473,28 @@ public class Java2LvCaller
     {
         DataContainer inputData = containerWrapper.getDataContainer();
         String url = inputData.getString(Japc2LvMethod.URL.getMethodName());
-
         MapParameterValue mpV = MapParameterValueFactory.newMapParameterValue();
         SimpleParameterValue spv = SimpleParameterValueFactory.newSimpleParameterValue();
-        
 
         // generation JAPC parameter data to set      
         
         if (inputData.getByName(Japc2LvMethod.IS_OLD_VERSION.getMethodName()) != null)
-        {         
+        {      
+            
             DataContainer data = inputData.getCluster(Japc2LvMethod.DATA.getMethodName());
             acqParameterObtainer.extractParameterValues(data, mpV, spv, false, url);
         }
         else if (inputData.isFieldCluster(Japc2LvMethod.DATA.getMethodName()))
         {
             DataContainer data = inputData.getCluster(Japc2LvMethod.DATA.getMethodName());
-            acqParameterObtainer.extractParameterValues(data, mpV, spv, true, url);
+            try 
+            {
+                acqParameterObtainer.extractParameterValues(data, mpV, spv, true, url);
+            }
+            catch(Exception e)
+            {
+                System.out.println(e);
+            }
 
         }
         else if (inputData.isFieldSingleValue(Japc2LvMethod.DATA.getMethodName()))
@@ -503,7 +508,7 @@ public class Java2LvCaller
                     + "Cluster in clusters, clusters in arrays and variant in cluster are not allowed");
         }
         
-   //    AcquiredParameterValue apv = acqParameterObtainer.createApv(url, strSelector, mpV);      
+   //    AcquiredParameterValue apv = acqParameterObtainer.createApv(url, strSelector, mpV); 
         selectSetOperation(inputData,mpV, spv, url);
     }
 

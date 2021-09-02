@@ -108,8 +108,8 @@ public class ApvObtainer
 	{
 		Parameter p = ParameterFactory.newInstance().newParameter(url);
 		Selector sl = SelectorFactory.newSelector(selector);
-		return p.getValue(sl);
-
+		AcquiredParameterValue apv = p.getValue(sl);
+		return apv;
 	}
 
 	/**

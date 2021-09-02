@@ -63,12 +63,8 @@ public class AcquiredParameterObtainer
      * @throws ParameterException
      */
     public void extractParameterValue(DataCluster dataCluster, MapParameterValue mpv, SimpleParameterValue spv, boolean useDecodedName, String url) 
-                    throws IOException, ParameterException
-    {
-
+                    throws IOException, ParameterException {
         DataType dataType = dataCluster.getType();
-        
-
         
         // field name from type descriptor
         String fieldName = null;
@@ -84,62 +80,36 @@ public class AcquiredParameterObtainer
             dataType = DataType.DISCRETE_FUNCTION;
             fieldName = fieldName.substring(4);
         }
-        
-        
-
-        
-
         byte[] data = dataCluster.getData();
         DataType lv_datatype = DataType.INT;
-
-        // This if and under is only to parse ENUM
-        
         // for command property only
         boolean cmdprop = false;
-        
         if (fieldName.contains("cp")) {
             cmdprop = true;
             fieldName = fieldName.substring(4);
             dataType = DataType.NULL;
         }
-
         if(url.length() > 0 && cmdprop == false) {
-
             Parameter pt = ParameterFactory.newInstance().newParameter(url);
-
-
-            
-            Type tp = pt.getValueDescriptor().getType();
-            
-            
+            ValueDescriptor valuedesc = pt.getValueDescriptor();
+            Type tp = valuedesc.getType();
             if(tp == Type.MAP)
             {
                 String new_url = new String(url + "#" + fieldName);
-                
                 pt = ParameterFactory.newInstance().newParameter(new_url);
                 tp = pt.getValueDescriptor().getType();
             }
-            
-            
-            if(tp == Type.SIMPLE) {
-
-
+            if(tp == Type.SIMPLE) 
+            {
                 SimpleDescriptor valueDescr =  (SimpleDescriptor)pt.getValueDescriptor();
-                                
-
                 String dType = valueDescr.getValueType().toString();
-                
-                
                 if(dType.compareTo("Enum") == 0)
                 {
                     lv_datatype = dataType;
                     dataType = DataType.ENUM;
-                    
                 }
             }
         }
-
-
         switch (dataType) 
         {
             case BOOLEAN:
@@ -484,44 +454,28 @@ public class AcquiredParameterObtainer
                 break;
             }
             
-            case DISCRETE_FUNCTION:
-            {
-                
-   
-             
-                
+            case DISCRETE_FUNCTION:{
                 double[][] value = DataDecoder.decodeDouble2DArr(data);
-                
-                
                 double[] xArray = new double[value[0].length];
                 double[] yArray = new double[value[0].length];
-                
                 int count = 0;
-                
-                
                 try {
-                
-                for (int i = 0; i < value[0].length; i++) {
+                    for (int i = 0; i < value[0].length; i++) {
+                        
+                        xArray[count] = value[0][i] ;
+                        yArray[count] = value[1][i] ;
+                        count++;
+                    }   
                     
-                    xArray[count] = value[0][i] ;
-                    yArray[count] = value[1][i] ;
-                    count++;
-                }   
-                
-                if (xArray.length != yArray.length) throw new IllegalArgumentException("Data in array of double is not valid");
-                    
-                }catch(NullPointerException e1) {
-                    throw new IllegalArgumentException("Data in array of double is not valid");
-                }
-           
-                
-         
+                    if (xArray.length != yArray.length) throw new IllegalArgumentException("Data in array of double is not valid");
+                        
+                    } catch(NullPointerException e1) {
+                        throw new IllegalArgumentException("Data in array of double is not valid");
+            }
                  DiscreteFunctionList discreteFunctionList = DiscreteFunctions.buildDiscreteFunctionList(xArray, yArray);
                  mpv.setDiscreteFunction(fieldName, discreteFunctionList.getFunction(0));
-               
                  spv.setDiscreteFunction(fieldName,discreteFunctionList.getFunction(0));
-                 
-                break;
+                 break;
             }
     
             case ENUM8: 
@@ -533,7 +487,6 @@ public class AcquiredParameterObtainer
                 EnumType enumType = enumValueDescriptor.getEnumType();
                 EnumItem enumItem = enumType.valueOf(enumValue);
              //   spv = ParameterValueFactory.newParameterValue(enumItem);
-                
                 mpv.setEnumItem(fieldName, enumItem);
                 spv.setEnumItem(fieldName,enumItem);
                 break;
@@ -588,7 +541,6 @@ public class AcquiredParameterObtainer
                 spv.setEnumItem(fieldName,enumItem);
                 break;
             }
-    
             case U16: 
             {
                 short enumValue = DataDecoder.decodeShort(data);
@@ -602,7 +554,6 @@ public class AcquiredParameterObtainer
                 spv.setEnumItem(fieldName,enumItem);
                 break;
             }
-    
             case U32:
             {
                 int enumValue = DataDecoder.decodeInt(data);
@@ -619,57 +570,44 @@ public class AcquiredParameterObtainer
             case ENUM:
             {
                 //String enumValue = DataDecoder.decodeString(data);
-                
-                
                 Parameter p = ParameterFactory.newInstance().newParameter(url);
                 Type t = p.getValueDescriptor().getType();
-                
                 if(t == Type.MAP)
                 {
                     String n_url = new String(url + "#" + fieldName);
                     p = ParameterFactory.newInstance().newParameter(n_url);
                     t = p.getValueDescriptor().getType();
                 }
-                
                 SimpleDescriptor enumValueDescriptor = (SimpleDescriptor) p.getValueDescriptor();
-                
                 EnumType enumType = enumValueDescriptor.getEnumType();
-
-
-
                 EnumItem enumItem;
-                
-                
                 switch (lv_datatype) {
-                
-                case BYTE:
-                    byte code = DataDecoder.decodeByte(data);
-                    enumItem = enumType.valueOf(code);
-
-                    break;
-                case SHORT:
-                    short short_code = DataDecoder.decodeShort(data);
-                    enumItem = enumType.valueOf(short_code);
-
-                    break;
-                case INT:
-                    int int_code = DataDecoder.decodeInt(data);
-                    enumItem = enumType.valueOf(int_code);
-                    
-                    break;
-                case LONG:
-                    long long_code = DataDecoder.decodeLong(data);
-                    enumItem = enumType.valueOf(long_code);
-
-                    break;
-                case STRING:
-                    String str_code = DataDecoder.decodeString(data);
-
-                    enumItem = enumType.valueOf(str_code);
-
-                    break;
-                default:
-                    throw new ParameterException("Unknown primitive datatype of enum") ;
+                    case BYTE:
+                        byte code = DataDecoder.decodeByte(data);
+                        enumItem = enumType.valueOf(code);
+    
+                        break;
+                    case SHORT:
+                        short short_code = DataDecoder.decodeShort(data);
+                        enumItem = enumType.valueOf(short_code);
+    
+                        break;
+                    case INT:
+                        int int_code = DataDecoder.decodeInt(data);
+                        enumItem = enumType.valueOf(int_code);
+                        
+                        break;
+                    case LONG:
+                        long long_code = DataDecoder.decodeLong(data);
+                        enumItem = enumType.valueOf(long_code);
+    
+                        break;
+                    case STRING:
+                        String str_code = DataDecoder.decodeString(data);
+                        enumItem = enumType.valueOf(str_code);
+                        break;
+                    default:
+                        throw new ParameterException("Unknown primitive datatype of enum") ;
                 }
                 
                                
@@ -696,7 +634,6 @@ public class AcquiredParameterObtainer
                     throws IOException, ParameterException 
     {
         List<DataCluster> dataClusters = data.getDataClusters();
-
         for (int i = 0; i < dataClusters.size(); i++)
         {
             //SimpleParameterValue spv = SimpleParameterValueFactory.newSimpleParameterValue();
@@ -771,21 +708,13 @@ public class AcquiredParameterObtainer
 //            }
 //            pv = ParameterValueFactory.newParameterValue(fieldNameArr, spvs);
 //            
-//        }
-
-
-       // System.out.println("PV: " + pv.toString());
-        
+//        }        
         AcquiredParameterValueImpl apv = new AcquiredParameterValueImpl(url, mpV);
         long acqStamp = 0;// ????????????????wrapper.getJapcObjectFields().getAcqStampMillis();
         long cycleStamp = 0;// ////????????????????wrapper.getJapcObjectFields().getCycleStamp();
         Selector selector = SelectorFactory.newSelector(strSelector);
         ValueHeader vh = new ValueHeaderImpl(acqStamp, cycleStamp, selector);
         apv.setHeader(vh);
-        
-
-        
-
         return apv;
     }
 
@@ -850,7 +779,6 @@ public class AcquiredParameterObtainer
         ValueHeaderImpl vh = new ValueHeaderImpl(acqStamp, cycleStamp, selector);
         vh.setFirstUpdate(true);
         apv.setHeader(vh);
-        
         return apv;
     }
 }
