@@ -105,6 +105,7 @@ public class JapcService extends HttpServlet
     {
         //Please check for the future if this annotation will be used or not!
         //TODO: Check why this property was enabled in the first place !!
+        // This option is used for the parameter description to work. That function/code should be replaced by the CCDA API!
         //System.setProperty("japc.ccs.descriptors.enabled", "true");   
         // loading Log4j properties
         ServletContext servletContext = config.getServletContext();
@@ -236,12 +237,10 @@ public class JapcService extends HttpServlet
                         } 
                         case GET_DESCRIPTION:
                         {
-                            System.setProperty("japc.ccs.descriptors.enabled", "true");
                             paramName = dataInput.getString(Japc2LvMethod.URL.getMethodName());
                             java2LvCaller.loggedGetParameterDescription(containerWrapper, dataOutput);
                             //Encoding outputData to outputStream
                             DataContainerEncoder.encodeAsArray(dataOutput, dos);
-                            System.clearProperty("japc.ccs.descriptors.enabled");
                             break;
                         } 
                         default:

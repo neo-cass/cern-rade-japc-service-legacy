@@ -1,6 +1,14 @@
 package cern.japc.japc2lv.apvobtainer;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.concurrent.ConcurrentLinkedQueue;
+
+import cern.accsoft.ccs.ccda.client.core.CcdaClient;
+import cern.accsoft.ccs.ccda.client.device.DeviceClassService;
+import cern.accsoft.ccs.ccda.client.device.DeviceService;
+import cern.accsoft.ccs.ccda.client.model.device.Device;
+import cern.accsoft.ccs.ccda.client.model.device.DeviceClass;
 import cern.japc.core.AcquiredParameterValue;
 import cern.japc.value.MapParameterValue;
 import cern.japc.core.Parameter;
@@ -40,51 +48,38 @@ public class ApvObtainer
 	 */
 	public JapcParameterDescriptor getParameterDescriptor (String url) throws ParameterException 
 	{
-
-	    //System.setProperty(ParameterFactory.SYSPROP_JAPC_CCS_DESCRIPTORS_ENABLED, "true");
-		Parameter parameter = getJAPCParameter(url);
-
-		ValueDescriptor valueDescriptor = parameter.getValueDescriptor();
-
-		Type type = null;
-
-		try 
-		{
-		    type = valueDescriptor.getType();
-		}
+       List<String> names = new ArrayList<String>();
+       List<String> dataTypes= new ArrayList<String>();
+       Type type = Type.SIMPLE;
+	    try
+	    {
+            DeviceService deviceService = CcdaClient.newInstance().getService(DeviceService.class);
+            Device device = deviceService.findByName(url);
+            DeviceClassService deviceClassService = CcdaClient.newInstance().getService(DeviceClassService.class);
+            DeviceClass deviceClass = deviceClassService.findByNameAndVersion(device.getDeviceClassInfo().getName(),device.getDeviceClassInfo().getVersion());        
+            // You can directly access its device class properties
+            deviceClass.getDeviceClassProperties().forEach(deviceClassProperty -> 
+            {
+                        String property = deviceClassProperty.getName();
+                        deviceClassProperty.getDataFields()
+                                .forEach(deviceClassPropertyField -> 
+                                {
+                                    names.add(property + "#" + deviceClassPropertyField.getName());
+                                    dataTypes.add(deviceClassPropertyField.getDataType() +":"+ deviceClassPropertyField.getPrimitiveDataType());
+                                });
+                        
+                    });
+	    }
 		catch(Exception e) 
 		{
-		    type = Type.SIMPLE;
 		    throw new ParameterException("NullPointer type = " + e.getMessage());
 		}
-		String[] names;
-		String[] dataTypes;
-		
-		if (valueDescriptor.getType() == Type.MAP || valueDescriptor.getType() == Type.SIMPLE)
-		{
-			MapDescriptor mapDescriptor = (MapDescriptor)valueDescriptor;
-			names = mapDescriptor.getNames();
-			dataTypes = new String[names.length];
 
-			for (int i = 0; i < names.length; i++)
-			{
-				SimpleDescriptor simpleDescriptor = mapDescriptor.get(names[i]);
-				String fieldType;
-				fieldType = simpleDescriptor.getValueType().toString();
-				if ( simpleDescriptor.getEnumType() != null )
-				{
-				    fieldType +=  "(" +  simpleDescriptor.getEnumType().getBitSize() + ")";
-				}
-				dataTypes[i] = fieldType;
-			}
-		} 
-
-		else
-		{
-			throw new ParameterException("Unknown descriptor type = " + type.toString());
-		}
-
-		return new JapcParameterDescriptor(type, names, dataTypes);
+	    String[] nameArray = new String[ names.size() ];
+	    names.toArray( nameArray );
+	    String[] dataTypesArray = new String[ dataTypes.size() ];
+	    dataTypes.toArray( dataTypesArray );
+		return new JapcParameterDescriptor(type, nameArray, dataTypesArray);
 	}
 
 
