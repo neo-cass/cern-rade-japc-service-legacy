@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <products>
-	<product name="rade-japc-rda" version="1.0.7" directory="lhc">
+	<product name="rade-japc-rda" version="1.0.8" directory="lhc">
 		<desc>LVservices</desc>
 		<href></href>
 		<dependencies>
