@@ -1,0 +1,8 @@
+war.enabled=true
+fesajapcgen.enabled=false
+fesajapcgen.sourcedir=${basedir}/src/xml/
+fesajapcgen.metainfodir=${basedir}/src/xml/metainfo
+trace.dependencies=false
+junit.enabled=true
+spring45DependencyChecker.failOnConflict=true
+spring.jmx.enabled=false

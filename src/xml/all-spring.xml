@@ -6,7 +6,7 @@
          class="org.springframework.context.support.ClassPathXmlApplicationContext">
      <constructor-arg>
        <list>
-         <value>cern/japc-app.xml</value>
+         <value>classpath:japc-app.xml</value>
        </list>
      </constructor-arg>
    </bean>
