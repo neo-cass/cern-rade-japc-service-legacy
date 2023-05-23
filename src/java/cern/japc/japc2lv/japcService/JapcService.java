@@ -4,6 +4,7 @@ import java.io.*;
 import java.util.ArrayList;
 import java.util.List;
 
+import cern.japc.core.spi.transaction.TransactionalParameterDecorator;
 import jakarta.servlet.ServletConfig;
 import jakarta.servlet.ServletContext;
 import jakarta.servlet.ServletException;
@@ -106,7 +107,7 @@ public class JapcService extends HttpServlet
         //Please check for the future if this annotation will be used or not!
         //TODO: Check why this property was enabled in the first place !!
         // This option is used for the parameter description to work. That function/code should be replaced by the CCDA API!
-        System.setProperty("japc.ccs.descriptors.enabled", "true");   
+        //System.setProperty("japc.ccs.descriptors.enabled", "true");
         // loading Log4j properties
         ServletContext servletContext = config.getServletContext();
         String webAppPath = servletContext.getRealPath("/");
