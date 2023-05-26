@@ -41,6 +41,7 @@ dependencies {
 	implementation("cern.japc:fesa-japc-core:PRO")
 	implementation("cern.japc:japc-value:PRO")
 
+
 	implementation("javax.transaction:jta:PRO")
 
 	implementation("org.springframework:spring-aop:PRO")
@@ -61,7 +62,7 @@ dependencies {
 	implementation("org.slf4j:slf4j-api:PRO")
 	implementation("org.slf4j:log4j-over-slf4j:PRO")
 
-	implementation("cern.accsoft.ccda:accsoft-ccs-ccda-client:PRO")
+	implementation("cern.accsoft.ccda:accsoft-ccs-ccda-client:1.7.0")
 	implementation("org.ow2.asm:asm-all:PRO")
 	implementation("javax.mail:mail:PRO")
 

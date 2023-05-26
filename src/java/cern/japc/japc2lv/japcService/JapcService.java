@@ -36,7 +36,6 @@ import org.springframework.jmx.support.RegistrationPolicy;
 
 
 
-
 public class JapcService extends HttpServlet 
 {
     private static final long serialVersionUID = -2507045266500777040L;
@@ -107,7 +106,8 @@ public class JapcService extends HttpServlet
         //Please check for the future if this annotation will be used or not!
         //TODO: Check why this property was enabled in the first place !!
         // This option is used for the parameter description to work. That function/code should be replaced by the CCDA API!
-        //System.setProperty("japc.ccs.descriptors.enabled", "true");
+        // System.setProperty("japc.ccs.descriptors.enabled", "true");
+
         // loading Log4j properties
         ServletContext servletContext = config.getServletContext();
         String webAppPath = servletContext.getRealPath("/");
