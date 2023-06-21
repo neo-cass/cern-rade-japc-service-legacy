@@ -76,7 +76,7 @@ dependencies {
 	implementation(files("thirdPartyLibs/mysql-connector-java-5.1.7-bin.jar"))
 	implementation(files("thirdPartyLibs/standard.jar"))
 
-	implementation("jakarta.servlet:jakarta.servlet-api:5.0.0")
+	//implementation("javax.servlet:javax.servlet-api:5.0.0")
 }
 
 
@@ -106,7 +106,7 @@ war{
 // requirement for building this project
 java {
     toolchain {
-        languageVersion = JavaLanguageVersion.of(17)
+        languageVersion = JavaLanguageVersion.of(11)
     }
     withJavadocJar()
     withSourcesJar()
