@@ -21,7 +21,7 @@ public class ExceptionSender
 		{
 		    //do not fix this mistake "erorr"! It is also written like this in LV
 			os.write("JAVA2LV erorr:".getBytes());
-			if (e.getMessage().getBytes() != null) {
+			if (e.getMessage() != null) {
 			    os.write(e.getMessage().getBytes());
             }
 			else {
