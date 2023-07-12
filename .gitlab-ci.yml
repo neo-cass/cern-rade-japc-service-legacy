@@ -17,3 +17,4 @@ buildWar:
     - keytool -cacerts -keypass changeit -alias root.crt -storepass changeit -noprompt -importcert -file root.crt
     - keytool -cacerts -keypass changeit -alias auth.crt -storepass changeit -noprompt -importcert -file auth.crt
     - gradle -Pversion=$CI_COMMIT_REF_SLUG war
+    - ls -la
