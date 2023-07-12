@@ -6,7 +6,7 @@ buildWar:
   artifacts:
     name: $WAR_NAME
     paths:
-      - webapp-build/$WAR_NAME
+      - $WAR_NAME
   before_script:
     - GRADLE_USER_HOME="$(pwd)/.gradle"
     - export GRADLE_USER_HOME
