@@ -99,9 +99,8 @@ sourceSets {
 }
 
 war{
-	getWebAppDirectory().set(file('war'))
-    from file('$buildDir/libs/$war')
-	getDestinationDirectory().set(file('webapp-build'))
+	from file('$buildDir/libs/$war')
+    getDestinationDirectory().set(file('.'))
 }
 // requirement for building this project
 java {
