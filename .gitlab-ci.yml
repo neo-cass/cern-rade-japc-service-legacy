@@ -18,3 +18,8 @@ buildWar:
     - keytool -cacerts -keypass changeit -alias root.crt -storepass changeit -noprompt -importcert -file root.crt
     - keytool -cacerts -keypass changeit -alias auth.crt -storepass changeit -noprompt -importcert -file auth.crt
     - gradle -Pversion=$CI_COMMIT_REF_SLUG war
+
+artifact_download:
+    stage: test
+    script:
+      - 'curl --location --output artifacts.zip --header "JOB-TOKEN: $CI_JOB_TOKEN" "https://gitlab.cern.ch/api/v4/projects/$CI_PROJECT_ID/jobs/artifacts/gradle-port/download?job=buildWar"'
