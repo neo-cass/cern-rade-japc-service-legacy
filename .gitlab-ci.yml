@@ -1,8 +1,8 @@
+variables:
+    WAR_NAME: "japc-$CI_COMMIT_REF_SLUG.war"
 buildWar:
   image:
     name: gradle:7-jdk11-alpine
-  variables:
-    WAR_NAME: "japc-$CI_COMMIT_REF_SLUG.war"
   artifacts:
     name: $WAR_NAME
     paths:
@@ -28,4 +28,4 @@ deploy:
   stage: deploy
   script:
     - ls -la
-    - scp -i $SSH_KEY_RADE1_PMA $WAR_NAME pma@cs-ccr-rade1.cern.ch:/mcr/labview/RADE-Java-Services/JAPC_RDA_BLM/latest
+    - scp -v -i $SSH_KEY_RADE1_PMA $WAR_NAME pma@cs-ccr-rade1.cern.ch:/mcr/labview/RADE-Java-Services/JAPC_RDA_BLM/latest
