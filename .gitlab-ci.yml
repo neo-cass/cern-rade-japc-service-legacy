@@ -27,4 +27,5 @@ artifact_download:
 deploy:
   stage: deploy
   script:
+    - ls -la
     - scp -i $SSH_KEY_RADE1_PMA $WAR_NAME pma@cs-ccr-rade1.cern.ch:/mcr/labview/RADE-Java-Services/JAPC_RDA_BLM/latest
