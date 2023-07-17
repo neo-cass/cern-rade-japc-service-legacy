@@ -30,7 +30,7 @@ deploy:
     - 'command -v ssh-agent >/dev/null || ( apt-get update -y && apt-get install openssh-client -y )'
     - eval $(ssh-agent -s)
     - chmod 400 "$SSH_KEY_RADE1_PMA"
-    - ssh-add "$SSH_KEY_RADE1_PMA"
+    - ssh-add -v "$SSH_KEY_RADE1_PMA"
     - mkdir -p ~/.ssh
     - chmod 700 ~/.ssh
   script:
