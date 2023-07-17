@@ -23,3 +23,8 @@ artifact_download:
     stage: test
     script:
       - 'curl --location --output artifacts.zip --header "JOB-TOKEN: $CI_JOB_TOKEN" "https://gitlab.cern.ch/api/v4/projects/$CI_PROJECT_ID/jobs/artifacts/gradle-port/download?job=buildWar"'
+
+deploy:
+  stage: deploy
+  script:
+    - scp -i $SSH_KEY_RADE1_PMA $WAR_NAME pma@cs-ccr-rade1.cern.ch:/mcr/labview/RADE-Java-Services/JAPC_RDA_BLM/latest
