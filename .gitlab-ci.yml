@@ -27,9 +27,11 @@ artifact_download:
 deploy:
   stage: deploy
   before_script:
+    - mkdir -p ~/.ssh
+    - chmod 700 ~/.ssh
     - cp $SSH_KEY_RADE1_PMA ~/.ssh/ssh_key
     - chmod 400 ~/.ssh/ssh_key
-    - chmod 700 ~/.ssh
+    
     # - command -v ssh-agent >/dev/null
     # - eval $(ssh-agent -s)
     # - chmod 400 "$SSH_KEY_RADE1_PMA"
