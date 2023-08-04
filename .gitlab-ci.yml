@@ -25,6 +25,8 @@ artifact_download:
       - 'curl --location --output artifacts.zip --header "JOB-TOKEN: $CI_JOB_TOKEN" "https://gitlab.cern.ch/api/v4/projects/$CI_PROJECT_ID/jobs/artifacts/gradle-port/download?job=buildWar"'
 
 deploy:
+  image:
+    name: ubuntu:22.04.2
   stage: deploy
   before_script:
     - mkdir -p ~/.ssh
