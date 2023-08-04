@@ -30,7 +30,6 @@ deploy:
   stage: deploy
   before_script:
     - 'command -v ssh-agent >/dev/null || ( apt-get update -y && apt-get install openssh-client -y )'
-    - apt-get install scp -y
     - eval $(ssh-agent -s)
     - chmod 400 "$SSH_KEY_RADE1_PMA"
     - ssh-add "$SSH_KEY_RADE1_PMA"
