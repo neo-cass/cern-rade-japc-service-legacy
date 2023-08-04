@@ -26,7 +26,7 @@ artifact_download:
 
 deploy:
   image:
-    name: ubuntu:22.04.2
+    name: ubuntu:22.04
   stage: deploy
   before_script:
     - mkdir -p ~/.ssh
