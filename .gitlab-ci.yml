@@ -40,4 +40,4 @@ deploy:
     # - chmod 700 ~/.ssh
 
   script:
-    - scp -i ~/.ssh/ssh_key $WAR_NAME pma@cs-ccr-rade1.cern.ch:/mcr/labview/RADE-Java-Services/JAPC_RDA_BLM/latest
+    - scp -v -i ~/.ssh/ssh_key $WAR_NAME pma@cs-ccr-rade1.cern.ch:/mcr/labview/RADE-Java-Services/JAPC_RDA_BLM/latest
