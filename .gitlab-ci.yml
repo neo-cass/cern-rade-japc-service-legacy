@@ -2,7 +2,7 @@ variables:
     WAR_NAME: "japc-$CI_COMMIT_REF_SLUG.war"
 buildWar:
   image:
-    name: eclipse-temurin:17-alpine
+    name: eclipse-temurin:11-alpine
   artifacts:
     name: $WAR_NAME
     paths:
