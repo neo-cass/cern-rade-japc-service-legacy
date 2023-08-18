@@ -29,14 +29,18 @@ deploy:
     name: ubuntu:22.04
   stage: deploy
   before_script:
-    - 'command -v ssh-agent >/dev/null || ( apt-get update -y && apt-get install openssh-client -y )'
-    - eval $(ssh-agent -s)
-    - echo "$SSH_PRIVATE_KEY" | tr -d '\r' > ./ssh_key
-    - ls -la
-    - chmod 400 ./ssh_key
-    - ssh-add ./ssh_key
-    - mkdir -p ~/.ssh
-    - chmod 700 ~/.ssh
+  - 'command -v ssh-agent >/dev/null || ( apt-get update -y && apt-get install openssh-client -y )'
+  - eval $(ssh-agent -s)
+  ##
+  ## Give the right permissions, otherwise ssh-add will refuse to add files
+  ## Add the SSH key stored in SSH_PRIVATE_KEY file type CI/CD variable to the agent store
+  ##
+  - mkdir -p ~/.ssh
+  - chmod 700 ~/.ssh
+  - cp $SSH_KEY_RADE1_PMA .ssh/ssh_key
+  - chmod 400 ~/.ssh/ssh_key
+  - ssh-add ~/.ssh/ssh_key
+  
 
   script:
     - scp $WAR_NAME pma@cs-ccr-rade1.cern.ch:/mcr/labview/RADE-Java-Services/JAPC_RDA_BLM/latest
