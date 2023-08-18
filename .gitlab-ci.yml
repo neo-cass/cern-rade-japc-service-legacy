@@ -2,7 +2,7 @@ variables:
     WAR_NAME: "japc-$CI_COMMIT_REF_SLUG.war"
 buildWar:
   image:
-    name: gradle:7-jdk11-alpine
+    name: eclipse-temurin:17-alpine
   artifacts:
     name: $WAR_NAME
     paths:
@@ -10,6 +10,7 @@ buildWar:
   before_script:
     - GRADLE_USER_HOME="$(pwd)/.gradle"
     - export GRADLE_USER_HOME
+    - chmod +x ./gradlew
   stage: build
   script:
     - apk update && apk add wget
@@ -17,7 +18,7 @@ buildWar:
     - wget -O auth.crt "https://ca.cern.ch/cafiles/certificates/CERN%20Certification%20Authority(1).crt"
     - keytool -cacerts -keypass changeit -alias root.crt -storepass changeit -noprompt -importcert -file root.crt
     - keytool -cacerts -keypass changeit -alias auth.crt -storepass changeit -noprompt -importcert -file auth.crt
-    - gradle -Pversion=$CI_COMMIT_REF_SLUG war
+    - ./gradlew -Pversion=$CI_COMMIT_REF_SLUG war
 
 deploy:
   image:
