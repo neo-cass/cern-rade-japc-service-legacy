@@ -19,11 +19,6 @@ buildWar:
     - keytool -cacerts -keypass changeit -alias auth.crt -storepass changeit -noprompt -importcert -file auth.crt
     - gradle -Pversion=$CI_COMMIT_REF_SLUG war
 
-artifact_download:
-    stage: test
-    script:
-      - 'curl --location --output artifacts.zip --header "JOB-TOKEN: $CI_JOB_TOKEN" "https://gitlab.cern.ch/api/v4/projects/$CI_PROJECT_ID/jobs/artifacts/gradle-port/download?job=buildWar"'
-
 deploy:
   image:
     name: ubuntu:22.04
@@ -32,7 +27,7 @@ deploy:
     - 'command -v ssh-agent >/dev/null || ( apt-get update -y && apt-get install openssh-client -y )' #wget gnupg
     #- wget -qO- https://get.docker.com/gpg | apt-key add -
     - eval $(ssh-agent -s)
-    - echo "$SSH_KEY_RADE1_PMA" | tr -d '\r' | ssh-add -
+    - echo "$SSH_KEY_RADE1_PMA" | tr -d '\r' | ssh-add - #deletes \r from the key, then adds it to ssh agent
     - mkdir -p ~/.ssh
     - touch ~/.ssh/config
     - touch ~/.ssh/known_hosts
