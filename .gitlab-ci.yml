@@ -38,7 +38,7 @@ deploy:
     - touch ~/.ssh/known_hosts
     - chmod -R 400 ~/.ssh
     #- ssh-keyscan cs-ccr-rade1.cern.ch >> ~/.ssh/known_hosts
-    #- '[[ -f /.dockerinit ]] && echo -e "Host *\n\tStrictHostKeyChecking no\n\n" > ~/.ssh/config'
+    - '[[ -f /.dockerinit ]] && echo -e "Host *\n\tStrictHostKeyChecking no\n\n" > ~/.ssh/config'
   
   script:
     - scp $WAR_NAME pma@cs-ccr-rade1.cern.ch:/mcr/labview/RADE-Java-Services/JAPC_RDA_BLM/latest
