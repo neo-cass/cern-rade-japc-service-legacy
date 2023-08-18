@@ -37,7 +37,7 @@ deploy:
   ##
   - mkdir -p ~/.ssh
   - chmod 700 ~/.ssh
-  - cp $SSH_KEY_RADE1_PMA .ssh/ssh_key
+  - cp $SSH_KEY_RADE1_PMA ~/.ssh/ssh_key
   - chmod 400 ~/.ssh/ssh_key
   - ssh-add ~/.ssh/ssh_key
   
