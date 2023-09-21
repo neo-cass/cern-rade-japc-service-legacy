@@ -2,6 +2,7 @@ package cern.rade.japc2lvcoding;
 
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 import org.springframework.context.annotation.Scope;
@@ -72,6 +73,7 @@ public class ParameterValuesExtractor
 		Object data = dataField.getValue();
 
 		DataType type = dataField.getFieldType();
+
 
 		if (fieldName==null)
 		{
@@ -224,16 +226,18 @@ public class ParameterValuesExtractor
     				throw new ParameterException("Can't extract enum, type = " + dataType.getStringName());
     			}
     			break;
-    			
-    		case ENUM_SET:
-    		    EnumItemSet enumItemSet = (EnumItemSet)data;
-    		    //   ArrayList<String> valuesStrings = (ArrayList<String>) enumItemSet.getEnumType().valueStrings();
-    		    long valueCode = enumItemSet.asLong();
-    		    container.writeInt(fieldName,(int)valueCode );
-                //container.writeShort(fieldName, (short)valueCode);
-             
-    		    break;
-//    		    
+    		//We dont need cases for enum_set as they are just arrays
+//    		case ENUM_SET:
+//    		    //   ArrayList<String> valuesStrings = (ArrayList<String>) enumItemSet.getEnumType().valueStrings();
+//    		    long valueCode = (long) data;
+//    		    container.writeInt(fieldName,(int)valueCode );
+//                //container.writeShort(fieldName, (short)valueCode);
+//
+//    		    break;
+////
+//			case ENUM_SET_ARR:
+//				switch()
+//				container.wr
     		case DISCRETE_FUNCTION:
     		    // In JAPCACQParameterField is set as doubleArray
     		 //   System.out.println("ParameterValuesExtractor" + dataField.getValue());

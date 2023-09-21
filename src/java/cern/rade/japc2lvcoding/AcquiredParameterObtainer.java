@@ -50,13 +50,15 @@ public class AcquiredParameterObtainer
 {
 
     public static final String DISCRETE_FUNCTION_ADAPTER = "{dF}";
+    public static final String ENUM_SET_ADAPTER = "{eS}";
+    public static final String ENUM_SET_ARRAY_ADAPTER = "{eSA}";
 
     /**
      * Creates Parameter Value from dataCluster
      *
      * @param dataCluster
-     * @param fieldNameList
-     * @param spvList
+     * @param mpv
+     * @param spv
      * @param useDecodedName to indicate to use the name written by user for the TypeDescriptor
      * @param url - is used only to decode Enum
      * @throws IOException
@@ -79,6 +81,14 @@ public class AcquiredParameterObtainer
         if (fieldName.contains(DISCRETE_FUNCTION_ADAPTER)) { 
             dataType = DataType.DISCRETE_FUNCTION;
             fieldName = fieldName.substring(4);
+        }
+        else if (fieldName.contains(ENUM_SET_ADAPTER)) {
+            dataType = DataType.ENUM_SET;
+            fieldName = fieldName.substring(4);
+        }
+        else if (fieldName.contains(ENUM_SET_ARRAY_ADAPTER)) {
+            dataType = DataType.ENUM_SET_ARR;
+            fieldName = fieldName.substring(5);
         }
         byte[] data = dataCluster.getData();
         DataType lv_datatype = DataType.INT;
@@ -615,6 +625,13 @@ public class AcquiredParameterObtainer
                 mpv.setEnumItem(fieldName, enumItem);
 
               break;
+            }
+            //TODO: implement
+            case ENUM_SET: {
+
+            }
+            case ENUM_SET_ARR:{
+
             }
             case NULL:
             {

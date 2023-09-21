@@ -166,8 +166,6 @@ public class JapcService extends HttpServlet
 
                 //Decoding information from LabVIEW
                 DataContainer dataInput = DataContainerDecoder.decodeAsArray(dis);
-                
-               
                 //Method name contains the operation to execute
                 String methodNameStr = dataInput.getString(Japc2LvMethod.METHOD_NAME.getMethodName());
                 

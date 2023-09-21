@@ -3,6 +3,7 @@ plugins {
     id 'war'
     id ('cern.devops.cbng.dependency') version "4.0.52"
 }
+
 repositories {
     mavenLocal()
     // our package index to resolve dependencies
@@ -12,7 +13,6 @@ repositories {
 }
  
 dependencies {
-
 	implementation("cern.japc:japc-svc-ccs:PRO")
 	implementation("cern.accsoft.commons:accsoft-commons-cache:PRO")
 
