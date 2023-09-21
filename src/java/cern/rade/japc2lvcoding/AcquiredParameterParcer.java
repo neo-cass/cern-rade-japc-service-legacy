@@ -109,7 +109,6 @@ public class AcquiredParameterParcer
 		JAPCAcqParameterField fieldData = new JAPCAcqParameterField();
 		fieldData.setFieldName(fieldName);
 		ValueType vt = simpleParameterValue.getValueType();
-		
 		if (vt.equals(ValueType.UNDEFINED)) 
 		{
 			fieldData.setValue(simpleParameterValue.getString());
@@ -139,28 +138,28 @@ public class AcquiredParameterParcer
 		    
 		    EnumTypeBitSize enumBitSize = simpleParameterValue.getEnumItem().getEnumType().getBitSize();
 		    EnumItem eis = simpleParameterValue.getEnumItem();
-		    
+
 		    //fieldData.setFieldType(DataType.INT);
 		    
 		    switch (enumBitSize) {
             case BYTE:
-                fieldData.setValue(new Byte((byte) eis.getCode()));
+                fieldData.setValue((byte) eis.getCode());
                 fieldData.setFieldType(DataType.BYTE);
                 break;
             case SHORT:
-                fieldData.setValue(new Short((short) eis.getCode()));
+                fieldData.setValue((short) eis.getCode());
                 fieldData.setFieldType(DataType.SHORT);
                 break;
             case INT:
-                fieldData.setValue(new Integer((int) eis.getCode()));
+                fieldData.setValue((int) eis.getCode());
                 fieldData.setFieldType(DataType.INT);
                 break;
             case LONG:
-                fieldData.setValue(new Long( eis.getCode()));
+                fieldData.setValue(eis.getCode());
                 fieldData.setFieldType(DataType.LONG);
                 break;
             case STRING:
-                fieldData.setValue(eis.getString());
+                fieldData.setValue(eis.getSymbol());
                 fieldData.setFieldType(DataType.STRING);
                 break;
             default:
@@ -168,40 +167,61 @@ public class AcquiredParameterParcer
             }
 			
 		}
+		else if(vt.equals(ValueType.ENUM_SET_ARRAY)){
+			EnumItemSet[] enumItems = simpleParameterValue.getEnumItemSets();
+			switch(enumItems[0].getEnumType().getBitSize()){
+					case BYTE:
+						setByteArray(fieldData, enumItems);
+						break;
+					case SHORT:
+						setShortArray(fieldData, enumItems);
+						break;
+					case INT:
+						setIntArray(fieldData, enumItems);
+						break;
+					case LONG:
+						setLongArray(fieldData, enumItems);
+						break;
+					case STRING:
+						setStringArray(fieldData, enumItems);
+						break;
+			}
+			fieldData.setFieldName("{eSA}" + fieldData.getFieldName());
+		}
 	    else if(vt.equals(ValueType.ENUM_SET))
 	    {
-	       
-            EnumItemSet eis = simpleParameterValue.getEnumItemSet();
-            EnumTypeBitSize enumBitSize = eis.getEnumType().getBitSize();
+			EnumItemSet eis = simpleParameterValue.getEnumItemSet();
+			EnumTypeBitSize enumBitSize = eis.getEnumType().getBitSize();
 
 
+			switch (enumBitSize) {
+				case BYTE:
+					fieldData.setValue((byte) eis.asLong());
+					fieldData.setFieldType(DataType.BYTE);
+					break;
+				case SHORT:
+					fieldData.setValue((short) eis.asLong());
+					fieldData.setFieldType(DataType.SHORT);
+					break;
+				case INT:
+					fieldData.setValue((int) eis.asLong());
+					fieldData.setFieldType(DataType.INT);
+					break;
+				case LONG:
+					fieldData.setValue(eis.asLong());
+					fieldData.setFieldType(DataType.LONG);
+					break;
+				case STRING:
+					fieldData.setValue(Long.toString(eis.asLong()));
+					fieldData.setFieldType(DataType.STRING);
+					break;
+				default:
+					fieldData.setValue(simpleParameterValue.getEnumItemSet());
+					fieldData.setFieldType(DataType.ENUM_SET);
+					break;
+			}
+			fieldData.setFieldName("{eS}" + fieldData.getFieldName());
 
-            switch (enumBitSize) {
-            case BYTE:
-                fieldData.setValue(new Byte((byte) eis.asLong()));
-                fieldData.setFieldType(DataType.BYTE);
-                break;
-            case SHORT:
-                fieldData.setValue(new Short((short) eis.asLong()));
-                fieldData.setFieldType(DataType.SHORT);
-                break;
-            case INT:
-                fieldData.setValue(new Integer((int) eis.asLong()));
-                fieldData.setFieldType(DataType.INT);
-                break;
-            case LONG:
-                fieldData.setValue(new Long( eis.asLong()));
-                fieldData.setFieldType(DataType.LONG);
-                break;
-            case STRING:
-                fieldData.setValue(new Long(eis.asLong()).toString());
-                fieldData.setFieldType(DataType.STRING);
-                break;
-            default:
-                fieldData.setValue(simpleParameterValue.getEnumItemSet());
-                fieldData.setFieldType(DataType.ENUM_SET);
-                break;
-            }
 
 
 	    }
@@ -523,5 +543,50 @@ public class AcquiredParameterParcer
 		}
 
 		return dataInfo;
+	}
+
+	private void setByteArray(JAPCAcqParameterField fieldData, EnumItemSet[] enumItemSets){
+		byte[] arr = new byte[enumItemSets.length];
+		for(int i = 0; i< enumItemSets.length; i++){
+			arr[i] = (byte) enumItemSets[i].asLong();
+		}
+		fieldData.setValue(arr);
+		fieldData.setFieldType(DataType.BYTE_ARR);
+	}
+
+	private void setShortArray(JAPCAcqParameterField fieldData, EnumItemSet[] enumItemSets){
+		short[] arr = new short[enumItemSets.length];
+		for(int i = 0; i< enumItemSets.length; i++){
+			arr[i] = (short) enumItemSets[i].asLong();
+		}
+		fieldData.setValue(arr);
+		fieldData.setFieldType(DataType.SHORT_ARR);
+	}
+
+	private void setIntArray(JAPCAcqParameterField fieldData, EnumItemSet[] enumItemSets){
+		int[] arr = new int[enumItemSets.length];
+		for(int i = 0; i< enumItemSets.length; i++){
+			arr[i] = (int) enumItemSets[i].asLong();
+		}
+		fieldData.setValue(arr);
+		fieldData.setFieldType(DataType.INT_ARR);
+	}
+
+	private void setLongArray(JAPCAcqParameterField fieldData, EnumItemSet[] enumItemSets){
+		long[] arr = new long[enumItemSets.length];
+		for(int i = 0; i< enumItemSets.length; i++){
+			arr[i] = (long) enumItemSets[i].asLong();
+		}
+		fieldData.setValue(arr);
+		fieldData.setFieldType(DataType.LONG_ARR);
+	}
+
+	private void setStringArray(JAPCAcqParameterField fieldData, EnumItemSet[] enumItemSets){
+		String[] arr = new String[enumItemSets.length];
+		for(int i = 0; i< enumItemSets.length; i++){
+			arr[i] = String.valueOf(enumItemSets[i].asLong());
+		}
+		fieldData.setValue(arr);
+		fieldData.setFieldType(DataType.STRING_ARR);
 	}
 }

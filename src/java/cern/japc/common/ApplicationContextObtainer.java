@@ -25,7 +25,7 @@ public class ApplicationContextObtainer {
     private ApplicationContextObtainer() 
     { 
         System.out.println("########## Calling App Context ###########");
-        ctx = new ClassPathXmlApplicationContext("cern/japc-app.xml");
+        ctx = new ClassPathXmlApplicationContext("classpath:japc-app.xml");
     } 
   
     // static method to create instance of Singleton class 

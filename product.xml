@@ -44,7 +44,7 @@
 			<dep product="spring-webmvc" groupId="org.springframework" version="PRO" />
 			<dep product="commons-logging" groupId="commons-logging" version="PRO" />
 			<!--  <dep product="ojdbc6" groupId="oracle" version="PRO" /> -->
-			<dep product="orai18n" groupId="com.oracle" version="PRO" />
+			<dep product="orai18n" groupId="com.oracle" version="19.1.0" />
 			<dep product="logkit" groupId="logkit" version="1.2" />
 			<dep product="log4j" groupId="log4j" version="PRO" />
 			<dep product="junit" groupId="junit" version="PRO" />

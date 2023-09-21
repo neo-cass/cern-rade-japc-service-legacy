@@ -45,6 +45,7 @@ public enum DataType
 	U32("u32"),
 	ENUM("enum"),
 	ENUM_SET("enumSet"),
+	ENUM_SET_ARR("enumSet[]"),
 	DISCRETE_FUNCTION("discreteFunction"),
 	DISCRETE_FUNCTION_LIST("discreteFunction[]"),
 	NULL("null"),

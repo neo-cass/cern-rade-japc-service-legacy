@@ -1,0 +1,40 @@
+variables:
+    WAR_NAME: "japc-$CI_COMMIT_REF_SLUG.war"
+buildWar:
+  image:
+    name: eclipse-temurin:11-alpine
+  artifacts:
+    name: $WAR_NAME
+    paths:
+      - $WAR_NAME
+  before_script:
+    - GRADLE_USER_HOME="$(pwd)/.gradle"
+    - export GRADLE_USER_HOME
+    - chmod +x ./gradlew
+  stage: build
+  script:
+    - apk update && apk add wget
+    - wget -O root.crt "https://ca.cern.ch/cafiles/certificates/CERN%20Certification%20Authority.crt"
+    - wget -O auth.crt "https://ca.cern.ch/cafiles/certificates/CERN%20Certification%20Authority(1).crt"
+    - keytool -cacerts -keypass changeit -alias root.crt -storepass changeit -noprompt -importcert -file root.crt
+    - keytool -cacerts -keypass changeit -alias auth.crt -storepass changeit -noprompt -importcert -file auth.crt
+    - ./gradlew -Pversion=$CI_COMMIT_REF_SLUG war
+
+deploy:
+  image:
+    name: ubuntu:22.04
+  stage: deploy
+  before_script:
+    - 'command -v ssh-agent >/dev/null || ( apt-get update -y && apt-get install openssh-client -y )' #wget gnupg
+    #- wget -qO- https://get.docker.com/gpg | apt-key add -
+    - eval $(ssh-agent -s)
+    - echo "$SSH_KEY_RADE1_PMA" | tr -d '\r' | ssh-add - #deletes \r from the key, then adds it to ssh agent
+    - mkdir -p ~/.ssh
+    - touch ~/.ssh/config
+    - touch ~/.ssh/known_hosts
+    - chmod -R 400 ~/.ssh
+    - ssh-keyscan cs-ccr-rade1.cern.ch >> ~/.ssh/known_hosts
+    #- '[[ -f /.dockerinit ]] && echo -e "Host *\n\tStrictHostKeyChecking no\n\n" > ~/.ssh/config'
+  
+  script:
+    - scp $WAR_NAME pma@cs-ccr-rade1.cern.ch:/mcr/labview/RADE-Java-Services/JAPC_RDA_BLM/latest

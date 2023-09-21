@@ -4,6 +4,7 @@ import java.io.*;
 import java.util.ArrayList;
 import java.util.List;
 
+import cern.japc.core.spi.transaction.TransactionalParameterDecorator;
 import javax.servlet.ServletConfig;
 import javax.servlet.ServletContext;
 import javax.servlet.ServletException;
@@ -31,7 +32,6 @@ import org.springframework.context.ApplicationContext;
 //import org.springframework.context.support.ClassPathXmlApplicationContext;
 import org.springframework.jmx.export.UnableToRegisterMBeanException;
 import org.springframework.jmx.support.RegistrationPolicy;
-
 
 
 
@@ -106,7 +106,8 @@ public class JapcService extends HttpServlet
         //Please check for the future if this annotation will be used or not!
         //TODO: Check why this property was enabled in the first place !!
         // This option is used for the parameter description to work. That function/code should be replaced by the CCDA API!
-        System.setProperty("japc.ccs.descriptors.enabled", "true");   
+        System.setProperty("japc.ccs.descriptors.enabled", "true");
+
         // loading Log4j properties
         ServletContext servletContext = config.getServletContext();
         String webAppPath = servletContext.getRealPath("/");
@@ -165,8 +166,6 @@ public class JapcService extends HttpServlet
 
                 //Decoding information from LabVIEW
                 DataContainer dataInput = DataContainerDecoder.decodeAsArray(dis);
-                
-               
                 //Method name contains the operation to execute
                 String methodNameStr = dataInput.getString(Japc2LvMethod.METHOD_NAME.getMethodName());
                 

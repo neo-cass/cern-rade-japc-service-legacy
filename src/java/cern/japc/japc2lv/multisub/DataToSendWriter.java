@@ -65,12 +65,14 @@ public class DataToSendWriter
             throws IOException, ParameterException
     {
         ArrayList<JAPCAcqParameterField> fieldsData = acqParameterParcer.getFieldsData(apv);
+
         try
         {
             JAPCMainInfo mainInfo = acqParameterParcer.getMainInfo(apv, subscriber.isOldVersion());
 
             if (subscriber.isOldVersion())
             {
+
                 DataContainer parameterValues = parameterValuesExtractor.getAllParameterValuesOldVersion(fieldsData);
                 outputData.writeCluster(Japc2LvMethod.DATA.getMethodName(), parameterValues);
             } 
@@ -84,14 +86,19 @@ public class DataToSendWriter
             {
                 DataCluster data = subscriber.getDataTypeSingle();
                 DataType fieldType = data.getType();
+
                 String fieldName = data.getTypeDescriptor().getFieldNameDecoded();
                 parameterValuesExtractor.writeParameterValue(fieldsData, fieldName, fieldType, outputData);
             } 
             else
             {
+
                 DataContainer parameterValues = parameterValuesExtractor.getAllParameterValues(fieldsData);
+
                 parameterValues.setName(subscriber.getUrl());
+
                 outputData.writeCluster(Japc2LvMethod.DATA.getMethodName(), parameterValues);
+
             }
             parameterValuesExtractor.writeDataInfo(subscriber.getDataInfo(), mainInfo, outputData);
         } 
