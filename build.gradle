@@ -99,8 +99,9 @@ sourceSets {
 }
 
 war{
+	webAppDirName = "$projectDir/war"
 	from file('$buildDir/libs/$war')
-    getDestinationDirectory().set(file('.'))
+	getDestinationDirectory().set(file('.'))
 }
 // requirement for building this project
 java {
