@@ -1,6 +1,7 @@
 package cern.japc.japc2lv.multisub;
 
 import java.io.IOException;
+import java.net.InetSocketAddress;
 import java.net.ServerSocket;
 import java.net.Socket;
 import java.net.SocketTimeoutException;
@@ -27,8 +28,10 @@ public class Notifier implements Runnable
 		this.subscribers = subscribers;
 		try 
 		{
-			serverSocket = new ServerSocket(0);
-            serverSocket.setSoTimeout(SERVER_SOCKET_TIMEOUT);
+			this.serverSocket = new ServerSocket();
+			serverSocket.setReuseAddress(true);
+			serverSocket.setSoTimeout(SERVER_SOCKET_TIMEOUT);
+			serverSocket.bind(new InetSocketAddress(0));
 			this.port = serverSocket.getLocalPort();
 		} 
 		catch (IOException e) 

@@ -2,6 +2,7 @@ package cern.japc.japc2lv.multisub;
 
 
 import java.io.IOException;
+import java.net.InetSocketAddress;
 import java.net.ServerSocket;
 import java.net.Socket;
 import java.net.SocketTimeoutException;
@@ -34,8 +35,10 @@ public class Sender implements Runnable
 	{
 		try 
 		{
-			this.serverSocket = new ServerSocket(0);
+			this.serverSocket = new ServerSocket();
+			serverSocket.setReuseAddress(true);
 			serverSocket.setSoTimeout(SERVER_SOCKET_TIMEOUT);
+			serverSocket.bind(new InetSocketAddress(0));
 			this.port = serverSocket.getLocalPort();
 			System.out.print("SENDER CREATED ON PORT : ");
 			System.out.println(this.port);
