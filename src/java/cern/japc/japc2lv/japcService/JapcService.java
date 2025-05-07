@@ -107,6 +107,7 @@ public class JapcService extends HttpServlet
         //TODO: Check why this property was enabled in the first place !!
         // This option is used for the parameter description to work. That function/code should be replaced by the CCDA API!
         System.setProperty("japc.ccs.descriptors.enabled", "true");
+        System.setProperty("default.wildcard.subscription.on", "true");
 
         // loading Log4j properties
         ServletContext servletContext = config.getServletContext();

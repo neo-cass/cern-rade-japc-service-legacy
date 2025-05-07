@@ -24,6 +24,7 @@ dependencies {
 	implementation("cern.accsoft.commons:accsoft-commons-value:PRO")
 
 	implementation("cern.accsoft.timing:accsoft-timing-tgmserver:PRO")
+	implementation("cern.japc:japc-svc-timing:PRO")
 	implementation("cern.accsoft.timing:accsoft-timing-cbcmgserver:PRO")
 
 	implementation("commons-beanutils:commons-beanutils:PRO")
