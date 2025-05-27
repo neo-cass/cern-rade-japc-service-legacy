@@ -186,7 +186,9 @@ public class AcquiredParameterParcer
 						setStringArray(fieldData, enumItems);
 						break;
 			}
-			fieldData.setFieldName("{eSA}" + fieldData.getFieldName());
+//			fieldData.setFieldName("{eSA}" + fieldData.getFieldName());
+			fieldData.setFieldName(fieldData.getFieldName());
+
 		}
 	    else if(vt.equals(ValueType.ENUM_SET))
 	    {
@@ -220,7 +222,8 @@ public class AcquiredParameterParcer
 					fieldData.setFieldType(DataType.ENUM_SET);
 					break;
 			}
-			fieldData.setFieldName("{eS}" + fieldData.getFieldName());
+//			fieldData.setFieldName("{eS}" + fieldData.getFieldName());
+			fieldData.setFieldName(fieldData.getFieldName());
 
 
 
