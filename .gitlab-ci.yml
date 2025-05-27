@@ -13,7 +13,8 @@ buildWar:
     - chmod +x ./gradlew
   stage: build
   script:
-    - apk update && apk add wget
+    - apk update
+    - apk add wget
     - wget -O root.crt "https://ca.cern.ch/cafiles/certificates/CERN%20Certification%20Authority.crt"
     - wget -O auth.crt "https://ca.cern.ch/cafiles/certificates/CERN%20Certification%20Authority(1).crt"
     - keytool -cacerts -keypass changeit -alias root.crt -storepass changeit -noprompt -importcert -file root.crt
