@@ -1,6 +1,8 @@
 variables:
     WAR_NAME: "japc-$CI_COMMIT_REF_SLUG.war"
 buildWar:
+  tags:
+    - k8s-default
   image:
     name: eclipse-temurin:11-alpine
   artifacts:
@@ -25,7 +27,8 @@ deploy:
   image:
     name: ubuntu:22.04
   stage: deploy
-  environment: bash
+  tags:
+    - k8s-default
   before_script:
     - 'command -v ssh-agent >/dev/null || ( apt-get update -y && apt-get install openssh-client -y )' #wget gnupg
     #- wget -qO- https://get.docker.com/gpg | apt-key add -
