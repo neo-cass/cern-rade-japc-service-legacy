@@ -7,10 +7,10 @@ import java.util.Set;
 import cern.japc.value.ValueDescriptor;
 import cern.japc.value.EnumItem;
 import cern.japc.value.EnumType;
+import cern.japc.value.SimpleDescriptor;
 import cern.japc.core.Parameter;
 import cern.japc.core.ParameterException;
 import cern.japc.core.factory.ParameterFactory;
-import cern.japc.core.spi.value.EnumValueDescriptor;
 
 /**
  * Obtains data from Enum
@@ -29,7 +29,7 @@ public class EnumObtainer
 			throws ParameterException
 	{
 		Parameter p = ParameterFactory.newInstance().newParameter(url);
-		EnumValueDescriptor enumValueDescriptor = (EnumValueDescriptor) p.getValueDescriptor();
+		SimpleDescriptor enumValueDescriptor = (SimpleDescriptor) p.getValueDescriptor();
 		EnumType enumType = enumValueDescriptor.getEnumType();
 		return enumType.valueOf(enumItemValue);
 	}
@@ -47,9 +47,9 @@ public class EnumObtainer
 		ValueDescriptor valueDescr = p.getValueDescriptor();
 		// inject
 		ArrayList<String> enumItems = new ArrayList<String>();
-		if (valueDescr instanceof EnumValueDescriptor)
+		if (valueDescr instanceof SimpleDescriptor && ((SimpleDescriptor) valueDescr).getEnumType() != null)
 		{
-			EnumValueDescriptor evd = (EnumValueDescriptor) valueDescr;
+			SimpleDescriptor evd = (SimpleDescriptor) valueDescr;
 			for (int i = 0; i < evd.getEnumType().values().size(); i++) 
 			{
 				Set<EnumItem> items = evd.getEnumType().values();

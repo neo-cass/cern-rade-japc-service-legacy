@@ -4,7 +4,7 @@ buildWar:
   tags:
     - k8s-default
   image:
-    name: eclipse-temurin:11-alpine
+    name: eclipse-temurin:21-alpine
   artifacts:
     name: $WAR_NAME
     paths:

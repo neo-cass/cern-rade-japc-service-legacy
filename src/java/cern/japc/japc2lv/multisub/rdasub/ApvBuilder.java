@@ -33,10 +33,9 @@ public class ApvBuilder<T> {
 		sps[0] = spv;
 		ParameterValue pv = MapParameterValueFactory.newMapParameterValue(fieldNames,
 				sps);
-		AcquiredParameterValueImpl apv = new AcquiredParameterValueImpl(url, pv);
 		Selector sl = SelectorFactory.newSelector(selector); 
 		ValueHeader vh = new ValueHeaderImpl(acqStamp, cycleStamp, sl);
-		apv.setHeader(vh);
+		AcquiredParameterValueImpl apv = new AcquiredParameterValueImpl(url, vh, pv);
 		return apv;
 	}
 }

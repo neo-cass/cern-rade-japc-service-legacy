@@ -1,11 +1,5 @@
 package cern.tgm;
 
-import cern.accsoft.timing.tgm.Tgm;
-import cern.accsoft.timing.tgm.TgmException;
-import cern.accsoft.timing.tgm.TgmIOErrorException;
-import cern.accsoft.timing.tgm.TgmLine;
-import cern.accsoft.timing.tgm.TgmNoLongerValidException;
-import cern.accsoft.timing.tgm.TgmNotFoundException;
 
 public class TgmLineObj {
 	private String tgmGroupName;
@@ -42,20 +36,8 @@ public class TgmLineObj {
 
 	public void setTgmLineDescription(String tgmGroupName,
 			String tgmMachineName, String tgmLineName) {
-		try {
-			TgmLine tgmLine = Tgm.getTgm().getMachine(tgmMachineName).getGroup(
-					tgmGroupName).getDescriptor().getLine(tgmLineName);
-			this.tgmLineDescription = tgmLine.getComment();
-
-		} catch (TgmNoLongerValidException e) {
-			e.printStackTrace();
-		} catch (TgmIOErrorException e) {
-			e.printStackTrace();
-		} catch (TgmNotFoundException e) {
-			e.printStackTrace();
-		} catch (TgmException e) {
-			e.printStackTrace();
-		}
+		// the timing-client does not provide the comment of the lines
+		this.tgmLineDescription = TgmUtil.getTgmLineComment(tgmMachineName, tgmGroupName, tgmLineName);
 	}
 
 	public void setTgmLineDescription(String tgmLineDescription) {

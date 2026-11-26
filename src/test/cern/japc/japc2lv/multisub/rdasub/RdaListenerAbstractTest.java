@@ -2,14 +2,16 @@ package cern.japc.japc2lv.multisub.rdasub;
 
 import java.util.concurrent.ConcurrentLinkedQueue;
 
-import junit.framework.Assert;
+import org.junit.jupiter.api.Assertions;
 
-import org.junit.After;
-import org.junit.Before;
-import org.junit.Test;
-import org.junit.runner.RunWith;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.mockito.Mock;
-import org.mockito.runners.MockitoJUnitRunner;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.junit.jupiter.MockitoExtension;
+import org.mockito.junit.jupiter.MockitoSettings;
+import org.mockito.quality.Strictness;
 
 import cern.japc.core.AcquiredParameterValue;
 import cern.japc.core.ParameterException;
@@ -21,7 +23,9 @@ import cern.japc.japc2lv.multisub.SubscriptionPrototype;
 import cern.rade.datacoding.DataCluster;
 import cern.rade.datacoding.DataContainer;
 
-@RunWith(MockitoJUnitRunner.class)
+@ExtendWith(MockitoExtension.class)
+
+@MockitoSettings(strictness = Strictness.LENIENT)
 public class RdaListenerAbstractTest {
 	protected String selector = "rda abstract selector";
 	protected Mode mode = Mode.UNKNOWN;
@@ -45,13 +49,13 @@ public class RdaListenerAbstractTest {
 	
 	private RdaListenerAbstract listener;
 	
-	@Before
+	@BeforeEach
 	public void setUp() throws Exception {
 		subscription = makeSubscription();
 		listener = getRdaListener(subscription);
 	}
 
-	@After
+	@AfterEach
 	public void tearDown() throws Exception {
 		subscription = null;
 		listener = null;
@@ -95,25 +99,25 @@ public class RdaListenerAbstractTest {
 	@Test
 	public void getPropertiesTest() {
 		String actualAppName = listener.getAppName();
-		Assert.assertEquals(applicationName, actualAppName);
+		Assertions.assertEquals(applicationName, actualAppName);
 		String actualUserName = listener.getUserName();
-		Assert.assertEquals(userName, actualUserName);
+		Assertions.assertEquals(userName, actualUserName);
 		String actualUrl = listener.getUrl();
-		Assert.assertEquals(url, actualUrl);
+		Assertions.assertEquals(url, actualUrl);
 		String actualSelector = listener.getSelector();
-		Assert.assertEquals(selector, actualSelector);
+		Assertions.assertEquals(selector, actualSelector);
 		Mode actualMode = listener.getMode();
-		Assert.assertEquals(mode, actualMode);
+		Assertions.assertEquals(mode, actualMode);
 		listener.setSubscriptionHandle(shMocked);
 		SubscriptionHandle actualSH = listener.getSubscriptionHandle();
-		Assert.assertEquals(shMocked, actualSH);
+		Assertions.assertEquals(shMocked, actualSH);
 	}
 	
 	@Test
 	public void exceptionOccuredTest(){
 		String str1 = "string one";
 		String str2 = "string two";
-		ParameterException ex = new ParameterException("Test exception!!! for RdaListenerAbstractTest");
+		ParameterException ex = new ParameterException("test", "Test exception!!! for RdaListenerAbstractTest");
 		listener.exceptionOccured(str1, str2, ex);
 	}
 

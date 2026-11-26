@@ -1,13 +1,13 @@
 package cern.japc.japc2lv.apvobtainer;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.concurrent.ConcurrentLinkedQueue;
 
 import javax.security.auth.login.LoginException;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 import cern.japc.core.AcquiredParameterValue;
 import cern.japc.core.ParameterException;

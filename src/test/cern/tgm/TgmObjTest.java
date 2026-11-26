@@ -4,10 +4,9 @@ import java.io.ByteArrayOutputStream;
 import java.io.DataOutputStream;
 import java.io.IOException;
 
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
-import cern.japc.ext.tgm.TgmUtil;
 import cern.rade.datacoding.ContainerType;
 import cern.rade.datacoding.DataContainer;
 import cern.rade.datacoding.encoderdecoder.DataContainerEncoder;
@@ -15,7 +14,7 @@ import cern.rade.datacoding.encoderdecoder.DataContainerEncoder;
 public class TgmObjTest
 {
 
-	@Before
+	@BeforeEach
 	public void setUp() throws Exception
 	{
 	}

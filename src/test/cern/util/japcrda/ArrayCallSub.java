@@ -22,7 +22,7 @@ public class ArrayCallSub implements ParameterValueListener
 	{
 		ParameterFactory fact = ParameterFactory.newInstance();
 		//create an ArrayCallerId
-		String arCallId = ParameterArrayCallerManager.get().generateArrayCallerId();
+		String arCallId = ParameterArrayCallerManager.generateArrayCallerId();
 		//create special parameter characteristics containing the ArrayCallerId
 		Map<String, Object> addInfo = new HashMap<String, Object>();
 		addInfo.put(ParameterCharacteristics.PARAMETER_CHARACTERISTIC_ARRAY_CALL_ID, arCallId);

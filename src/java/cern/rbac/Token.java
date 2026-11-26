@@ -95,8 +95,8 @@ public class Token
 						 * "[ID] " + id + "\n" + "[SERIAL ID] " +
 						 * rbaToken.getSerialId() + "\n" +
 						 */
-			"[AUTH TIME] " + rbaToken.getAuthTime().getTime() + "\n"
-					+ "[END TIME] " + rbaToken.getEndTime().getTime() + "\n"
+			"[AUTH TIME] " + rbaToken.getAuthenticationTime().toEpochMilli() + "\n"
+					+ "[END TIME] " + rbaToken.getExpirationTime().toEpochMilli() + "\n"
 					+ "[APP NAME] " + wrapper.getAppName() + "\n" + "[IS APP CRITICAL] "
 					+ wrapper.getIsAppCritical() + "\n" + "[TIMEOUT] "
 					+ wrapper.getTimeout() + "\n" + "[LOCATION NAME] "
@@ -134,7 +134,7 @@ public class Token
 			String[] rolesStrArr = new String[roles.length];
 			for (int i = 0; i < rolesStrArr.length; i++)
 			{
-				rolesStrArr[i] = roles[i].getName();
+				rolesStrArr[i] = roles[i].name();
 			}
 			return rolesStrArr;
 		}	
@@ -150,7 +150,7 @@ public class Token
 		{
 			if (rbaToken.getUser() != null)
 			{
-				String[] roleArr = roleArrToStringArr(rbaToken.getUser().getRoles());
+				String[] roleArr = roleArrToStringArr(rbaToken.getUser().roles());
 				for (int i = 0; i < roleArr.length; i++)
 				{
 					if (i < roleArr.length - 1)
@@ -175,9 +175,9 @@ public class Token
 		{
 			if (rbaToken.getExtra() != null)
 			{
-				setTokenType(String.valueOf(rbaToken.getExtra().getTokenType()));
+				setTokenType(String.valueOf(rbaToken.getExtra().tokenType()));
 
-				String[] rolesHintArr = roleArrToStringArr(rbaToken.getExtra().getRolesHint());
+				String[] rolesHintArr = roleArrToStringArr(rbaToken.getExtra().rolesHint());
 				for (int i = 0; i < rolesHintArr.length; i++) 
 				{
 					if (i < rolesHintArr.length - 1)
@@ -203,8 +203,8 @@ public class Token
 			if (rbaToken.getApplication() != null) 
 			{
 				setAppName(rbaToken.getApplication().getName());
-				setIsAppCritical(String.valueOf(rbaToken.getApplication().isCritical()));
-				setTimeout(String.valueOf(rbaToken.getApplication().getTimeout()));
+				setIsAppCritical(String.valueOf(rbaToken.getApplication().critical()));
+				setTimeout(String.valueOf(rbaToken.getApplication().timeout()));
 			} 
 			else
 			{
@@ -219,8 +219,8 @@ public class Token
 			if (rbaToken.getLocation() != null) 
 			{
 				setLocationName(rbaToken.getLocation().getName());
-				setLocationAdress(locationAdress = rbaToken.getLocation().getAddress().getHostName());
-				setIsAuthRequired(String.valueOf(rbaToken.getLocation().isAuthRequired()));
+				setLocationAdress(locationAdress = rbaToken.getLocation().address().getHostName());
+				setIsAuthRequired(String.valueOf(rbaToken.getLocation().authRequired()));
 			} 
 			else
 			{

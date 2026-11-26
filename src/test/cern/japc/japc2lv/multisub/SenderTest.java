@@ -11,14 +11,16 @@ import java.net.SocketAddress;
 import java.net.UnknownHostException;
 import java.util.concurrent.ConcurrentLinkedQueue;
 
-import org.junit.Before;
-import org.junit.BeforeClass;
-import org.junit.Test;
-import org.junit.runner.RunWith;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
-import org.mockito.runners.MockitoJUnitRunner;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.junit.jupiter.MockitoExtension;
+import org.mockito.junit.jupiter.MockitoSettings;
+import org.mockito.quality.Strictness;
 
 import cern.japc.core.AcquiredParameterValue;
 import cern.japc.japc2lv.multisub.DataToSendWriter;
@@ -27,7 +29,9 @@ import cern.rade.japc2lvcoding.AcquiredParameterParcer;
 import cern.rade.japc2lvcoding.ParameterValuesExtractor;
 import static org.mockito.Mockito.doReturn;
 
-@RunWith(MockitoJUnitRunner.class)
+@ExtendWith(MockitoExtension.class)
+
+@MockitoSettings(strictness = Strictness.LENIENT)
 public class SenderTest
 {
     //for injecting the dependencies
@@ -41,13 +45,13 @@ public class SenderTest
 	private Sender sender = new Sender(subs, dataToSendWriter);
 	@Mock private Subscription subscriberAbstract;
 
-	@BeforeClass
+	@BeforeAll
 	public static void setUpBeforeClass() throws Exception 
 	{
-		MockitoAnnotations.initMocks(Sender.class);
+		MockitoAnnotations.openMocks(Sender.class);
 	}
 
-	@Before
+	@BeforeEach
 	public void setUp() throws Exception
 	{
 		ConcurrentLinkedQueue<AcquiredParameterValue> apvs = new ConcurrentLinkedQueue<AcquiredParameterValue>();

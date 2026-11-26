@@ -7,10 +7,14 @@ import cern.japc.core.ParameterException;
 import cern.rade.datacoding.encoderdecoder.TypeDescriptorDecoder;
 import cern.rade.datacoding.encoderdecoder.TypeDescriptorEncoder;
 
-import junit.framework.TestCase;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
-public class TypeDescriptorCodingTest extends TestCase
+import static org.junit.jupiter.api.Assertions.*;
+
+public class TypeDescriptorCodingTest
 {
+	@Test
 	public void testTypeDescriptorCoding() 
 	        throws IOException, ParameterException
 	{

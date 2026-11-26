@@ -381,7 +381,7 @@ public class Java2LvCaller
             }
             else 
             {
-                throw new ParameterException("\"Data type\" is not correct. Please, define correct \"Data type\". "
+                throw new ParameterException(url, "\"Data type\" is not correct. Please, define correct \"Data type\". "
                         + "Cluster in clusters, clusters in arrays and variant in cluster are not allowed");
             }
         }
@@ -400,7 +400,7 @@ public class Java2LvCaller
             throws ParameterException {
         if ((url.contains("#")) && acqParamFields.size() > 1)
         {
-            throw new ParameterException("Can't extract a field for the device."
+            throw new ParameterException(url, "Can't extract a field for the device."
                     + " Please, remove the field from URL and define it in Data Type");
         }
     }
@@ -456,7 +456,7 @@ public class Java2LvCaller
             break;
         }
         default:
-            throw new ParameterException("Unknown method name for JAPC Get operation, method = " + methodStr);
+            throw new ParameterException(url, "Unknown method name for JAPC Get operation, method = " + methodStr);
         }
         return apv;
     }
@@ -504,7 +504,7 @@ public class Java2LvCaller
         }
         else
         {
-            throw new ParameterException("\"Data\" is not correct. Please, define correct \"Data\". "
+            throw new ParameterException(url, "\"Data\" is not correct. Please, define correct \"Data\". "
                     + "Cluster in clusters, clusters in arrays and variant in cluster are not allowed");
         }
         
@@ -554,7 +554,7 @@ public class Java2LvCaller
         }
         default:    
         {
-            throw new ParameterException("Unknown method name for JAPC Get operation, method = " + methodStr);
+            throw new ParameterException(url, "Unknown method name for JAPC Get operation, method = " + methodStr);
         }
         }
     }

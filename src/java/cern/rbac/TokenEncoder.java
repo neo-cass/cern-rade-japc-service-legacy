@@ -2,7 +2,6 @@ package cern.rbac;
 
 import java.io.IOException;
 import java.net.InetAddress;
-import java.util.Date;
 import cern.rade.datacoding.ContainerType;
 import cern.rade.datacoding.DataContainer;
 import cern.rbac.common.AppPrincipal;
@@ -24,7 +23,7 @@ public class TokenEncoder
         String[] rolesStrArr = new String[roles.length];
         for (int i = 0; i < rolesStrArr.length; i++) 
         {
-            rolesStrArr[i] = roles[i].getName();
+            rolesStrArr[i] = roles[i].name();
         }
         return rolesStrArr;
     }
@@ -45,38 +44,36 @@ public class TokenEncoder
             int serialId = rbaToken.getSerialId();
             container.writeInt(Rbac2LvMethod.SERIAL_ID.getMethodName(), serialId);
 
-            Date authTime = rbaToken.getAuthTime();
-            long authLongTime = authTime.getTime();
+            long authLongTime = rbaToken.getAuthenticationTime().toEpochMilli();
             container.writeLong(Rbac2LvMethod.AUTH_TIME.getMethodName(), authLongTime);
 
-            Date endTime = rbaToken.getEndTime();
-            long endLongTime = endTime.getTime();
+            long endLongTime = rbaToken.getExpirationTime().toEpochMilli();
             container.writeLong(Rbac2LvMethod.EXPR_TIME.getMethodName(), endLongTime);
 
             String appName = token.getAppName();
             container.writeString(Rbac2LvMethod.APP_NAME.getMethodName(), appName);
 
             AppPrincipal application = rbaToken.getApplication();
-            container.writeBoolean(Rbac2LvMethod.IS_APP_CRITICAL.getMethodName(), application.isCritical());
+            container.writeBoolean(Rbac2LvMethod.IS_APP_CRITICAL.getMethodName(), application.critical());
 
-            int appTimeout = application.getTimeout();
+            int appTimeout = application.timeout();
             container.writeInt(Rbac2LvMethod.APP_TIMEOUT.getMethodName(), appTimeout);
 
             LocationPrincipal location = rbaToken.getLocation();
             String locationName = location.getName();
             container.writeString(Rbac2LvMethod.LOCATION_NAME.getMethodName(), locationName);
 
-            InetAddress locationAddress = location.getAddress();
+            InetAddress locationAddress = location.address();
             String hostName = locationAddress.getHostName();
             container.writeString(Rbac2LvMethod.LOCATION_ADDRESS.getMethodName(), hostName);
 
-            container.writeBoolean(Rbac2LvMethod.IS_AUTH_REQIRED.getMethodName(), location.isAuthRequired());
+            container.writeBoolean(Rbac2LvMethod.IS_AUTH_REQIRED.getMethodName(), location.authRequired());
 
             UserPrincipal user = rbaToken.getUser();
             String userName = user.getName();
             container.writeString(Rbac2LvMethod.USER.getMethodName(), userName);
 
-            Role[] userRoles = user.getRoles();
+            Role[] userRoles = user.roles();
             String[] roles = roleArrToStringArr(userRoles);
             container.writeStringArr(Rbac2LvMethod.ROLES.getMethodName(), roles);
         } 

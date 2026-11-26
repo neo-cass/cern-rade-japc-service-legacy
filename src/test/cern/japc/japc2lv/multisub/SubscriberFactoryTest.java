@@ -1,12 +1,12 @@
 package cern.japc.japc2lv.multisub;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 import java.io.IOException;
 
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 import cern.japc.core.ParameterException;
 import cern.japc.japc2lv.multisub.rdasub.RdaSecureSubscription;
@@ -37,7 +37,7 @@ public class SubscriberFactoryTest {
 	private String filterName = "some filter";
 	private String filterValue = "some value";
 	
-	@Before
+	@BeforeEach
 	public void setUp() throws IOException{
 		dataInput = new DataContainer(ContainerType.ARRAY);			
 		dataInput.writeString(Japc2LvMethod.URL.getMethodName(), url);

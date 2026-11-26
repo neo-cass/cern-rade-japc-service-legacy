@@ -3,7 +3,6 @@ package cern.tgm;
 import java.io.IOException;
 import java.util.ArrayList;
 
-import cern.japc.ext.tgm.TgmUtil;
 import cern.rade.datacoding.ContainerType;
 import cern.rade.datacoding.DataContainer;
 

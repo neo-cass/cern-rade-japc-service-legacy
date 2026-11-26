@@ -2,10 +2,10 @@
 //
 //import java.util.concurrent.ConcurrentLinkedQueue;
 //
-//import org.junit.After;
-//import org.junit.Assert;
-//import org.junit.Before;
-//import org.junit.Test;
+//import org.junit.jupiter.api.AfterEach;
+//import org.junit.jupiter.api.Assertions;
+//import org.junit.jupiter.api.BeforeEach;
+//import org.junit.jupiter.api.Test;
 //
 //import cern.japc.core.AcquiredParameterValue;
 //import cern.japc.japc2lv.mode.Mode;
@@ -41,13 +41,13 @@
 //		return new FesaSecureSubscription(subPrototype, dataToSend, "Some filter", "Some filter value", password, 0);			
 //	}
 //
-//	@Before
+//	@BeforeEach
 //	public void setUp() throws Exception {
 //		url = FesaUrl.TEST.getUrl();
 //		fesaSecureSubscriber = makeSubscriber();
 //	}
 //
-//	@After
+//	@AfterEach
 //	public void tearDown() throws Exception {
 //		fesaSecureSubscriber = null;
 //	}	
@@ -56,23 +56,23 @@
 //	public void getSetLoginTest(){
 //		fesaSecureSubscriber.setUserName(login);
 //		String actualLogin = fesaSecureSubscriber.getUserName();
-//		Assert.assertNotNull(actualLogin);
-//		Assert.assertEquals(login, actualLogin);
+//		Assertions.assertNotNull(actualLogin);
+//		Assertions.assertEquals(login, actualLogin);
 //	}
 //	
 //	@Test
 //	public void getSetPasswordTest(){
 //		fesaSecureSubscriber.setPassword(password);
 //		String actualPassword = fesaSecureSubscriber.getPassword();
-//		Assert.assertNotNull(actualPassword);
-//		Assert.assertEquals(password, actualPassword);
+//		Assertions.assertNotNull(actualPassword);
+//		Assertions.assertEquals(password, actualPassword);
 //	}
 //	
 //	@Test
 //	public void getSetRequiredTokenIdTest(){
 //		fesaSecureSubscriber.setRequiredTokenId(requiredTokenId);
 //		long actualRequiredTokenId = fesaSecureSubscriber.getRequiredTokenId();
-//		Assert.assertEquals(true, actualRequiredTokenId > 0);
-//		Assert.assertEquals(requiredTokenId, actualRequiredTokenId);
+//		Assertions.assertEquals(true, actualRequiredTokenId > 0);
+//		Assertions.assertEquals(requiredTokenId, actualRequiredTokenId);
 //	}
 //}

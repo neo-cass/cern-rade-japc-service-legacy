@@ -1,7 +1,7 @@
 plugins {
     id 'java'
     id 'war'
-    id ('cern.devops.cbng.dependency') version "4.0.52"
+    id ('cern.devops.cbng.dependency') version "5.1.0"
 }
 
 repositories {
@@ -10,78 +10,85 @@ repositories {
     maven {
         url 'https://artifactory.cern.ch/release'
     }
+    // CERN LS3 baseline (Java 21, Spring 7, Jakarta EE 11) builds of the controls stack
+    maven {
+        url 'https://artifactory.cern.ch/baseline'
+    }
+    mavenCentral()
 }
- 
+
+// All versions are pinned (no :PRO) so that the build is reproducible before and after the PRO switch.
+// CERN libraries: LS3 baseline versions (artifactory.cern.ch/baseline, Jdk-Compatibility 21). Most of them are
+// still -SNAPSHOTs: replace them by the released versions once the baseline release is published.
 dependencies {
-	implementation("cern.japc:japc-svc-ccs:PRO")
-	implementation("cern.accsoft.commons:accsoft-commons-cache:PRO")
+	implementation("cern.japc:japc-svc-ccs:9.0.1-SNAPSHOT")
 
-	implementation("cern.accsoft.security:rbac-client:PRO")
-	implementation("cern.accsoft.security:rbac-util:PRO")
-	implementation("cern.accsoft.commons:accsoft-commons-testing:PRO")
+	implementation("cern.accsoft.security:rbac-client:11.0.0-SNAPSHOT")
+	implementation("cern.accsoft.security:rbac-util:11.0.0-SNAPSHOT")
 
+	implementation("cern.accsoft.commons:accsoft-commons-value:8.0.0-SNAPSHOT")
 
-	implementation("cern.accsoft.commons:accsoft-commons-value:PRO")
+	// replaces accsoft-timing-tgmserver, accsoft-timing-cbcmgserver and japc-ext-tgm (EOL for LS3)
+	implementation("cern.timing:timing-client:2.0.0-SNAPSHOT")
+	implementation("cern.accsoft.commons:accsoft-commons-domain:3.0.0-SNAPSHOT")
+	implementation("cern.japc:japc-svc-timing:3.0.0-SNAPSHOT")
 
-	implementation("cern.accsoft.timing:accsoft-timing-tgmserver:PRO")
-	implementation("cern.japc:japc-svc-timing:PRO")
-	implementation("cern.accsoft.timing:accsoft-timing-cbcmgserver:PRO")
+	implementation("commons-beanutils:commons-beanutils:1.11.0")
+	implementation("commons-codec:commons-codec:1.21.0")
+	implementation("commons-collections:commons-collections:3.2.2")
 
-	implementation("commons-beanutils:commons-beanutils:PRO")
-	implementation("commons-codec:commons-codec:PRO")
-	implementation("commons-collections:commons-collections:PRO")
+	implementation("cern.cmw:cmw-fwk:11.0.0-SNAPSHOT")
 
+	implementation("cern.japc:japc:9.0.1-SNAPSHOT")
+	implementation("cern.japc:japc-ext-remote:9.0.1-SNAPSHOT")
+	implementation("cern.japc:japc-ext-cmwrda3:9.0.1-SNAPSHOT")
+	implementation("cern.japc:fesa-japc-core:9.0.1-SNAPSHOT")
+	implementation("cern.japc:japc-value:9.0.1-SNAPSHOT")
 
-	implementation("cern.cmw:cmw-fwk:PRO")
+	implementation("org.springframework:spring-aop:7.0.8")
+	implementation("org.springframework:spring-context:7.0.8")
+	implementation("org.springframework:spring-beans:7.0.8")
+	implementation("org.springframework:spring-aspects:7.0.8")
+	implementation("org.springframework:spring-webmvc:7.0.8")
+	implementation("org.aspectj:aspectjweaver:1.9.25.1")
 
-	implementation("cern.japc:japc:PRO")
-	implementation("cern.japc:japc-ext-remote:PRO")
-	implementation("cern.japc:japc-ext-cmwrda3:PRO")
-	implementation("cern.japc:japc-servlet:PRO")
-	implementation("cern.japc:japc-ext-tgm:PRO")
-	implementation("cern.japc:fesa-japc-core:PRO")
-	implementation("cern.japc:japc-value:PRO")
-
-
-	implementation("javax.transaction:jta:PRO")
-
-	implementation("org.springframework:spring-aop:PRO")
-	implementation("org.springframework:spring-context:PRO")
-	implementation("org.springframework:spring-beans:PRO")
-	implementation("org.springframework:spring-aspects:PRO")
-	implementation("org.springframework:spring-webmvc:PRO")
-	implementation("commons-logging:commons-logging:PRO")
 	implementation("com.oracle:orai18n:19.1.0")
-	implementation("logkit:logkit:1.2")
-	implementation("log4j:log4j:PRO")
-	implementation("junit:junit:PRO")
-	implementation("cern.laser:laser-source-ext:PRO")
-	implementation("org.mockito:mockito-core:PRO")
-	implementation("cglib:cglib:PRO")
+	// LS3 baseline: no LASER source library built for it yet, 1.7.1 is the newest
+	implementation("cern.laser:laser-source-ext:1.7.1")
 
-	implementation("org.slf4j:slf4j-simple:PRO")
-	implementation("org.slf4j:slf4j-api:PRO")
-	implementation("org.slf4j:log4j-over-slf4j:PRO")
+	implementation("org.slf4j:slf4j-api:2.0.18")
+	// logging: slf4j -> log4j2 (replaces slf4j-simple and log4j 1.x); log4j 1.x API calls of 3rd party code go to slf4j
+	implementation("org.slf4j:log4j-over-slf4j:2.0.18")
+	implementation("org.apache.logging.log4j:log4j-api:2.25.4")
+	implementation("org.apache.logging.log4j:log4j-core:2.25.4")
+	implementation("org.apache.logging.log4j:log4j-slf4j2-impl:2.25.4")
 
-	implementation("cern.accsoft.ccda:accsoft-ccs-ccda-client:1.7.0")
-	implementation("org.ow2.asm:asm-all:PRO")
-	implementation("javax.mail:mail:PRO")
+	implementation("cern.accsoft.ccda:accsoft-ccs-ccda-client:5.0.0-SNAPSHOT")
 
-	implementation(files("thirdPartyLibs/acegi-security-1.0.7.jar"))
-	implementation(files("thirdPartyLibs/commons-pool2-2.3.jar"))
-	implementation(files("thirdPartyLibs/dip-jni-5.5.0.jar"))
-	implementation(files("thirdPartyLibs/jedis-2.7.3.jar"))
-	implementation(files("thirdPartyLibs/json-simple-1.1.1.jar"))
-	implementation(files("thirdPartyLibs/jstl.jar"))
-	implementation(files("thirdPartyLibs/logstash-gelf-1.7.0.jar"))
-	implementation(files("thirdPartyLibs/mysql-connector-java-5.1.7-bin.jar"))
-	implementation(files("thirdPartyLibs/standard.jar"))
+	// Jakarta EE 11: the servlet API is provided by Tomcat 11
+	providedCompile("jakarta.servlet:jakarta.servlet-api:6.1.0")
+	implementation("jakarta.mail:jakarta.mail-api:2.1.5")
+	runtimeOnly("org.eclipse.angus:angus-mail:2.0.5")
 
-	//implementation("javax.servlet:javax.servlet-api:5.0.0")
+	testImplementation("jakarta.servlet:jakarta.servlet-api:6.1.0")
+	testImplementation("org.junit.jupiter:junit-jupiter:6.1.3")
+	testImplementation("org.mockito:mockito-core:5.23.0")
+	testImplementation("org.mockito:mockito-junit-jupiter:5.23.0")
+	testRuntimeOnly("org.junit.platform:junit-platform-launcher:6.1.3")
 }
 
+// logkit, asm-all, cglib, javax.transaction:jta, javax.mail:mail, log4j:log4j, junit:junit 4,
+// accsoft-commons-cache/-testing, japc-servlet, japc-ext-tgm and the jars of thirdPartyLibs/ are no longer used.
 
-
+configurations.configureEach {
+	// javax.* / log4j 1.x artifacts removed from the LS3 baseline
+	exclude group: 'javax.servlet', module: 'servlet-api'
+	exclude group: 'javax.mail', module: 'mail'
+	exclude group: 'javax.transaction', module: 'jta'
+	exclude group: 'log4j', module: 'log4j'
+	exclude group: 'junit', module: 'junit'
+	exclude group: 'cglib', module: 'cglib'
+}
 
 sourceSets {
 	main {
@@ -100,15 +107,25 @@ sourceSets {
 }
 
 war{
-	webAppDirName = "$projectDir/war"
+	webAppDirectory = file("$projectDir/war")
 	from file('$buildDir/libs/$war')
 	getDestinationDirectory().set(file('.'))
 }
+
+test {
+	useJUnitPlatform()
+}
+
 // requirement for building this project
 java {
     toolchain {
-        languageVersion = JavaLanguageVersion.of(11)
+        languageVersion = JavaLanguageVersion.of(21)
     }
     withJavadocJar()
     withSourcesJar()
+}
+
+// the existing javadoc comments are not doclint clean: do not fail the build (javadocJar) because of them
+tasks.withType(Javadoc).configureEach {
+	options.addStringOption('Xdoclint:none', '-quiet')
 }

@@ -96,7 +96,7 @@ public class SubscriberFactory
             } 
             else 
             {
-                throw new ParameterException("\"Data type\" is not correct. Please, define correct \"Data type\". "
+                throw new ParameterException(url, "\"Data type\" is not correct. Please, define correct \"Data type\". "
                         + "Cluster in clusters, clusters in arrays and variant in cluster are not allowed");
             }
         } 

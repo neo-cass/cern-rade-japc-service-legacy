@@ -1,9 +1,13 @@
 package cern.rade.datacoding;
 
 import cern.rade.datacoding.encoderdecoder.ByteConverter;
-import junit.framework.TestCase;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
-public class ByteConverterTest extends TestCase {
+import static org.junit.jupiter.api.Assertions.*;
+
+public class ByteConverterTest {
+	@Test
 	public void testByteToShortConvertion(){
 		byte[] byteArr = {3, 4, -128, 127, 7, 8, 0};
 		short[] shortArr = ByteConverter.byteArrToShortArr(byteArr);
@@ -13,6 +17,8 @@ public class ByteConverterTest extends TestCase {
 		for (int i=0; i < byteArr.length; i++)
 			assertEquals(byteArr[i], byteArrDecoded[i]);
 	}
+	
+	@Test
 	
 	public void testShortToByteConvertion(){
 		short[] shortArr = {455, 435, 3243, -32768, 32767, 0};

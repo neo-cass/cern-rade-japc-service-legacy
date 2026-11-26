@@ -10,9 +10,9 @@ import java.net.SocketAddress;
 import java.net.UnknownHostException;
 import java.util.concurrent.ConcurrentLinkedQueue;
 
-import org.junit.Before;
-import org.junit.BeforeClass;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
 
 import cern.japc.japc2lv.multisub.Notifier;
 
@@ -21,12 +21,12 @@ public class NotifierTest
 	private ConcurrentLinkedQueue<Subscription> subscribers = new ConcurrentLinkedQueue<Subscription>();
 	private Notifier notifier = new Notifier(subscribers);
 
-	@BeforeClass
+	@BeforeAll
 	public static void setUpBeforeClass() throws Exception
 	{
 	}
 
-	@Before
+	@BeforeEach
 	public void setUp() throws Exception
 	{
 	}

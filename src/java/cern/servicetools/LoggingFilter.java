@@ -5,16 +5,17 @@ import java.io.IOException;
 import java.text.SimpleDateFormat;
 import java.util.Calendar;
 
-import javax.servlet.Filter;
-import javax.servlet.FilterChain;
-import javax.servlet.FilterConfig;
-import javax.servlet.ServletException;
-import javax.servlet.ServletRequest;
-import javax.servlet.ServletResponse;
-import javax.servlet.http.HttpServletRequest;
+import jakarta.servlet.Filter;
+import jakarta.servlet.FilterChain;
+import jakarta.servlet.FilterConfig;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.ServletRequest;
+import jakarta.servlet.ServletResponse;
+import jakarta.servlet.http.HttpServletRequest;
 
-import org.apache.log4j.FileAppender;
-import org.apache.log4j.PatternLayout;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.core.appender.FileAppender;
+import org.apache.logging.log4j.core.layout.PatternLayout;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -81,10 +82,15 @@ public class LoggingFilter implements Filter
 
 		try 
 		{
-			FileAppender fileappender = new FileAppender(new PatternLayout(),logFileName);
-			((org.apache.log4j.Logger)logger).addAppender(fileappender);
+			FileAppender fileappender = FileAppender.newBuilder()
+					.setName("LoggingFilterFile")
+					.withFileName(logFileName)
+					.setLayout(PatternLayout.newBuilder().withPattern("%m%n").build())
+					.build();
+			fileappender.start();
+			((org.apache.logging.log4j.core.Logger) LogManager.getLogger(LoggingFilter.class)).addAppender(fileappender);
 		}
-		catch (IOException e) 
+		catch (RuntimeException e) 
 		{
 			e.printStackTrace();
 		}

@@ -33,7 +33,7 @@ public class TypeDescriptorFactory
 		} 
 		else 
 		{
-			throw new ParameterException("Can not create enum type descriptor. Type=" + type.getStringName() + " isn't enum" );
+			throw new ParameterException(name, "Can not create enum type descriptor. Type=" + type.getStringName() + " isn't enum" );
 		}
 	}
 

@@ -183,7 +183,7 @@ public class ParameterValuesExtractor
     		case ENUM:
     			EnumItem enumItem = (EnumItem)data;
     			
-    			ArrayList<String> valueStrings = (ArrayList<String>) enumItem.getEnumType().valueStrings();
+    			ArrayList<String> valueStrings = new ArrayList<String>(enumItem.getEnumType().symbols());
     			
     			long code = enumItem.getCode();
     			//String strValue = enumItem.getString();
@@ -223,7 +223,7 @@ public class ParameterValuesExtractor
     			} 
     			else
     			{
-    				throw new ParameterException("Can't extract enum, type = " + dataType.getStringName());
+    				throw new ParameterException(String.valueOf(fieldName), "Can't extract enum, type = " + dataType.getStringName());
     			}
     			break;
     		//We dont need cases for enum_set as they are just arrays
@@ -251,7 +251,7 @@ public class ParameterValuesExtractor
     			container.writeDoubleArr(fieldName, doubleArr);
     			break;
     		default:
-    		    throw new ParameterException("Unknown DataType");
+    		    throw new ParameterException(String.valueOf(fieldName), "Unknown DataType");
 		}
 	}
 
@@ -358,7 +358,7 @@ public class ParameterValuesExtractor
 		    errorString += " Possible values: \n" + byName + byType;
 		}
 
-		throw new ParameterException(errorString);
+		throw new ParameterException(String.valueOf(fieldName), errorString);
 
 
 	}

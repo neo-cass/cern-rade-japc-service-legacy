@@ -12,9 +12,15 @@ import cern.japc.core.ParameterException;
 import cern.rade.datacoding.encoderdecoder.DataContainerDecoder;
 import cern.rade.datacoding.encoderdecoder.DataContainerEncoder;
 
-import junit.framework.TestCase;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
-public class DataContainerCodingTest extends TestCase {
+import static org.junit.jupiter.api.Assertions.*;
+
+public class DataContainerCodingTest {
+
+
+	@Test
 
 
 	public void testCodingAsArray() throws IOException, ParameterException{
@@ -56,6 +62,8 @@ public class DataContainerCodingTest extends TestCase {
 		}
 	}
 
+	@Test
+
 	public void testCodingAsCluster() throws IOException, ParameterException{
 		ArrayList<DataCluster> dataClusters = new ArrayList<DataCluster>();
 		DataContainer container = new DataContainer(ContainerType.CLUSTER, dataClusters);
@@ -91,6 +99,8 @@ public class DataContainerCodingTest extends TestCase {
 			assertEquals(clusters.get(i).getType(), clusterDecoded.get(i).getType());
 		}
 	}
+
+	@Test
 
 	public void testCodingAsOldVersionCluster() throws IOException{
 		ArrayList<DataCluster> dataClusters = new ArrayList<DataCluster>();

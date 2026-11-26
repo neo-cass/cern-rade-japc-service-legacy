@@ -7,8 +7,8 @@ package cern.util;
 
 import cern.cmw.data.Data;
 import cern.cmw.rda3.client.core.AccessPoint;
-import cern.cmw.rda3.client.service.ClientService;
-import cern.cmw.rda3.client.service.ClientServiceBuilder;
+import cern.cmw.rda3.client.core.ClientService;
+import cern.cmw.rda3.client.core.ClientServiceBuilder;
 import cern.cmw.rda3.common.data.AcquiredData;
 import cern.cmw.rda3.common.exception.RdaException;
 
@@ -33,17 +33,17 @@ public class CmwGet {
         ClientService client;
         try {
          //   client = ClientServiceLocator.getClientService();
-            client = ClientServiceBuilder.newInstance().build();
+            client = ClientService.create();
             AccessPoint accesspoint = client.getAccessPoint("ICETest.RDA3.1", "VECTORS", "ICETestRDA3Server");
             AcquiredData data = accesspoint.get(null);
-            Data myData = data.getData();
+            Data myData = data.data();
         
 //            System.out.println(myData);
             
 //            System.out.println("--------------------- SCALARS -----------------------------------");
             accesspoint = client.getAccessPoint("ICETest.RDA3.1", "SCALARS", "ICETestRDA3Server");
             data = accesspoint.get(null);
-            myData = data.getData();
+            myData = data.data();
         
 //            System.out.println(myData);
         

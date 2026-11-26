@@ -46,7 +46,7 @@ public class LhcDashboardListener implements ParameterValueListener
 		try
 		{
 		    AuthenticationClient client = AuthenticationClient.create();
-			RbaToken token = client.loginExplicit("pma", "Posmorana2019.");
+			RbaToken token = client.loginExplicit("pma", "Posmorana2019.".toCharArray());
 
 			MiddleTierRbaTokenHolder.set(token);
 			Iterator<String> urlsIter = urls.iterator();

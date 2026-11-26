@@ -5,7 +5,6 @@ import cern.rade.datacoding.DataContainer;
 import cern.rade.japcnaming.Japc2LvMethod;
 import cern.rade.logging.ContainerLoggingWrapper;
 import cern.tgm.DirserviceInfo;
-import cern.japc.ext.tgm.TgmUtil;
 
 public class TgmLvCaller{
 	/**

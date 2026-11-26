@@ -1,18 +1,20 @@
 //package cern.japc.japc2lv.multisub.rdasub.fesaclassgeneratedsub;
 //
-//import static org.junit.Assert.*;
+//import static org.junit.jupiter.api.Assertions.*;
 //import static org.mockito.Mockito.*;
 //
 //import java.util.Observable;
 //import java.util.Observer;
 //import java.util.concurrent.ConcurrentLinkedQueue;
 //
-//import org.junit.Assert;
-//import org.junit.Before;
-//import org.junit.Test;
-//import org.junit.runner.RunWith;
-//import org.mockito.Mock;
-//import org.mockito.runners.MockitoJUnitRunner;
+//import org.junit.jupiter.api.Assertions;
+//import org.junit.jupiter.api.BeforeEach;
+//import org.junit.jupiter.api.Test;
+////import org.mockito.Mock;
+//import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.junit.jupiter.MockitoExtension;
+import org.mockito.junit.jupiter.MockitoSettings;
+import org.mockito.quality.Strictness;
 //
 //import cern.japc.core.AcquiredParameterValue;
 //import cern.japc.core.ParameterException;
@@ -72,7 +74,7 @@
 //		return fesaSecureListener;
 //	}
 //	
-//	@Before
+//	@BeforeEach
 //	public void setUp() throws Exception {		
 //		FesaSecureSubscription subscriber = makeSubscriber();
 //		fesaSecureListenerAbstract = getDataListener(subscriber);
@@ -82,16 +84,16 @@
 //	public void getSetLoginTest() {
 //		fesaSecureListenerAbstract.setLogin(login);
 //		String actualLogin = fesaSecureListenerAbstract.getLogin();
-//		Assert.assertNotNull(actualLogin);
-//		Assert.assertEquals(login, actualLogin);
+//		Assertions.assertNotNull(actualLogin);
+//		Assertions.assertEquals(login, actualLogin);
 //	}
 //
 //	@Test
 //	public void getSetPasswordTest() {
 //		fesaSecureListenerAbstract.setPassword(password);
 //		String actualPassword = fesaSecureListenerAbstract.getPassword();
-//		Assert.assertNotNull(actualPassword);
-//		Assert.assertEquals(password, actualPassword);
+//		Assertions.assertNotNull(actualPassword);
+//		Assertions.assertEquals(password, actualPassword);
 //	}
 //
 //	@Test
@@ -99,8 +101,8 @@
 //		fesaSecureListenerAbstract.setRequiredTokenId(requiredTokenId);
 //		long actualRequiredTokenId = fesaSecureListenerAbstract
 //				.getRequiredTokenId();
-//		Assert.assertEquals(true, actualRequiredTokenId > 0);
-//		Assert.assertEquals(requiredTokenId, actualRequiredTokenId);
+//		Assertions.assertEquals(true, actualRequiredTokenId > 0);
+//		Assertions.assertEquals(requiredTokenId, actualRequiredTokenId);
 //	}
 //
 //	@Test
@@ -109,7 +111,7 @@
 //		FesaSecureSubscription subscriber = makeSubscriber();
 //		fesaSecureListenerAbstract.addObserver(subscriber);
 //		int actualObservrsNumber = fesaSecureListenerAbstract.countObservers();
-//		Assert.assertEquals(observrsNumber + 1, actualObservrsNumber);
+//		Assertions.assertEquals(observrsNumber + 1, actualObservrsNumber);
 //	}
 //
 //	@Test(expected = IllegalArgumentException.class)
@@ -135,25 +137,25 @@
 //		FesaSecureSubscription fesaSecSub2 = makeSubscriber();
 //		DataListenerAbstract fesaListener = getDataListener(fesaSecSub2);
 //		int observrsNumber = fesaListener.countObservers();
-//		Assert.assertEquals(0, observrsNumber);
+//		Assertions.assertEquals(0, observrsNumber);
 //
 //		fesaListener.addObserver(fesaSecSub2);
 //		int actualObservrsNumber = fesaListener.countObservers();
-//		Assert.assertEquals(1, actualObservrsNumber);
+//		Assertions.assertEquals(1, actualObservrsNumber);
 //
 //		FesaSecureSubscription fesaSecSub3 = makeSubscriber();
 //		fesaListener.addObserver(fesaSecSub3);
 //
 //		actualObservrsNumber = fesaListener.countObservers();
-//		Assert.assertEquals(2, actualObservrsNumber);
+//		Assertions.assertEquals(2, actualObservrsNumber);
 //
 //		fesaListener.deleteObserver(fesaSecSub2);
 //		actualObservrsNumber = fesaListener.countObservers();
-//		Assert.assertEquals(1, actualObservrsNumber);
+//		Assertions.assertEquals(1, actualObservrsNumber);
 //
 //		fesaListener.deleteObserver(fesaSecSub3);
 //		actualObservrsNumber = fesaListener.countObservers();
-//		Assert.assertEquals(0, actualObservrsNumber);
+//		Assertions.assertEquals(0, actualObservrsNumber);
 //	}
 //
 //	@Test(expected = IllegalArgumentException.class)

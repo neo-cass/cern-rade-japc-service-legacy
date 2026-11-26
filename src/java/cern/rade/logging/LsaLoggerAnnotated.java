@@ -2,14 +2,11 @@ package cern.rade.logging;
 
 import java.lang.reflect.Constructor;
 import java.lang.reflect.InvocationTargetException;
-import java.rmi.RemoteException;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.remoting.RemoteAccessException;
-import org.springframework.remoting.RemoteProxyFailureException;
 import org.springframework.util.ReflectionUtils;
 import org.aspectj.lang.ProceedingJoinPoint;
 import org.aspectj.lang.annotation.Around;
@@ -64,14 +61,8 @@ public class LsaLoggerAnnotated
 					+ userName + "]" + "\t" + "[" + appName + "]");
 			return pjpVal;
 		} 
-		catch(RemoteAccessException ex)
-		{
-		    throw new RemoteAccessException("Problem accesing to the RMI service. The problem could be RBAC access");
-		}
-		catch(NoSuchMethodException ex)
-		{
-		    throw new RemoteProxyFailureException("No matching RMI stub method found ", ex);		    
-		}
+		// the RMI (Spring remoting) specific handling was removed together with the RMI services: every problem is logged
+		// and rethrown below
 		catch (Throwable e)
 		{
 			logger.info("[" + dateFormated + "]" + "\t" + "[ERR]" + "\t" + "["

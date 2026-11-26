@@ -3,42 +3,46 @@ package cern.japc.japc2lv.multisub;
 
 import java.util.concurrent.ConcurrentLinkedQueue;
 
-import junit.framework.Assert;
+import org.junit.jupiter.api.Assertions;
 
-import org.junit.After;
-import org.junit.AfterClass;
-import org.junit.Before;
-import org.junit.BeforeClass;
-import org.junit.Test;
-import org.junit.runner.RunWith;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
-import org.mockito.runners.MockitoJUnitRunner;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.junit.jupiter.MockitoExtension;
+import org.mockito.junit.jupiter.MockitoSettings;
+import org.mockito.quality.Strictness;
 
 import cern.japc.japc2lv.multisub.LvClient;
 import cern.japc.japc2lv.multisub.LvClientsManager;
 
-@RunWith(MockitoJUnitRunner.class)
+@ExtendWith(MockitoExtension.class)
+
+@MockitoSettings(strictness = Strictness.LENIENT)
 public class LVclientsManagerTest{
 	private LvClientsManager manager = new LvClientsManager();
 	
 	@Mock private LvClient client; 
 
-	@BeforeClass
+	@BeforeAll
 	public static void setUpBeforeClass() throws Exception {
-		MockitoAnnotations.initMocks(LvClientsManager.class);
+		MockitoAnnotations.openMocks(LvClientsManager.class);
 	}
 
-	@AfterClass
+	@AfterAll
 	public static void tearDownAfterClass() throws Exception {
 	}
 
-	@Before
+	@BeforeEach
 	public void setUp() throws Exception {
 		manager.setLvClients(new ConcurrentLinkedQueue<LvClient>());
 	}
 
-	@After
+	@AfterEach
 	public void tearDown() throws Exception {
 	}
 
@@ -47,7 +51,7 @@ public class LVclientsManagerTest{
 		manager.addLvClient(client);
 		ConcurrentLinkedQueue<LvClient> lvClients = manager.getLvClients();
 		LvClient actualLvClient = lvClients.peek();
-		Assert.assertEquals(client, actualLvClient);
+		Assertions.assertEquals(client, actualLvClient);
 	}
 
 	@Test
@@ -56,13 +60,13 @@ public class LVclientsManagerTest{
 		manager.removeLvClient(client);
 		ConcurrentLinkedQueue<LvClient> lvClients = manager.getLvClients();
 		int size = lvClients.size();
-		Assert.assertEquals(0, size);
+		Assertions.assertEquals(0, size);
 	}
 	
 	@Test
 	public void findClientTest(){
 		String connectionId = "125";
 		LvClient findClient = manager.findClientNew(connectionId);
-		Assert.assertEquals(null, findClient);
+		Assertions.assertEquals(null, findClient);
 	}
 }

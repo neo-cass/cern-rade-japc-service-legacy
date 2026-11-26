@@ -49,7 +49,7 @@ public class RdaJapcManager
 		} 
 		else 
 		{
-			throw new ParameterException("Unknown mode for subscription");
+			throw new ParameterException(sh.getParameter().getName(), "Unknown mode for subscription");
 		}
 	}
 
@@ -85,7 +85,7 @@ public class RdaJapcManager
 			throws ParameterException
 	{
 		ParameterFactory fact = ParameterFactory.newInstance();
-		String arCallId = ParameterArrayCallerManager.get()
+		String arCallId = ParameterArrayCallerManager
 				.generateArrayCallerId();
 		Map<String, Object> addInfo = new HashMap<String, Object>();
 		addInfo.put(ParameterCharacteristics.PARAMETER_CHARACTERISTIC_ARRAY_CALL_ID,arCallId);
@@ -150,7 +150,7 @@ public class RdaJapcManager
 		}
 		catch (ParameterException e)
 		{
-			throw new ParameterException(e.getMessage(), e);
+			throw new ParameterException(e.getParameterName(), e.getOriginalMessage(), e);
 		} 
 		finally
 		{
@@ -183,7 +183,7 @@ public class RdaJapcManager
         } 
         catch (ParameterException e) 
         {
-            throw new ParameterException(e.getMessage(), e);
+            throw new ParameterException(e.getParameterName(), e.getOriginalMessage(), e);
         } 
         finally
         {

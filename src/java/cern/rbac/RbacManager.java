@@ -47,7 +47,7 @@ public class RbacManager
 	public RbaToken login() throws LoginException, AuthenticationException
 	{
 	    RbaToken t;
-         t = client.loginExplicit(login,password);
+         t = client.loginExplicit(login, password.toCharArray());
 
 
              // System.out.println(t.toString());
@@ -69,7 +69,7 @@ public class RbacManager
 	public RbaToken getTokenFromBinaryToken(byte[] token) throws TokenFormatException
 	{
 	    //TODO check if it is needed to add for token format binary
-	    RbaToken tk = new RbaToken(token);	    
+	    RbaToken tk = RbaToken.parseAndValidate(java.nio.ByteBuffer.wrap(token));	    
 	   
 	    return tk;
 

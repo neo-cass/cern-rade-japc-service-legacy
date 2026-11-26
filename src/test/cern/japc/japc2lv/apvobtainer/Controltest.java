@@ -19,7 +19,6 @@ import cern.japc.core.factory.MapParameterValueFactory;
 import cern.japc.core.factory.ParameterFactory;
 import cern.japc.core.factory.SelectorFactory;
 import cern.japc.core.spi.AcquiredParameterValueImpl;
-import cern.japc.core.transaction.TransactionalParameter;
 import cern.rbac.Token;
 import cern.rbac.client.authentication.AuthenticationException;
 import cern.rbac.util.holder.MiddleTierRbaTokenHolder;
@@ -167,7 +166,7 @@ public class Controltest {
 //            DiscreteFunctionList discreteFunctionList = DiscreteFunctions.buildDiscreteFunctionList(xValues, yValues);
 //             
 //            // Add the DiscreteFunctionList to a MapParameterValue
-//            MapParameterValue mapParameterValue = MapParameterValueFactory.newValue();
+//            MapParameterValue mapParameterValue = MapParameterValueFactory.newMapParameterValue();
 //            SimpleParameterValue simpleParameterValue = SimpleParameterValueFactory.newValue(parameter);
 //            
 //       
@@ -271,7 +270,7 @@ public class Controltest {
         
         try {
             Parameter p = ParameterFactory.newInstance().newParameter(url);
-            MapParameterValue mpv= MapParameterValueFactory.newValue();
+            MapParameterValue mpv= MapParameterValueFactory.newMapParameterValue();
             
             String[] tempString = new String[2];
             tempString[0] = "1aa";
@@ -314,7 +313,7 @@ public class Controltest {
 
 
         Selector sl = SelectorFactory.newSelector("");     
-        AcquiredParameterValueImpl apv = new AcquiredParameterValueImpl(url, o);
+        AcquiredParameterValueImpl apv = new AcquiredParameterValueImpl(url, new cern.japc.core.spi.ValueHeaderImpl(System.nanoTime(), sl), o);
         
         
         

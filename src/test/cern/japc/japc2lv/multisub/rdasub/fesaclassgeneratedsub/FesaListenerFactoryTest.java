@@ -2,8 +2,8 @@
 //
 //import java.util.concurrent.ConcurrentLinkedQueue;
 //
-//import org.junit.Assert;
-//import org.junit.Test;
+//import org.junit.jupiter.api.Assertions;
+//import org.junit.jupiter.api.Test;
 //import cern.japc.core.AcquiredParameterValue;
 //import cern.japc.core.ParameterException;
 //import cern.japc.japc2lv.mode.Mode;
@@ -48,24 +48,24 @@
 //		
 //		FesaListenerAbstract fesaListener = fesaListenerFactory
 //				.createFesaListener(subscriber, comparator);
-///*		Assert.assertNotNull(fesaListener);
+///*		Assertions.assertNotNull(fesaListener);
 //		String actualUrl = fesaListener.getUrl();
-//		Assert.assertEquals(expectedUrl, actualUrl);
+//		Assertions.assertEquals(expectedUrl, actualUrl);
 //		String actualAppName = fesaListener.getAppName();
-//		Assert.assertEquals(expectedAppName, actualAppName);
+//		Assertions.assertEquals(expectedAppName, actualAppName);
 //		String actualFilterName = fesaListener.getFilterName();
-//		Assert.assertEquals(expectedFilterName, actualFilterName);
+//		Assertions.assertEquals(expectedFilterName, actualFilterName);
 //		String actualFilterStrValue = fesaListener.getFilterStrValue();
-//		Assert.assertEquals(expectedFilterStrValue, actualFilterStrValue);
+//		Assertions.assertEquals(expectedFilterStrValue, actualFilterStrValue);
 //		Mode actualMode = fesaListener.getMode();
-//		Assert.assertEquals(expectedMode, actualMode);
+//		Assertions.assertEquals(expectedMode, actualMode);
 //		SubscriberPropertiesComparable actualComparator = fesaListener.getPropertiesComparator();
-//		Assert.assertEquals(comparator, actualComparator);
+//		Assertions.assertEquals(comparator, actualComparator);
 //		String actualSelector = fesaListener.getSelector();
-//		Assert.assertEquals(expectedSelector, actualSelector);*/
+//		Assertions.assertEquals(expectedSelector, actualSelector);*/
 //		
 //		//subscriber.setUrl("dummy URL");
 //		//fesaListener = fesaListenerFactory.createFesaListener(subscriber, comparator);
-//		Assert.assertNull(fesaListener);
+//		Assertions.assertNull(fesaListener);
 //	}
 //}

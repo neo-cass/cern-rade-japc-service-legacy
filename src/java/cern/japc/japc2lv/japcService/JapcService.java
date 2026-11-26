@@ -4,14 +4,14 @@ import java.io.*;
 import java.util.ArrayList;
 import java.util.List;
 
-import cern.japc.core.spi.transaction.TransactionalParameterDecorator;
-import javax.servlet.ServletConfig;
-import javax.servlet.ServletContext;
-import javax.servlet.ServletException;
-import javax.servlet.http.HttpServlet;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
-import org.apache.log4j.PropertyConfigurator;
+import jakarta.servlet.ServletConfig;
+import jakarta.servlet.ServletContext;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.http.HttpServlet;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.core.LoggerContext;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.BeanFactory;
@@ -109,10 +109,10 @@ public class JapcService extends HttpServlet
         System.setProperty("japc.ccs.descriptors.enabled", "true");
         System.setProperty("default.wildcard.subscription.on", "true");
 
-        // loading Log4j properties
+        // loading Log4j 2 properties
         ServletContext servletContext = config.getServletContext();
         String webAppPath = servletContext.getRealPath("/");
-        PropertyConfigurator.configure(webAppPath + "WEB-INF/log4j.properties");
+        ((LoggerContext) LogManager.getContext(false)).setConfigLocation(new java.io.File(webAppPath + "WEB-INF/log4j2.properties").toURI());
         LOGGER.info("Japcservice initialization");
      
         // Loading Spring configuration

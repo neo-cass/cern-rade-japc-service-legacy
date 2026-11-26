@@ -6,8 +6,8 @@ package cern.util;
 
 import cern.cmw.data.Data;
 import cern.cmw.rda3.client.core.AccessPoint;
-import cern.cmw.rda3.client.service.ClientService;
-import cern.cmw.rda3.client.service.ClientServiceBuilder;
+import cern.cmw.rda3.client.core.ClientService;
+import cern.cmw.rda3.client.core.ClientServiceBuilder;
 import cern.cmw.rda3.common.data.AcquiredData;
 import cern.cmw.rda3.common.exception.RdaException;
 
@@ -44,12 +44,12 @@ public class JapcRda3Get
     {
         try
         {
-            ClientService client = ClientServiceBuilder.newInstance().build();    
+            ClientService client = ClientService.create();    
             
             AccessPoint accessPoint = client.getAccessPoint("ICETest.RDA3.1", "VECTORS", "JarServer2");
            
             AcquiredData data = accessPoint.get(null);
-            Data myData = data.getData();
+            Data myData = data.data();
 //            System.out.println(myData);
            
         } 

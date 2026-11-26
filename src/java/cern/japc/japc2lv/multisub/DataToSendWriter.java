@@ -1,5 +1,6 @@
 package cern.japc.japc2lv.multisub;
 
+import cern.servicetools.ExceptionSender;
 import java.io.BufferedOutputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.DataOutputStream;
@@ -104,7 +105,7 @@ public class DataToSendWriter
         } 
         catch (Exception e)
         {
-            outputData.writeString(Japc2LvMethod.ERROR.getMethodName(), e.getMessage());
+            outputData.writeString(Japc2LvMethod.ERROR.getMethodName(), ExceptionSender.getMessageToSend(e));
             LOGGER.error(e.getMessage());
         }
 

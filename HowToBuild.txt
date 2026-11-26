@@ -1,8 +1,0 @@
-1. Check out project as New Project, select "WEB dynamic project"
-2. Set output folder "build/bin" and  deploy path "war"
-3. drag and drop "build.xml" to "Ant" pane
-4. execute "java2lvGetJars" command
-5. Add "src/java", "src/test", "src/generated" to build paths
-
-Just for the future: Copy recorsive  
-find . -name '*.jar' -exec cp -t /local/JAPC_RDA_BLM/apache-tomcat-old/webapps/JAPC_RDA_BLM_1_0_0/WEB-INF/lib {} +

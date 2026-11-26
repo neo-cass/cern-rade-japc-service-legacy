@@ -1,22 +1,26 @@
 package cern.japc.japc2lv.multisub;
 
 import java.util.concurrent.ConcurrentLinkedQueue;
-import junit.framework.Assert;
+import org.junit.jupiter.api.Assertions;
 
-import org.junit.After;
-import org.junit.AfterClass;
-import org.junit.Before;
-import org.junit.BeforeClass;
-import org.junit.Test;
-import org.junit.runner.RunWith;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
-import org.mockito.runners.MockitoJUnitRunner;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.junit.jupiter.MockitoExtension;
+import org.mockito.junit.jupiter.MockitoSettings;
+import org.mockito.quality.Strictness;
 import cern.japc.japc2lv.multisub.LvClient;
 import cern.japc.japc2lv.multisub.Notifier;
 import cern.japc.japc2lv.multisub.Sender;
 
-@RunWith(MockitoJUnitRunner.class)
+@ExtendWith(MockitoExtension.class)
+
+@MockitoSettings(strictness = Strictness.LENIENT)
 public class LvClientTest{
 	private LvClient lvClient;
 	private ConcurrentLinkedQueue<Subscription> subs;
@@ -26,22 +30,22 @@ public class LvClientTest{
 	@Mock private Notifier mockedNotifier;
 	@Mock private Subscription mockedSubscriberA;
 
-	@BeforeClass
+	@BeforeAll
 	public static void setUpBeforeClass() throws Exception {
-		MockitoAnnotations.initMocks(LvClient.class);
+		MockitoAnnotations.openMocks(LvClient.class);
 	}
 
-	@AfterClass
+	@AfterAll
 	public static void tearDownAfterClass() throws Exception {
 	}
 
-	@Before
+	@BeforeEach
 	public void setUp() throws Exception {
 		subs = new ConcurrentLinkedQueue<Subscription>();
 		spareIds = new ConcurrentLinkedQueue<Integer>();
 	}
 
-	@After
+	@AfterEach
 	public void tearDown() throws Exception {
 	}
 
@@ -51,6 +55,6 @@ public class LvClientTest{
 		lvClient.addSubscriber(mockedSubscriberA);
 		ConcurrentLinkedQueue<Subscription> subscribers = lvClient.getSubscribers();
 		int actualSize = subscribers.size();
-		Assert.assertEquals(1, actualSize);
+		Assertions.assertEquals(1, actualSize);
 	}
 }

@@ -1,20 +1,22 @@
 package cern.japc.japc2lv.multisub.rdasub;
 
-import static org.junit.Assert.assertFalse;
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.when;
 
 import java.util.Observable;
 import java.util.Observer;
 import java.util.concurrent.ConcurrentLinkedQueue;
 
-import org.junit.After;
-import org.junit.Assert;
-import org.junit.Before;
-import org.junit.Test;
-import org.junit.runner.RunWith;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.mockito.Mock;
-import org.mockito.runners.MockitoJUnitRunner;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.junit.jupiter.MockitoExtension;
+import org.mockito.junit.jupiter.MockitoSettings;
+import org.mockito.quality.Strictness;
 
 import cern.japc.core.AcquiredParameterValue;
 import cern.japc.core.SubscriptionHandle;
@@ -25,7 +27,9 @@ import cern.japc.japc2lv.multisub.SubscriptionPrototype;
 import cern.rade.datacoding.DataCluster;
 import cern.rade.datacoding.DataContainer;
 
-@RunWith(MockitoJUnitRunner.class)
+@ExtendWith(MockitoExtension.class)
+
+@MockitoSettings(strictness = Strictness.LENIENT)
 public class RdaListenerTest {
 
 	protected String selector = "rda abstract selector";
@@ -49,13 +53,13 @@ public class RdaListenerTest {
 	protected RdaListener listener;
 	@Mock private RdaSubscription rdaSubMocked;
 	
-	@Before
+	@BeforeEach
 	public void setUp() throws Exception {
 		subscriber = makeSubscriber();
 		listener = getDataListener((RdaSubscription) subscriber);
 	}
 
-	@After
+	@AfterEach
 	public void tearDown() throws Exception {
 		subscriber = null;
 		listener = null;
@@ -99,60 +103,66 @@ public class RdaListenerTest {
 		int observrsNumber = listener.countObservers();
 		listener.addObserver(subscriber);
 		int actualObservrsNumber = listener.countObservers();
-		Assert.assertEquals(observrsNumber + 1, actualObservrsNumber);
+		Assertions.assertEquals(observrsNumber + 1, actualObservrsNumber);
 	}
 	
-	@Test (expected = IllegalArgumentException.class)
+	@Test
 	public void addObserverIllegalArgumentExceptiontTest(){
-		Observer observer = new Observer() {
-			@Override
-			public void update(Observable o, Object arg) {
-			}
-		};
-		listener.addObserver(observer);
+		Assertions.assertThrows(IllegalArgumentException.class, () -> {
+			Observer observer = new Observer() {
+				@Override
+				public void update(Observable o, Object arg) {
+				}
+			};
+			listener.addObserver(observer);
+		});
 	}
 	
-	@Test (expected = IllegalArgumentException.class)
+	@Test
 	public void addObserverIllegalArgumentExceptiontTest_1(){
-		when(rdaSubMocked.getUrl()).thenReturn(null);
-		when(rdaSubMocked.getSelector()).thenReturn(null);
-		when(rdaSubMocked.getMode()).thenReturn(null);
-		listener.addObserver(rdaSubMocked);
+		Assertions.assertThrows(IllegalArgumentException.class, () -> {
+			when(rdaSubMocked.getUrl()).thenReturn(null);
+			when(rdaSubMocked.getSelector()).thenReturn(null);
+			when(rdaSubMocked.getMode()).thenReturn(null);
+			listener.addObserver(rdaSubMocked);
+		});
 	}
 
 	@Test 
 	public void deleteObserverTest(){
 		int observrsNumber = listener.countObservers();
-		Assert.assertEquals(0, observrsNumber);
+		Assertions.assertEquals(0, observrsNumber);
 		
 		RdaSubscription rdaSub_2 = makeSubscriber();
 		listener.addObserver(rdaSub_2);
 		int actualObservrsNumber = listener.countObservers();
-		Assert.assertEquals(1, actualObservrsNumber);
+		Assertions.assertEquals(1, actualObservrsNumber);
 		
 		RdaSubscription rdaSub_3 = makeSubscriber();
 		listener.addObserver(rdaSub_3);
 
 		actualObservrsNumber = listener.countObservers();
-		Assert.assertEquals(2, actualObservrsNumber);
+		Assertions.assertEquals(2, actualObservrsNumber);
 		
 		listener.deleteObserver(rdaSub_2);
 		actualObservrsNumber = listener.countObservers();
-		Assert.assertEquals(1, actualObservrsNumber);
+		Assertions.assertEquals(1, actualObservrsNumber);
 		
 		listener.deleteObserver(rdaSub_3);
 		actualObservrsNumber = listener.countObservers();
-		Assert.assertEquals(0, actualObservrsNumber);
+		Assertions.assertEquals(0, actualObservrsNumber);
 	}
 	
-	@Test (expected = IllegalArgumentException.class)
+	@Test
 	public void deleteObserverIllegalArgumentExceptiontTest(){
-		Observer observer = new Observer() {
-			@Override
-			public void update(Observable o, Object arg) {
-			}
-		};
-		listener.deleteObserver(observer);
+		Assertions.assertThrows(IllegalArgumentException.class, () -> {
+			Observer observer = new Observer() {
+				@Override
+				public void update(Observable o, Object arg) {
+				}
+			};
+			listener.deleteObserver(observer);
+		});
 	}
 	
 	@Test
@@ -162,6 +172,6 @@ public class RdaListenerTest {
 		when(rdaSubMocked.getMode()).thenReturn(null);
 		listener.deleteObserver(rdaSubMocked);
 		int actualObservrsNumber = listener.countObservers();
-		Assert.assertEquals(0, actualObservrsNumber);
+		Assertions.assertEquals(0, actualObservrsNumber);
 	}
 }

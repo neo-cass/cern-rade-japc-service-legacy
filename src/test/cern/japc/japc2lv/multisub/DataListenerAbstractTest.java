@@ -1,7 +1,7 @@
 package cern.japc.japc2lv.multisub;
 
-import org.junit.Assert;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 
 import cern.japc.core.ParameterException;
 
@@ -42,6 +42,6 @@ public class DataListenerAbstractTest {
 		dataListener.setPropertiesComparator(comparator);
 		SubscriberPropertiesComparable actualComparator = dataListener.getPropertiesComparator();
 		
-		Assert.assertEquals(comparator, actualComparator);
+		Assertions.assertEquals(comparator, actualComparator);
 	}
 }

@@ -3,18 +3,22 @@ package cern.rade.datacoding;
 import java.io.IOException;
 import java.util.ArrayList;
 import cern.japc.core.ParameterException;
-import junit.framework.TestCase;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
-public class DataContainerTest extends TestCase
+import static org.junit.jupiter.api.Assertions.*;
+
+public class DataContainerTest
 {
 
 	DataContainer dataContainer;
 	String dataString;
 
-	protected void setUp()
+	@BeforeEach
+
+	void setUp()
 	        throws Exception
 	{
-		super.setUp();
 
 		ArrayList<DataCluster> list = new ArrayList<DataCluster>();
 
@@ -29,6 +33,8 @@ public class DataContainerTest extends TestCase
 		dataContainer = new DataContainer(ContainerType.ARRAY, list);
 
 	}
+
+	@Test
 
 	public void testGetWriteString()
 	{
@@ -45,6 +51,8 @@ public class DataContainerTest extends TestCase
 			e.printStackTrace();
 		}
 	}
+
+	@Test
 
 	public void testGetWriteStringArr()
 	{
@@ -67,6 +75,8 @@ public class DataContainerTest extends TestCase
 			e.printStackTrace();
 		}
 	}
+
+	@Test
 
 	public void testGetWriteString2DArr()
 	{
@@ -92,6 +102,8 @@ public class DataContainerTest extends TestCase
 		}
 	}
 
+	@Test
+
 	public void testGetWriteBoolean()
 	{
 		String fieldName = "SomeField_Bool";
@@ -107,6 +119,8 @@ public class DataContainerTest extends TestCase
 			e.printStackTrace();
 		}
 	}
+
+	@Test
 
 	public void testGetWriteBooleanArr()
 	{
@@ -129,6 +143,8 @@ public class DataContainerTest extends TestCase
 			e.printStackTrace();
 		}
 	}
+
+	@Test
 
 	public void testGetWriteBoolean2DArr()
 	{
@@ -154,6 +170,8 @@ public class DataContainerTest extends TestCase
 		}
 	}
 
+	@Test
+
 	public void testGetWriteByte()
 	{
 		String fieldName = "SomeField_Byte";
@@ -169,6 +187,8 @@ public class DataContainerTest extends TestCase
 			e.printStackTrace();
 		}
 	}
+
+	@Test
 
 	public void testGetWriteByteArr()
 	{
@@ -191,6 +211,8 @@ public class DataContainerTest extends TestCase
 			e.printStackTrace();
 		}
 	}
+
+	@Test
 
 	public void testGetWriteByte2DArr()
 	{
@@ -216,6 +238,8 @@ public class DataContainerTest extends TestCase
 		}
 	}
 
+	@Test
+
 	public void testGetWriteShort()
 	{
 		String fieldName = "SomeField_Short";
@@ -231,6 +255,8 @@ public class DataContainerTest extends TestCase
 			e.printStackTrace();
 		}
 	}
+
+	@Test
 
 	public void testGetWriteShortArr()
 	{
@@ -253,6 +279,8 @@ public class DataContainerTest extends TestCase
 			e.printStackTrace();
 		}
 	}
+
+	@Test
 
 	public void testGetWriteShort2DArr()
 	{
@@ -278,6 +306,8 @@ public class DataContainerTest extends TestCase
 		}
 	}
 
+	@Test
+
 	public void testGetWriteInt()
 	{
 		String fieldName = "SomeField_Int";
@@ -293,6 +323,8 @@ public class DataContainerTest extends TestCase
 			e.printStackTrace();
 		}
 	}
+
+	@Test
 
 	public void testGetWriteIntArr()
 	{
@@ -315,6 +347,8 @@ public class DataContainerTest extends TestCase
 			e.printStackTrace();
 		}
 	}
+
+	@Test
 
 	public void testGetWriteInt2DArr()
 	{
@@ -340,6 +374,8 @@ public class DataContainerTest extends TestCase
 		}
 	}
 
+	@Test
+
 	public void testGetWriteLong()
 	{
 		String fieldName = "SomeField_Long";
@@ -355,6 +391,8 @@ public class DataContainerTest extends TestCase
 			e.printStackTrace();
 		}
 	}
+
+	@Test
 
 	public void testGetWriteLongArr()
 	{
@@ -376,6 +414,8 @@ public class DataContainerTest extends TestCase
 			e.printStackTrace();
 		}
 	}
+
+	@Test
 
 	public void testGetWriteLong2DArr()
 	{
@@ -399,6 +439,8 @@ public class DataContainerTest extends TestCase
 		}
 	}
 
+	@Test
+
 	public void testGetWriteDouble()
 	{
 		String fieldName = "SomeField_Double";
@@ -414,6 +456,8 @@ public class DataContainerTest extends TestCase
 			e.printStackTrace();
 		}
 	}
+
+	@Test
 
 	public void testGetWriteDoubleArr()
 	{
@@ -435,6 +479,8 @@ public class DataContainerTest extends TestCase
 			e.printStackTrace();
 		}
 	}
+
+	@Test
 
 	public void testGetWriteDouble2DArr()
 	{
@@ -460,6 +506,8 @@ public class DataContainerTest extends TestCase
 		}
 	}
 
+	@Test
+
 	public void testGetWriteFloat()
 	{
 		String fieldName = "SomeField_Float";
@@ -475,6 +523,8 @@ public class DataContainerTest extends TestCase
 			e.printStackTrace();
 		}
 	}
+
+	@Test
 
 	public void testGetWriteFloatArr()
 	{
@@ -497,6 +547,8 @@ public class DataContainerTest extends TestCase
 			e.printStackTrace();
 		}
 	}
+
+	@Test
 
 	public void testGetWriteFloat2DArr()
 	{
@@ -523,6 +575,9 @@ public class DataContainerTest extends TestCase
 			e.printStackTrace();
 		}
 	}
+
+
+	@Test
 
 
 	public void testGetWriteDataCluster() 
@@ -554,6 +609,8 @@ public class DataContainerTest extends TestCase
 		}
 	}
 
+	@Test
+
 	public void testIsFieldCluster() 
 	        throws IOException, ParameterException
 	{
@@ -580,6 +637,8 @@ public class DataContainerTest extends TestCase
 
 	}
 
+	@Test
+
 	public void testToString()
 	        throws IOException
 	{
@@ -601,6 +660,8 @@ public class DataContainerTest extends TestCase
 		assertTrue(clusterData.contains(dblName));
 	}
 
+	@Test
+
 	public void testGetWriteEnum8() 
 	        throws IOException, ParameterException
 	{
@@ -614,6 +675,8 @@ public class DataContainerTest extends TestCase
 		assertEquals(enumValue, dataDecoded);
 	}
 
+	@Test
+
 	public void testGetWriteEnum16()
 	        throws IOException, ParameterException
 	{
@@ -626,6 +689,8 @@ public class DataContainerTest extends TestCase
 		short dataDecoded = dataContainer.getEnum16("enum16");
 		assertEquals(enumValue, dataDecoded);
 	}
+
+	@Test
 
 	public void testGetWriteEnum32()
 	        throws IOException, ParameterException

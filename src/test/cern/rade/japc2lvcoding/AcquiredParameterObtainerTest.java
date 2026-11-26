@@ -1,12 +1,12 @@
 package cern.rade.japc2lvcoding;
 
-import static org.junit.Assert.*;
+import static org.junit.jupiter.api.Assertions.*;
 
 import java.io.IOException;
 import java.util.ArrayList;
 
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 import cern.japc.value.MapParameterValue;
 import cern.japc.core.ParameterException;
@@ -21,7 +21,7 @@ public class AcquiredParameterObtainerTest {
 
 	private AcquiredParameterObtainer acqParameterObtainer = new AcquiredParameterObtainer();
 	
-	@Before
+	@BeforeEach
 	public void setUp() throws Exception {
 	}
 
@@ -38,7 +38,7 @@ public class AcquiredParameterObtainerTest {
 				
 	//	ArrayList<String> fieldNameList = new ArrayList<String>();
 	//	ArrayList<SimpleParameterValue> spvList = new ArrayList<SimpleParameterValue>();
-		MapParameterValue mpV = MapParameterValueFactory.newValue();
+		MapParameterValue mpV = MapParameterValueFactory.newMapParameterValue();
 		
 		SimpleParameterValue spv = SimpleParameterValueFactory.newSimpleParameterValue();
 		acqParameterObtainer.extractParameterValue(dataCluster, mpV, spv, true, "");

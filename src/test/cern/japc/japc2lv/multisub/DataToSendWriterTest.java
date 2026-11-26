@@ -6,11 +6,11 @@ import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.util.concurrent.ConcurrentLinkedQueue;
 
-import junit.framework.Assert;
+import org.junit.jupiter.api.Assertions;
 
-import org.junit.After;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 import cern.japc.core.AcquiredParameterValue;
 import cern.japc.core.Parameter;
@@ -52,12 +52,12 @@ public class DataToSendWriterTest {
 		return rdaSub;
 	}
 	
-	@Before
+	@BeforeEach
 	public void setUp() throws Exception {
 		dataToSendWriter = new DataToSendWriter();
 	}
 
-	@After
+	@AfterEach
 	public void tearDown() throws Exception {
 		dataToSendWriter = null;
 	}
@@ -76,7 +76,7 @@ public class DataToSendWriterTest {
 			byte[] actualMedVedBytes = new byte[medvedBytes.length];
 			bais.read(actualMedVedBytes);
 			for (int i = 0; i < actualMedVedBytes.length; i++) {
-				Assert.assertEquals(medvedBytes[i], actualMedVedBytes[i]);
+				Assertions.assertEquals(medvedBytes[i], actualMedVedBytes[i]);
 			}
 
 			Long length = new Long(data.length);
@@ -86,7 +86,7 @@ public class DataToSendWriterTest {
 			byte[] actualHeadBytes = new byte[headBytes.length];
 			bais.read(actualHeadBytes);
 			for (int i = 0; i < actualMedVedBytes.length; i++) {
-				Assert.assertEquals(headBytes[i], actualHeadBytes[i]);
+				Assertions.assertEquals(headBytes[i], actualHeadBytes[i]);
 			}
 		} catch (IOException e) {
 			e.printStackTrace();
@@ -114,7 +114,7 @@ public class DataToSendWriterTest {
 			ConcurrentLinkedQueue<AcquiredParameterValue> dataToSend = firstElement
 					.getDataToSend();
 			int size = dataToSend.size();
-			Assert.assertEquals(0, size);
+			Assertions.assertEquals(0, size);
 		} catch (ParameterException e) {
 			e.printStackTrace();
 		} catch (IOException e) {
@@ -146,7 +146,7 @@ public class DataToSendWriterTest {
 			ConcurrentLinkedQueue<AcquiredParameterValue> dataToSend = firstElement
 					.getDataToSend();
 			int size = dataToSend.size();
-			Assert.assertEquals(0, size);
+			Assertions.assertEquals(0, size);
 		} catch (ParameterException e) {
 			e.printStackTrace();
 		} catch (IOException e) {

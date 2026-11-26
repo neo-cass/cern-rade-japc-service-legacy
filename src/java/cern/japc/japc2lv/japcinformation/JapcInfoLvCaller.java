@@ -2,7 +2,7 @@ package cern.japc.japc2lv.japcinformation;
 
 import java.io.IOException;
 
-import cern.accsoft.timing.tgm.TgmException;
+import cern.timing.client.TimingException;
 import cern.rade.datacoding.DataContainer;
 import cern.rade.japcnaming.Japc2LvMethod;
 import cern.rade.logging.ContainerLoggingWrapper;
@@ -20,11 +20,11 @@ public class JapcInfoLvCaller {
 	 * @param containerWrapper
 	 * @param outputData
 	 * @throws IOException
-	 * @throws TgmException
+	 * @throws TimingException
 	 */
 	public void readCycleNames(ContainerLoggingWrapper containerWrapper,
 			DataContainer outputData)
-			throws IOException, TgmException {
+			throws IOException, TimingException {
 
 		DataContainer dataContainer = containerWrapper.getDataContainer();
 		String deviceName = dataContainer.getString(Japc2LvMethod.DEVICE_NAME.getMethodName());

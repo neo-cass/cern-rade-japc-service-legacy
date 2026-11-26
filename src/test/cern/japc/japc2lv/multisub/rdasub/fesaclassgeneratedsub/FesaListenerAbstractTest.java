@@ -2,15 +2,15 @@
 //
 ////import static org.mockito.Mockito.when;
 //
-//import static org.junit.Assert.assertEquals;
+//import static org.junit.jupiter.api.Assertions.assertEquals;
 //
 //import java.util.Observable;
 //import java.util.Observer;
 //import java.util.concurrent.ConcurrentLinkedQueue;
 //
-//import org.junit.Assert;
-//import org.junit.Before;
-//import org.junit.Test;
+//import org.junit.jupiter.api.Assertions;
+//import org.junit.jupiter.api.BeforeEach;
+//import org.junit.jupiter.api.Test;
 //
 //import cern.japc.core.AcquiredParameterValue;
 //import cern.japc.core.ParameterException;
@@ -49,7 +49,7 @@
 //		
 //	}
 //	
-//	@Before
+//	@BeforeEach
 //	public void setUp() throws Exception {
 //		fesaSub = makeFesaSub();
 //		
@@ -83,39 +83,39 @@
 //	public void getSetFieldNameTest() {
 //		fesaListenerAbstract.setFieldName(fieldName);
 //		String actualFieldName = fesaListenerAbstract.getFieldName();
-//		Assert.assertNotNull(actualFieldName);
-//		Assert.assertEquals(fieldName, actualFieldName);
+//		Assertions.assertNotNull(actualFieldName);
+//		Assertions.assertEquals(fieldName, actualFieldName);
 //	}
 //
 //	@Test
 //	public void getSetFilterNameTest() {
 //		fesaListenerAbstract.setFilterName(filterName);
 //		String actualFilterName = fesaListenerAbstract.getFilterName();
-//		Assert.assertNotNull(actualFilterName);
-//		Assert.assertEquals(actualFilterName, actualFilterName);
+//		Assertions.assertNotNull(actualFilterName);
+//		Assertions.assertEquals(actualFilterName, actualFilterName);
 //	}
 //
 //	@Test
 //	public void getSetFilterStrValueTest() {
 //		fesaListenerAbstract.setFilterStrValue(filterStrValue);
 //		String actualFilterStrValue = fesaListenerAbstract.getFilterStrValue();
-//		Assert.assertEquals(filterStrValue, actualFilterStrValue);
+//		Assertions.assertEquals(filterStrValue, actualFilterStrValue);
 //	}
 //
 //	@Test
 //	public void getSetPropertyNameTest() {
 //		fesaListenerAbstract.setPropertyName(propertyName);
 //		String actualPropertyName = fesaListenerAbstract.getPropertyName();
-//		Assert.assertNotNull(actualPropertyName);
-//		Assert.assertEquals(propertyName, actualPropertyName);
+//		Assertions.assertNotNull(actualPropertyName);
+//		Assertions.assertEquals(propertyName, actualPropertyName);
 //	}
 //
 //	@Test
 //	public void getSetDeviceNameTest() {
 //		fesaListenerAbstract.setDeviceName(deviceName);
 //		String actualDeviceName = fesaListenerAbstract.getDeviceName();
-//		Assert.assertNotNull(actualDeviceName);
-//		Assert.assertEquals(deviceName, actualDeviceName);
+//		Assertions.assertNotNull(actualDeviceName);
+//		Assertions.assertEquals(deviceName, actualDeviceName);
 //	}
 //
 //	@Test(expected = IllegalArgumentException.class)

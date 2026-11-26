@@ -1,13 +1,15 @@
 package cern.rade.japc2lvcoding;
 
-import static org.junit.Assert.*;
+import static org.junit.jupiter.api.Assertions.*;
 
-import org.junit.Before;
-import org.junit.Test;
-import org.junit.runner.RunWith;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
-import org.mockito.runners.MockitoJUnitRunner;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.junit.jupiter.MockitoExtension;
+import org.mockito.junit.jupiter.MockitoSettings;
+import org.mockito.quality.Strictness;
 
 
 import cern.japc.core.AcquiredParameterValue;
@@ -17,7 +19,10 @@ import cern.rade.datacoding.DataType;
 import static org.mockito.Mockito.*;
 
 
-@RunWith (MockitoJUnitRunner.class)
+@ExtendWith(MockitoExtension.class)
+
+
+@MockitoSettings(strictness = Strictness.LENIENT)
 public class AcquiredParameterParcerTest {
 
 	@Mock private SimpleParameterValue mockedSimpleParamValue;
@@ -26,9 +31,9 @@ public class AcquiredParameterParcerTest {
 	private AcquiredParameterParcer acqParameterParcer = new AcquiredParameterParcer();
 	
 	
-	@Before
+	@BeforeEach
 	public void setUp() throws Exception {
-		MockitoAnnotations.initMocks(AcquiredParameterParcer.class);
+		MockitoAnnotations.openMocks(AcquiredParameterParcer.class);
 	}
 
 	@Test
@@ -63,7 +68,6 @@ public class AcquiredParameterParcerTest {
 		String paramaterName = "some parameter";
 		when(mockedParameterValue.getParameterName()).thenReturn(paramaterName);
 		when(mockedParameterValue.getHeader()).thenReturn(null);
-		when(mockedParameterValue.getStatus()).thenReturn(null);
 		when(mockedParameterValue.getValue()).thenReturn(null);
 		when(mockedParameterValue.getDescriptor()).thenReturn(null);
 		

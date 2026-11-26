@@ -60,10 +60,10 @@ public class ExpiredTokenChekingThread extends Thread
 						+ System.currentTimeMillis());
 
 				logger.debug("token timestamp "
-						+ new Timestamp(token.getRbaToken().getEndTime()
-								.getTime()) + "   "
-						+ token.getRbaToken().getEndTime().getTime() + "\n");
-				if (token.getRbaToken().getEndTime().getTime() < System.currentTimeMillis()) 
+						+ new Timestamp(token.getRbaToken().getExpirationTime()
+								.toEpochMilli()) + "   "
+						+ token.getRbaToken().getExpirationTime().toEpochMilli() + "\n");
+				if (token.getRbaToken().getExpirationTime().toEpochMilli() < System.currentTimeMillis()) 
 				{
 					concurrentLinkedQueue.remove(token);
 					logger.info("Token has been deleted");

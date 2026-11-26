@@ -72,7 +72,7 @@ public class ApvObtainer
 	    }
 		catch(Exception e) 
 		{
-		    throw new ParameterException("NullPointer type = " + e.getMessage());
+		    throw new ParameterException(url, "NullPointer type = " + e.getMessage());
 		}
 
 	    String[] nameArray = new String[ names.size() ];
@@ -140,7 +140,7 @@ public class ApvObtainer
 		}
 		catch (ParameterException e) 
 		{
-			throw new ParameterException(e);
+			throw new ParameterException(url, e);
 		}
 		finally 
 		{
@@ -175,7 +175,7 @@ public class ApvObtainer
         }
         catch (ParameterException e)
         {
-            throw new ParameterException(e);
+            throw new ParameterException(url, e);
         } 
         finally 
         {
@@ -237,7 +237,7 @@ public class ApvObtainer
 		} 
 		catch (ParameterException e)
 		{		    
-			throw new ParameterException(e);
+			throw new ParameterException(url, e);
 		} 
 		finally
 		{
@@ -276,7 +276,7 @@ public class ApvObtainer
         }
         catch (ParameterException e)
         {
-            throw new ParameterException(e);
+            throw new ParameterException(url, e);
         } 
         finally 
         {

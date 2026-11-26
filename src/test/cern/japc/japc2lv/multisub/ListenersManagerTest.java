@@ -2,17 +2,19 @@
 //
 //import java.util.concurrent.ConcurrentLinkedQueue;
 //
-//import junit.framework.Assert;
+//import org.junit.jupiter.api.Assertions;
 //
-//import org.junit.After;
-//import org.junit.AfterClass;
-//import org.junit.Before;
-//import org.junit.BeforeClass;
-//import org.junit.Test;
-//import org.junit.runner.RunWith;
-//import org.mockito.Mock;
+//import org.junit.jupiter.api.AfterEach;
+//import org.junit.jupiter.api.AfterAll;
+//import org.junit.jupiter.api.BeforeEach;
+//import org.junit.jupiter.api.BeforeAll;
+//import org.junit.jupiter.api.Test;
+////import org.mockito.Mock;
 //import org.mockito.MockitoAnnotations;
-//import org.mockito.runners.MockitoJUnitRunner;
+//import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.junit.jupiter.MockitoExtension;
+import org.mockito.junit.jupiter.MockitoSettings;
+import org.mockito.quality.Strictness;
 //import org.springframework.beans.factory.BeanFactory;
 //import org.springframework.beans.factory.access.BeanFactoryLocator;
 //import org.springframework.beans.factory.access.BeanFactoryReference;
@@ -44,18 +46,18 @@
 //	private String subInitTime = String.valueOf(System.currentTimeMillis());
 //	private SubscriberPropertiesComparator propertiesComparator = new SubscriberPropertiesComparator();
 //
-//	@BeforeClass
+//	@BeforeAll
 //	public static void setUpBeforeClass() throws Exception
 //	{
-//		MockitoAnnotations.initMocks(ListenersManager.class);
+//		MockitoAnnotations.openMocks(ListenersManager.class);
 //	}
 //
-//	@AfterClass
+//	@AfterAll
 //	public static void tearDownAfterClass() throws Exception 
 //	{
 //	}
 //
-//	@Before
+//	@BeforeEach
 //	public void setUp() throws Exception {
 //
 //        BeanFactoryLocator bfl = SingletonBeanFactoryLocator.getInstance("cern/all-spring.xml");
@@ -65,7 +67,7 @@
 //		listenersManager = (ListenersManager) beanFactory.getBean("listenersManagerBean");
 //	}
 //
-//	@After
+//	@AfterEach
 //	public void tearDown() throws Exception 
 //	{
 //	}
@@ -78,7 +80,7 @@
 ////		int beforeSize = japcListeners.size();
 ////		listenersManager.addListener(mokedDataListener);
 ////		int size = listenersManager.countListeners();
-////		Assert.assertEquals(beforeSize+1, size);
+////		Assertions.assertEquals(beforeSize+1, size);
 ////	}
 ////
 ////	@Test
@@ -87,11 +89,11 @@
 ////	    int beforeInsert = listenersManager.countListeners();
 ////		listenersManager.addListener(mokedDataListener);
 ////		int afterInsert = listenersManager.countListeners();
-////		Assert.assertEquals(beforeInsert+1, afterInsert);
+////		Assertions.assertEquals(beforeInsert+1, afterInsert);
 ////
 ////		listenersManager.removeListener(mokedDataListener);
 ////		int afterSize = listenersManager.countListeners();
-////		Assert.assertEquals(beforeInsert, afterSize);
+////		Assertions.assertEquals(beforeInsert, afterSize);
 ////	}
 ////
 ////	@Test
@@ -109,7 +111,7 @@
 ////		listenersManager.addListener(rdaListener);
 ////
 ////		RdaListener actualListner = (RdaListener) listenersManager.findListener(rdaSubscriber);
-////	    Assert.assertEquals(rdaListener, actualListner);
+////	    Assertions.assertEquals(rdaListener, actualListner);
 ////	}
 ////
 ////	@Test
@@ -127,7 +129,7 @@
 ////		listenersManager.addListener(blmListener);
 ////
 ////		DataListenerAbstract actualListner = listenersManager.findListener(blmSubscriber);
-////		Assert.assertEquals(blmListener, actualListner);
+////		Assertions.assertEquals(blmListener, actualListner);
 ////	}
 ////
 ////	@Test
@@ -148,6 +150,6 @@
 ////		listenersManager.addListener(rdaListener);
 ////
 ////		DataListenerAbstract actualListener = listenersManager.findListener(anotherSubscriber);
-////		Assert.assertNull(actualListener);
+////		Assertions.assertNull(actualListener);
 ////	}
 //}

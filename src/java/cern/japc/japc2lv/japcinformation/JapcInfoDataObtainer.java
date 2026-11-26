@@ -15,9 +15,9 @@ import cern.accsoft.ccs.ccda.client.model.device.DeviceClass;
 import cern.accsoft.ccs.ccda.client.model.device.DeviceClassInfo;
 import cern.accsoft.ccs.ccda.client.model.device.DeviceClassProperty;
 import cern.accsoft.ccs.ccda.client.model.device.PropertyField;
-import cern.accsoft.timing.tgm.TgmException;
+import cern.timing.client.TimingException;
 import cern.japc.core.DeviceDescriptor;
-import cern.japc.ext.tgm.TgmUtil;
+import cern.tgm.TgmUtil;
 import cern.japc.core.factory.ParameterFactory;
 
 /**
@@ -89,7 +89,7 @@ public class JapcInfoDataObtainer
             if(propcs.get(k).getName().equals(property))
             {
                 
-                List<PropertyField> fields = propcs.get(k).getPropertyFields();
+                List<PropertyField> fields = propcs.get(k).getDataFields();
                 names = new String[fields.size()];
                 datatypes = new String[fields.size()];
                 
@@ -108,17 +108,17 @@ public class JapcInfoDataObtainer
 	 * Gets active cycles
 	 * @param deviceName
 	 * @return
-	 * @throws TgmException
+	 * @throws TimingException
 	 */
 	public String[] readDeviceCycleNames(String deviceName)
-			throws TgmException
+			throws TimingException
 	{
 	    
         //System.setProperty("japc.ccs.descriptors.enabled", "true");        
 
 		DeviceDescriptor deviceDescriptor = ParameterFactory.newInstance()
 				.getDeviceDescriptor(deviceName);
-		String tgmName = deviceDescriptor.getTgmName();
+		String tgmName = deviceDescriptor.getTimingDomain();
 		String[] groups = TgmUtil.getTgmGroups(tgmName);
 		
 	
@@ -143,7 +143,7 @@ public class JapcInfoDataObtainer
 			catch (Exception e)
 			{
 			    LOGGER.error(e.getMessage());
-				throw new TgmException("The cycles coudn't be obtained "
+				throw new TimingException("The cycles coudn't be obtained "
 						+ e.getMessage());
 			}
 		}

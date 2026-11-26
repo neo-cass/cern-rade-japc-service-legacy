@@ -2,14 +2,16 @@
 //
 //import java.util.concurrent.ConcurrentLinkedQueue;
 //
-//import junit.framework.Assert;
+//import org.junit.jupiter.api.Assertions;
 //
-//import org.junit.After;
-//import org.junit.Before;
-//import org.junit.Test;
-//import org.junit.runner.RunWith;
-//import org.mockito.MockitoAnnotations;
-//import org.mockito.runners.MockitoJUnitRunner;
+//import org.junit.jupiter.api.AfterEach;
+//import org.junit.jupiter.api.BeforeEach;
+//import org.junit.jupiter.api.Test;
+////import org.mockito.MockitoAnnotations;
+//import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.junit.jupiter.MockitoExtension;
+import org.mockito.junit.jupiter.MockitoSettings;
+import org.mockito.quality.Strictness;
 //
 //import cern.japc.core.AcquiredParameterValue;
 //import cern.japc.core.ParameterException;
@@ -49,9 +51,9 @@
 //		return subPrototype;
 //	}
 //
-//	@Before
+//	@BeforeEach
 //	public void setUpBeforeClass() throws Exception {
-//		MockitoAnnotations.initMocks(DataListenerFactory.class);
+//		MockitoAnnotations.openMocks(DataListenerFactory.class);
 //		SubscriberPropertiesComparator propertiesComparator = new SubscriberPropertiesComparator();
 //		FesaListenerFactory fesaListenerFactory = new FesaListenerFactory();
 //		dataListenerFactory.setPropertiesComparator(propertiesComparator);
@@ -59,15 +61,15 @@
 //		prototype = createPrototype();
 //	}
 //
-//	@After
+//	@AfterEach
 //	public void tearDownAfterClass() throws Exception {
 //	}
 //
-//	@Before
+//	@BeforeEach
 //	public void setUp() throws Exception {
 //	}
 //
-//	@After
+//	@AfterEach
 //	public void tearDown() throws Exception {
 //	}
 //
@@ -79,7 +81,7 @@
 //				.getDataListener(japcSubscriber);
 //		boolean belongingToDataListener = dataListener
 //				.checkBelongingToDataListener(japcSubscriber);
-//		Assert.assertEquals(true, belongingToDataListener);
+//		Assertions.assertEquals(true, belongingToDataListener);
 //	}
 //
 //	@Test
@@ -90,7 +92,7 @@
 //				.getDataListener(subscriber);
 //		boolean belongingToDataListener = dataListener
 //				.checkBelongingToDataListener(subscriber);
-//		Assert.assertEquals(true, belongingToDataListener);
+//		Assertions.assertEquals(true, belongingToDataListener);
 //	}
 //
 //	@Test
@@ -103,7 +105,7 @@
 //				.getDataListener(subscriber);
 //		boolean belongingToDataListener = dataListener
 //				.checkBelongingToDataListener(subscriber);
-//		Assert.assertEquals(true, belongingToDataListener);
+//		Assertions.assertEquals(true, belongingToDataListener);
 //*/
 //	}
 //
@@ -116,7 +118,7 @@
 //				.getDataListener(subscriber);
 //		boolean belongingToDataListener = dataListener
 //				.checkBelongingToDataListener(subscriber);
-//		Assert.assertEquals(true, belongingToDataListener);
+//		Assertions.assertEquals(true, belongingToDataListener);
 //	}
 //
 //	@Test
@@ -130,7 +132,7 @@
 //				.getDataListener(subscriber);
 //		boolean belongingToDataListener = dataListener
 //				.checkBelongingToDataListener(subscriber);
-//		Assert.assertEquals(true, belongingToDataListener);*/
+//		Assertions.assertEquals(true, belongingToDataListener);*/
 //	}
 //
 //	@Test(expected = IllegalArgumentException.class)

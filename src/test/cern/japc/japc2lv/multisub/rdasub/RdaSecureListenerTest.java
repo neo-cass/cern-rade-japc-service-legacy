@@ -1,22 +1,26 @@
 package cern.japc.japc2lv.multisub.rdasub;
 
-import static org.junit.Assert.*;
+import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.when;
 
-import org.junit.After;
-import org.junit.Assert;
-import org.junit.Before;
-import org.junit.Test;
-import org.junit.runner.RunWith;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.mockito.Mock;
-import org.mockito.runners.MockitoJUnitRunner;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.junit.jupiter.MockitoExtension;
+import org.mockito.junit.jupiter.MockitoSettings;
+import org.mockito.quality.Strictness;
 
 import cern.japc.japc2lv.multisub.Subscription;
 import cern.japc.japc2lv.multisub.SubscriptionPrototype;
 import cern.rade.datacoding.DataCluster;
 import cern.rade.datacoding.DataContainer;
 
-@RunWith(MockitoJUnitRunner.class)
+@ExtendWith(MockitoExtension.class)
+
+@MockitoSettings(strictness = Strictness.LENIENT)
 public class RdaSecureListenerTest extends RdaListenerTest {
 
 	private String password = "rda secure listener password";
@@ -25,13 +29,13 @@ public class RdaSecureListenerTest extends RdaListenerTest {
 	
 	@Mock private RdaSecureSubscription rdaSecureSubMocked; 
 
-	@Before
+	@BeforeEach
 	public void setUp() throws Exception {
 		subscriber =  makeSubscriber();
 		listener = getDataListener((RdaSecureSubscription)subscriber);
 	}
 
-	@After
+	@AfterEach
 	public void tearDown() throws Exception {
 		subscriber = null;
 		listener = null;
@@ -70,7 +74,7 @@ public class RdaSecureListenerTest extends RdaListenerTest {
 		int observrsNumber = listener.countObservers();
 		listener.addObserver(subscriber);
 		int actualObservrsNumber = listener.countObservers();
-		Assert.assertEquals(observrsNumber + 1, actualObservrsNumber);
+		Assertions.assertEquals(observrsNumber + 1, actualObservrsNumber);
 	}
 	
 	
@@ -85,26 +89,26 @@ public class RdaSecureListenerTest extends RdaListenerTest {
 	@Test 
 	public void deleteObserverTest(){
 		int observrsNumber = listener.countObservers();
-		Assert.assertEquals(0, observrsNumber);
+		Assertions.assertEquals(0, observrsNumber);
 		
 		Subscription sub1 = makeSubscriber();
 		listener.addObserver(sub1);
 		int actualObservrsNumber = listener.countObservers();
-		Assert.assertEquals(1, actualObservrsNumber);
+		Assertions.assertEquals(1, actualObservrsNumber);
 		
 		Subscription sub2 = makeSubscriber();
 		listener.addObserver(sub2);
 
 		actualObservrsNumber = listener.countObservers();
-		Assert.assertEquals(2, actualObservrsNumber);
+		Assertions.assertEquals(2, actualObservrsNumber);
 		
 		listener.deleteObserver(sub1);
 		actualObservrsNumber = listener.countObservers();
-		Assert.assertEquals(1, actualObservrsNumber);
+		Assertions.assertEquals(1, actualObservrsNumber);
 		
 		listener.deleteObserver(sub2);
 		actualObservrsNumber = listener.countObservers();
-		Assert.assertEquals(0, actualObservrsNumber);
+		Assertions.assertEquals(0, actualObservrsNumber);
 	}
 
 	@Override
@@ -114,7 +118,7 @@ public class RdaSecureListenerTest extends RdaListenerTest {
 		when(rdaSecureSubMocked.getRequiredTokenId()).thenReturn(0);
 		listener.deleteObserver(rdaSecureSubMocked);
 		int actualObservrsNumber = listener.countObservers();
-		Assert.assertEquals(0, actualObservrsNumber);
+		Assertions.assertEquals(0, actualObservrsNumber);
 	}
 	
 	@Test
@@ -122,7 +126,7 @@ public class RdaSecureListenerTest extends RdaListenerTest {
 		RdaSecureListener rdaSecureListener = (RdaSecureListener) listener;
 		rdaSecureListener.setPassword(password);
 		String actualPassword = rdaSecureListener.getPassword();
-		Assert.assertEquals(password, actualPassword);
+		Assertions.assertEquals(password, actualPassword);
 	}
 	
 	@Test
@@ -130,6 +134,6 @@ public class RdaSecureListenerTest extends RdaListenerTest {
 		RdaSecureListener rdaSecureListener = (RdaSecureListener) listener;
 		rdaSecureListener.setRequiredTokenId(requiredTokenId);
 		long actualRequiredTokenId = rdaSecureListener.getRequiredTokenId();
-		Assert.assertEquals(requiredTokenId, actualRequiredTokenId);
+		Assertions.assertEquals(requiredTokenId, actualRequiredTokenId);
 	}
 }

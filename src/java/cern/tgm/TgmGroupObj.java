@@ -2,7 +2,6 @@ package cern.tgm;
 
 import java.util.ArrayList;
 
-import cern.japc.ext.tgm.TgmUtil;
 
 public class TgmGroupObj {
 

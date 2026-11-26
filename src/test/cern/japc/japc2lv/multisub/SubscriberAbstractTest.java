@@ -4,12 +4,14 @@ package cern.japc.japc2lv.multisub;
 import java.util.Iterator;
 import java.util.Observable;
 import java.util.concurrent.ConcurrentLinkedQueue;
-import org.junit.Assert;
-import org.junit.Before;
-import org.junit.Test;
-import org.junit.runner.RunWith;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.mockito.Mock;
-import org.mockito.runners.MockitoJUnitRunner;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.junit.jupiter.MockitoExtension;
+import org.mockito.junit.jupiter.MockitoSettings;
+import org.mockito.quality.Strictness;
 import cern.japc.core.AcquiredParameterValue;
 import cern.japc.japc2lv.mode.Mode;
 import cern.rade.datacoding.DataCluster;
@@ -19,7 +21,8 @@ import cern.rade.datacoding.DataContainer;
  * @author vshaipov
  *
  */
-@RunWith(MockitoJUnitRunner.class)
+@ExtendWith(MockitoExtension.class)
+@MockitoSettings(strictness = Strictness.LENIENT)
 public class SubscriberAbstractTest {
 	protected Subscription subscriber;
 	protected String url = "subscriber abstract url";
@@ -45,7 +48,7 @@ public class SubscriberAbstractTest {
 		return subPrototype;
 	}
 	
-	@Before
+	@BeforeEach
 	public void setUp(){
 		SubscriptionPrototype prototype = createPrototype();
 		subscriber = new Subscription(prototype, dataToSend) {				
@@ -56,7 +59,7 @@ public class SubscriberAbstractTest {
 	public void getSetSunInitTime(){
 		subscriber.setSubInitTime(subInitTime);
 		String actualInitTime = subscriber.getSubInitTime();
-		Assert.assertEquals(subInitTime, actualInitTime);
+		Assertions.assertEquals(subInitTime, actualInitTime);
 	}
 	
 	@Test
@@ -70,14 +73,16 @@ public class SubscriberAbstractTest {
 		while (expIter.hasNext()){
 			AcquiredParameterValue expectedApv = expIter.next();
 			AcquiredParameterValue actualApv = actualIterator.next();
-			Assert.assertEquals(expectedApv, actualApv);
+			Assertions.assertEquals(expectedApv, actualApv);
 		}
 	}
 	
-	@Test (expected = IllegalArgumentException.class)
+	@Test
 	public void updateIllegalArgumentExceptionTest(){
-		Observable o = new Observable();
-		subscriber.update(o, o);
+		Assertions.assertThrows(IllegalArgumentException.class, () -> {
+			Observable o = new Observable();
+			subscriber.update(o, o);
+		});
 	}
 	
 	@Test
@@ -85,13 +90,13 @@ public class SubscriberAbstractTest {
 		dataToSend.add(apvMocked);
 		subscriber.setDataToSend(dataToSend);
 		ConcurrentLinkedQueue<AcquiredParameterValue> actualDataToSend = subscriber.getDataToSend();
-		Assert.assertEquals(1, actualDataToSend.size());
+		Assertions.assertEquals(1, actualDataToSend.size());
 		Iterator<AcquiredParameterValue> expIter = dataToSend.iterator();
 		Iterator<AcquiredParameterValue> actIter = actualDataToSend.iterator();
 		while (expIter.hasNext()){
 			AcquiredParameterValue expectedApv = expIter.next();
 			AcquiredParameterValue actualApv = actIter.next();
-			Assert.assertEquals(expectedApv, actualApv);
+			Assertions.assertEquals(expectedApv, actualApv);
 		}
 	}
 	
@@ -99,41 +104,41 @@ public class SubscriberAbstractTest {
 	public void getSetAppNameTest(){
 		subscriber.setApplicationName(applicationName);
 		String actualAppName = subscriber.getApplicationName();
-		Assert.assertEquals(applicationName, actualAppName);
+		Assertions.assertEquals(applicationName, actualAppName);
 	}
 	
 	@Test
 	public void getSetUserNameTest(){
 		subscriber.setUserName(userName);
 		String actualUserName = subscriber.getUserName();
-		Assert.assertEquals(userName, actualUserName);
+		Assertions.assertEquals(userName, actualUserName);
 	}
 	
 	@Test
 	public void getSetgetClientMachineNameTest(){
 		subscriber.setClientMachineName(clientMachineName);
 		String actualClientMachineName = subscriber.getClientMachineName();
-		Assert.assertEquals(clientMachineName, actualClientMachineName);
+		Assertions.assertEquals(clientMachineName, actualClientMachineName);
 	}
 	
 	@Test
 	public void getNotificationTimeTest(){
 		subscriber.setNotificationTime(notificationTime);
 		long actualNotificationTime = subscriber.getNotificationTime();
-		Assert.assertEquals(notificationTime, actualNotificationTime);
+		Assertions.assertEquals(notificationTime, actualNotificationTime);
 	}
 	
 	@Test
 	public void getSetSubIdTest(){
 		subscriber.setSubId(subId);
 		long actualSubId = subscriber.getSubId();
-		Assert.assertEquals(subId, actualSubId);
+		Assertions.assertEquals(subId, actualSubId);
 	}
 	
 	@Test
 	public void getSetSubUrlTest(){
 		subscriber.setUrl(url);
 		String actualUrl = subscriber.getUrl();
-		Assert.assertEquals(url, actualUrl);
+		Assertions.assertEquals(url, actualUrl);
 	}
 }

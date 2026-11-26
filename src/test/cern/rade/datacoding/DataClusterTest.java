@@ -1,8 +1,13 @@
 package cern.rade.datacoding;
 
-import junit.framework.TestCase;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
-public class DataClusterTest extends TestCase {
+import static org.junit.jupiter.api.Assertions.*;
+
+public class DataClusterTest {
+
+	@Test
 
 	public void testDataCluster() {
 		String fieldName = "SomeName";

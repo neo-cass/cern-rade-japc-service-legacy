@@ -4,13 +4,15 @@
 //import java.util.Observable;
 //import java.util.concurrent.ConcurrentLinkedQueue;
 //
-//import org.junit.After;
-//import org.junit.Assert;
-//import org.junit.Before;
-//import org.junit.Test;
-//import org.junit.runner.RunWith;
-//import org.mockito.Mock;
-//import org.mockito.runners.MockitoJUnitRunner;
+//import org.junit.jupiter.api.AfterEach;
+//import org.junit.jupiter.api.Assertions;
+//import org.junit.jupiter.api.BeforeEach;
+//import org.junit.jupiter.api.Test;
+////import org.mockito.Mock;
+//import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.junit.jupiter.MockitoExtension;
+import org.mockito.junit.jupiter.MockitoSettings;
+import org.mockito.quality.Strictness;
 //
 ////import cern.fesa.japc.ofsulhc.bean.OfsulhcOrbitBean;
 //import cern.japc.core.AcquiredParameterValue;
@@ -45,13 +47,13 @@
 //
 //	private FesaSubscription fesaSubscriber;
 //	
-//	@Before
+//	@BeforeEach
 //	public void setUp() throws Exception {
 //		url = FesaUrl.TEST.getUrl();
 //		fesaSubscriber = makeSubscriber();
 //	}
 //
-//	@After
+//	@AfterEach
 //	public void tearDown() throws Exception {
 //		fesaSubscriber = null;
 //	}
@@ -85,7 +87,7 @@
 //		while (expIter.hasNext()) {
 //			AcquiredParameterValue expectedApv = expIter.next();
 //			AcquiredParameterValue actualApv = actualIterator.next();
-//			Assert.assertEquals(expectedApv, actualApv);
+//			Assertions.assertEquals(expectedApv, actualApv);
 //		}*/
 //	}
 //
@@ -100,46 +102,46 @@
 //	public void getSetFilterNameTest(){
 //		fesaSubscriber.setFilterName(filterName);
 //		String actualFilterName = fesaSubscriber.getFilterName();
-//		Assert.assertNotNull(actualFilterName);
-//		Assert.assertEquals(actualFilterName, actualFilterName);
+//		Assertions.assertNotNull(actualFilterName);
+//		Assertions.assertEquals(actualFilterName, actualFilterName);
 //	}
 //	
 //	@Test
 //	public void getSetFilterStrValueTest(){
 //		fesaSubscriber.setFilterStrValue(filterStrValue);
 //		String actualFilterStrValue = fesaSubscriber.getFilterStrValue();
-//		Assert.assertEquals(filterStrValue, actualFilterStrValue);
+//		Assertions.assertEquals(filterStrValue, actualFilterStrValue);
 //	}
 //	
 //	@Test
 //	public void getSetFieldNameTest(){
 //		fesaSubscriber.setFieldName(fieldName);
 //		String actualFieldName = fesaSubscriber.getFieldName();
-//		Assert.assertNotNull(actualFieldName);
-//		Assert.assertEquals(fieldName, actualFieldName);
+//		Assertions.assertNotNull(actualFieldName);
+//		Assertions.assertEquals(fieldName, actualFieldName);
 //	}
 //
 //	@Test
 //	public void getSetPropertyNameTest(){
 //		fesaSubscriber.setPropertyName(propertyName);
 //		String actualPropertyName = fesaSubscriber.getPropertyName();
-//		Assert.assertNotNull(actualPropertyName);
-//		Assert.assertEquals(propertyName, actualPropertyName);
+//		Assertions.assertNotNull(actualPropertyName);
+//		Assertions.assertEquals(propertyName, actualPropertyName);
 //	}
 //
 //	@Test
 //	public void getSetDeviceNameTest(){
 //		fesaSubscriber.setDeviceName(deviceName);
 //		String actualDeviceName = fesaSubscriber.getDeviceName();
-//		Assert.assertNotNull(actualDeviceName);
-//		Assert.assertEquals(deviceName, actualDeviceName);
+//		Assertions.assertNotNull(actualDeviceName);
+//		Assertions.assertEquals(deviceName, actualDeviceName);
 //	}
 //	
 //	@Test
 //	public void getSetModeTest(){
 //		fesaSubscriber.setMode(mode);
 //		Mode actualMode = fesaSubscriber.getMode();
-//		Assert.assertNotNull(actualMode);
-//		Assert.assertEquals(mode, actualMode);
+//		Assertions.assertNotNull(actualMode);
+//		Assertions.assertEquals(mode, actualMode);
 //	}
 //}

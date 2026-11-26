@@ -1,22 +1,22 @@
 package cern.japc.japc2lv.multisub.rdasub;
 
-import org.junit.After;
-import org.junit.Assert;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 public class RdaSecureSubscriberTest extends RdaSubscriberTest {
 	protected String password = "rda secure subscriber password";
 	protected int requiredTokenId = 21312312;
 
 	@Override
-	@Before
+	@BeforeEach
 	public void setUp() {
 		subscriber = new RdaSecureSubscription(createPrototype(), dataToSend, password, requiredTokenId);
 	}
 
 	@Override
-	@After
+	@AfterEach
 	public void tearDown() throws Exception {
 		subscriber = null;
 	}
@@ -26,8 +26,8 @@ public class RdaSecureSubscriberTest extends RdaSubscriberTest {
 		RdaSecureSubscription rdaSecureSubscriber = (RdaSecureSubscription) subscriber;
 		rdaSecureSubscriber.setPassword(password);
 		String actualPassword = rdaSecureSubscriber.getPassword();
-		Assert.assertNotNull(actualPassword);
-		Assert.assertEquals(password, actualPassword);
+		Assertions.assertNotNull(actualPassword);
+		Assertions.assertEquals(password, actualPassword);
 	}
 	
 	@Test
@@ -35,7 +35,7 @@ public class RdaSecureSubscriberTest extends RdaSubscriberTest {
 		RdaSecureSubscription rdaSecureSubscriber = (RdaSecureSubscription) subscriber;
 		rdaSecureSubscriber.setRequiredTokenId(requiredTokenId);
 		long actualRequiredTokenId = rdaSecureSubscriber.getRequiredTokenId();
-		Assert.assertEquals(true, actualRequiredTokenId > 0);
-		Assert.assertEquals(requiredTokenId, actualRequiredTokenId);
+		Assertions.assertEquals(true, actualRequiredTokenId > 0);
+		Assertions.assertEquals(requiredTokenId, actualRequiredTokenId);
 	}
 }

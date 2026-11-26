@@ -1,17 +1,19 @@
 package cern.japc.japc2lv.multisub;
 
 import static org.mockito.Mockito.when;
-import junit.framework.Assert;
+import org.junit.jupiter.api.Assertions;
 
-import org.junit.After;
-import org.junit.AfterClass;
-import org.junit.Before;
-import org.junit.BeforeClass;
-import org.junit.Test;
-import org.junit.runner.RunWith;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
-import org.mockito.runners.MockitoJUnitRunner;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.junit.jupiter.MockitoExtension;
+import org.mockito.junit.jupiter.MockitoSettings;
+import org.mockito.quality.Strictness;
 
 import cern.japc.japc2lv.multisub.rdasub.RdaListener;
 import cern.japc.japc2lv.multisub.rdasub.RdaSecureListener;
@@ -25,7 +27,8 @@ import cern.japc.japc2lv.multisub.rdasub.RdaSubscription;
  * @author vshaipov
  *
  */
-@RunWith(MockitoJUnitRunner.class)
+@ExtendWith(MockitoExtension.class)
+@MockitoSettings(strictness = Strictness.LENIENT)
 public class SubscriberPropertiesComparatorTest{
 	private SubscriberPropertiesComparator spc = new SubscriberPropertiesComparator(); 
 	@Mock private RdaListener rdaListener;
@@ -42,20 +45,20 @@ public class SubscriberPropertiesComparatorTest{
 	@Mock private DipSubscriber dipSubscriber;
 	*/
 
-	@BeforeClass
+	@BeforeAll
 	public static void setUpBeforeClass() throws Exception {
-		MockitoAnnotations.initMocks(SubscriberPropertiesComparator.class);
+		MockitoAnnotations.openMocks(SubscriberPropertiesComparator.class);
 	}
 
-	@AfterClass
+	@AfterAll
 	public static void tearDownAfterClass() throws Exception {
 	}
 
-	@Before
+	@BeforeEach
 	public void setUp() throws Exception {
 	}
 
-	@After
+	@AfterEach
 	public void tearDown() throws Exception {
 	}
 
@@ -64,7 +67,7 @@ public class SubscriberPropertiesComparatorTest{
 		when(rdaListener.getUrl()).thenReturn("url1");
 		when(rdaSubscriber.getUrl()).thenReturn("url2");
 		boolean actual = spc.checkBelongingToJapcSubscriberListener(rdaListener, rdaSubscriber);
-		Assert.assertEquals(false, actual);
+		Assertions.assertEquals(false, actual);
 	}
 	
 	@Test
@@ -72,7 +75,7 @@ public class SubscriberPropertiesComparatorTest{
 		when(rdaSecureListener.getUrl()).thenReturn("url1");
 		when(rdaSecureSubscriber.getUrl()).thenReturn("url2");
 		boolean actual = spc.checkBelongingToJapcSecureSubscriberListener(rdaSecureListener, rdaSecureSubscriber);
-		Assert.assertEquals(false, actual);
+		Assertions.assertEquals(false, actual);
 	}
 	
 //	@Test
@@ -80,7 +83,7 @@ public class SubscriberPropertiesComparatorTest{
 //		when(fesaSecureListener.getFilterName()).thenReturn("filterName1");
 //		when(fesaSecureSubscriber.getFilterName()).thenReturn("filterName2");
 //		boolean actual = spc.checkBelongingToFesaSecureSubscriberListener(fesaSecureListener, fesaSecureSubscriber);
-//		Assert.assertEquals(false, actual);
+//		Assertions.assertEquals(false, actual);
 //	}
 //	
 
@@ -92,7 +95,7 @@ public class SubscriberPropertiesComparatorTest{
 		when(dipListener.getUrl()).thenReturn("url1");
 		when(dipSubscriber.getUrl()).thenReturn("url2");
 		boolean actual = spc.checkBelongingToDipSubscriberListener(dipListener, dipSubscriber);
-		Assert.assertEquals(false, actual);
+		Assertions.assertEquals(false, actual);
 		*/
 	}
 }

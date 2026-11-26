@@ -14,9 +14,14 @@ import cern.rade.datacoding.encoderdecoder.DataContainerEncoder;
 import cern.rade.datacoding.encoderdecoder.DataDecoder;
 import cern.rade.datacoding.encoderdecoder.DataEncoder;
 
-import junit.framework.TestCase;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
-public class DataCodingTest extends TestCase {
+import static org.junit.jupiter.api.Assertions.*;
+
+public class DataCodingTest {
+
+	@Test
 
 	public void testDataClusterCodingAsArray() throws ParameterException {
 		ArrayList<DataCluster> list = new ArrayList<DataCluster>();
@@ -54,6 +59,8 @@ public class DataCodingTest extends TestCase {
 		}
 	}
 
+	@Test
+
 	public void testIntCoding(){
 		int value = 22145;
 		try {
@@ -81,6 +88,8 @@ public class DataCodingTest extends TestCase {
 		}
 	}
 
+	@Test
+
 	public void testIntArrCoding(){
 		int[] arr = {14, 34, 224};
 		try {
@@ -103,6 +112,8 @@ public class DataCodingTest extends TestCase {
 			e.printStackTrace();
 		}
 	}
+
+	@Test
 
 	public void testInt2DArrCoding(){
 		int[][] arr = {{3,4,5,67,456546}, {4,5,23,56,546}, {123,7567,34534,234,234}};
@@ -130,6 +141,8 @@ public class DataCodingTest extends TestCase {
 		}
 	}
 
+	@Test
+
 	public void testShortCoding(){
 		short value = 27368;
 		try {
@@ -149,6 +162,8 @@ public class DataCodingTest extends TestCase {
 			e.printStackTrace();
 		}
 	}
+
+	@Test
 
 	public void testShortArrCoding(){
 		short[] arr = {3,4,5,67,6546};
@@ -172,6 +187,8 @@ public class DataCodingTest extends TestCase {
 			e.printStackTrace();
 		}
 	}
+
+	@Test
 
 	public void testShort2DArrCoding(){
 		short[][] arr = {{3,4,5,67,5646}, {4,5,23,56,546}, {123,7567,4534,234,234}};
@@ -199,6 +216,8 @@ public class DataCodingTest extends TestCase {
 		}
 	}
 
+	@Test
+
 	public void testByteCoding(){
 		byte value = 68;
 		try {
@@ -218,6 +237,8 @@ public class DataCodingTest extends TestCase {
 			e.printStackTrace();
 		}
 	}
+
+	@Test
 
 	public void testByteArrCoding(){
 		byte[] arr = {3,4,5,67,66};
@@ -241,6 +262,8 @@ public class DataCodingTest extends TestCase {
 			e.printStackTrace();
 		}
 	}
+
+	@Test
 
 	public void testByte2DArrCoding(){
 		byte [][] arr = {{3,4,5,67,56}, {4,5,23,56,56}, {123,77,44,2,24}};
@@ -268,6 +291,8 @@ public class DataCodingTest extends TestCase {
 		}
 	}
 
+	@Test
+
 	public void testLongCoding(){
 		long value = 68;
 		try {
@@ -287,6 +312,8 @@ public class DataCodingTest extends TestCase {
 			e.printStackTrace();
 		}
 	}
+
+	@Test
 
 	public void testLongArrCoding(){
 		long[] arr = {3,4,5,67,66};
@@ -310,6 +337,8 @@ public class DataCodingTest extends TestCase {
 			e.printStackTrace();
 		}
 	}
+
+	@Test
 
 	public void testLong2DArrCoding(){
 		long [][] arr = {{3,4,5,67,56}, {4,5,23,56,56}, {123,77,44,2,24}};
@@ -337,6 +366,8 @@ public class DataCodingTest extends TestCase {
 		}
 	}
 
+	@Test
+
 	public void testFloatCoding(){
 		float value = 68.2f;
 		try {
@@ -356,6 +387,8 @@ public class DataCodingTest extends TestCase {
 			e.printStackTrace();
 		}
 	}
+
+	@Test
 
 	public void testFloatArrCoding(){
 		float[] arr = {3,4,5,67,66.89f};
@@ -379,6 +412,8 @@ public class DataCodingTest extends TestCase {
 			e.printStackTrace();
 		}
 	}
+
+	@Test
 
 	public void testFloat2DArrCoding(){
 		float [][] arr = {{3,4,5,67,56}, {4,5,23,56,56}, {12.9f,77,44,2,24}};
@@ -406,6 +441,8 @@ public class DataCodingTest extends TestCase {
 		}
 	}
 
+	@Test
+
 	public void testDoubleCoding(){
 		double value = 68.2;
 		try {
@@ -425,6 +462,8 @@ public class DataCodingTest extends TestCase {
 			e.printStackTrace();
 		}
 	}
+
+	@Test
 
 	public void testDoubleArrCoding(){
 		double[] arr = {3,4,5,67,66.89f};
@@ -448,6 +487,8 @@ public class DataCodingTest extends TestCase {
 			e.printStackTrace();
 		}
 	}
+
+	@Test
 
 	public void testDouble2DArrCoding(){
 		double [][] arr = {{3,4,5,67,56}, {4,5,23,56,56}, {12.9f,77,44,2,24}};
@@ -475,6 +516,8 @@ public class DataCodingTest extends TestCase {
 		}
 	}
 
+	@Test
+
 	public void testBooleanCoding(){
 		boolean value = true;
 		try {
@@ -494,6 +537,8 @@ public class DataCodingTest extends TestCase {
 			e.printStackTrace();
 		}
 	}
+
+	@Test
 
 	public void testBooleanArrCoding(){
 		boolean[] arr = {true, false, true};
@@ -517,6 +562,8 @@ public class DataCodingTest extends TestCase {
 			e.printStackTrace();
 		}
 	}
+
+	@Test
 
 	public void testBoolean2DArrCoding(){
 		boolean [][] arr = {{true,false,true}, {false,false,false}, {true,true,true}};
@@ -544,6 +591,8 @@ public class DataCodingTest extends TestCase {
 		}
 	}
 
+	@Test
+
 	public void testStringCoding(){
 		String value = "dfjsdhgfjhsdgfjsdgjfhg";
 		try {
@@ -563,6 +612,8 @@ public class DataCodingTest extends TestCase {
 			e.printStackTrace();
 		}
 	}
+
+	@Test
 
 	public void testStringArrCoding(){
 		String[] arr = {"asiduoiasudoiaudogjh","","asuydiuaysd"};
@@ -586,6 +637,8 @@ public class DataCodingTest extends TestCase {
 			e.printStackTrace();
 		}
 	}
+
+	@Test
 
 	public void testString2DArrCoding(){
 		String [][] arr = {{"euiaou", "ldsifjlsdf", "dsfioisdufoisd"}, {"dljfhshfkjs", "skjdfhkj", "lfhksjhfkj"}};
@@ -614,11 +667,16 @@ public class DataCodingTest extends TestCase {
 	}
 
 
+	@Test
+
+
 	public void testBooleanEncodingDecoding() throws IOException{
 		boolean bool = true;
 		byte[] data = DataEncoder.encodeBoolean(bool);
 		assertEquals(bool, DataDecoder.decodeBoolean(data));
 	}
+
+	@Test
 
 	public void testBooleanArrEncodingDecoding() throws IOException{
 
@@ -629,6 +687,8 @@ public class DataCodingTest extends TestCase {
 		for (int i=0; i<boolArr.length; i++)
 			assertEquals(boolArr[i], boolArrDecoded[i]);
 	}
+
+	@Test
 
 	public void testBoolean2DArrEncodingDecoding() throws IOException{
 		boolean[][] bool2DArr = {{true, false, false}, {true, true, false}};
@@ -642,11 +702,15 @@ public class DataCodingTest extends TestCase {
 		}
 	}
 
+	@Test
+
 	public void testIntEncodingDecoding() throws IOException{
 		int value = 1;
 		byte[] data = DataEncoder.encodeInt(value);
 		assertEquals(value, DataDecoder.decodeInt(data));
 	}
+
+	@Test
 
 	public void testIntArrEncodingDecoding() throws IOException{
 
@@ -657,6 +721,8 @@ public class DataCodingTest extends TestCase {
 		for (int i=0; i<arr.length; i++)
 			assertEquals(arr[i], arrDecoded[i]);
 	}
+
+	@Test
 
 	public void testInt2DArrEncodingDecoding() throws IOException{
 		int[][] arr2D = {{1213, 123123, 435345}, {34535, 345345, 435345}};
@@ -670,11 +736,15 @@ public class DataCodingTest extends TestCase {
 		}
 	}
 
+	@Test
+
 	public void testShortEncodingDecoding() throws IOException{
 		short value = 2313;
 		byte[] data = DataEncoder.encodeShort(value);
 		assertEquals(value, DataDecoder.decodeShort(data));
 	}
+
+	@Test
 
 	public void testShortArrEncodingDecoding() throws IOException{
 
@@ -685,6 +755,8 @@ public class DataCodingTest extends TestCase {
 		for (int i=0; i<arr.length; i++)
 			assertEquals(arr[i], arrDecoded[i]);
 	}
+
+	@Test
 
 	public void testShort2DArrEncodingDecoding() throws IOException{
 		short[][] arr2D = {{23424, 646, 5464}, {32434, 5757, 234}};
@@ -698,11 +770,15 @@ public class DataCodingTest extends TestCase {
 		}
 	}
 
+	@Test
+
 	public void testLongEncodingDecoding() throws IOException{
 		long value = 2313;
 		byte[] data = DataEncoder.encodeLong(value);
 		assertEquals(value, DataDecoder.decodeLong(data));
 	}
+
+	@Test
 
 	public void testLongArrEncodingDecoding() throws IOException{
 
@@ -713,6 +789,8 @@ public class DataCodingTest extends TestCase {
 		for (int i=0; i<arr.length; i++)
 			assertEquals(arr[i], arrDecoded[i]);
 	}
+
+	@Test
 
 	public void testLong2DArrEncodingDecoding() throws IOException{
 		long[][] arr2D = {{23424, 646, 5464}, {32434, 5757, 234}};
@@ -726,11 +804,15 @@ public class DataCodingTest extends TestCase {
 		}
 	}
 
+	@Test
+
 	public void testByteEncodingDecoding() throws IOException{
 		byte value = 23;
 		byte[] data = DataEncoder.encodeByte(value);
 		assertEquals(value, DataDecoder.decodeByte(data));
 	}
+
+	@Test
 
 	public void testByteArrEncodingDecoding() throws IOException{
 
@@ -741,6 +823,8 @@ public class DataCodingTest extends TestCase {
 		for (int i=0; i<arr.length; i++)
 			assertEquals(arr[i], arrDecoded[i]);
 	}
+
+	@Test
 
 	public void testByte2DArrEncodingDecoding() throws IOException{
 		byte[][] arr2D = {{23, 46, 54}, {34, 5, 24}};
@@ -754,11 +838,15 @@ public class DataCodingTest extends TestCase {
 		}
 	}
 
+	@Test
+
 	public void testFloatEncodingDecoding() throws IOException{
 		float value = 2313;
 		byte[] data = DataEncoder.encodeFloat(value);
 		assertEquals(value, DataDecoder.decodeFloat(data));
 	}
+
+	@Test
 
 	public void testFloatArrEncodingDecoding() throws IOException{
 
@@ -769,6 +857,8 @@ public class DataCodingTest extends TestCase {
 		for (int i=0; i<arr.length; i++)
 			assertEquals(arr[i], arrDecoded[i]);
 	}
+
+	@Test
 
 	public void testFloat2DArrEncodingDecoding() throws IOException{
 		float[][] arr2D = {{23424, 646, 5464}, {32434, 5757, 234}};
@@ -782,11 +872,15 @@ public class DataCodingTest extends TestCase {
 		}
 	}
 
+	@Test
+
 	public void testDoubleEncodingDecoding() throws IOException{
 		double value = 2313;
 		byte[] data = DataEncoder.encodeDouble(value);
 		assertEquals(value, DataDecoder.decodeDouble(data));
 	}
+
+	@Test
 
 	public void testDoubleArrEncodingDecoding() throws IOException{
 
@@ -797,6 +891,8 @@ public class DataCodingTest extends TestCase {
 		for (int i=0; i<arr.length; i++)
 			assertEquals(arr[i], arrDecoded[i]);
 	}
+
+	@Test
 
 	public void testDouble2DArrEncodingDecoding() throws IOException{
 		double[][] arr2D = {{23424, 646, 5464}, {32434, 5757, 234}};
@@ -810,11 +906,15 @@ public class DataCodingTest extends TestCase {
 		}
 	}
 
+	@Test
+
 	public void testStringEncodingDecoding() throws IOException{
 		String value = "jhgjhgfjhsdgjfhgsdjhfgsjdf";
 		byte[] data = DataEncoder.encodeString(value);
 		assertEquals(value, DataDecoder.decodeString(data));
 	}
+
+	@Test
 
 	public void testStringArrEncodingDecoding() throws IOException{
 
@@ -825,6 +925,8 @@ public class DataCodingTest extends TestCase {
 		for (int i=0; i<arr.length; i++)
 			assertEquals(arr[i], arrDecoded[i]);
 	}
+
+	@Test
 
 	public void testString2DArrEncodingDecoding() throws IOException{
 		String[][] arr2D = {{"sdfhgsdfgsdhfgs", "ksdfoyiuyjhgvjhs", "sdkfjhsjkdfhksjdfh"},

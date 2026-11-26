@@ -9,7 +9,7 @@ import cern.japc.core.AcquiredParameterValue;
 import cern.japc.value.EnumItem;
 import cern.japc.value.EnumItemSet;
 import cern.japc.value.EnumType;
-import cern.japc.value.EnumTypeBitSize;
+import cern.japc.value.EnumRepresentation;
 import cern.japc.value.MapParameterValue;
 import cern.japc.core.ParameterException;
 import cern.japc.value.ParameterValue;
@@ -18,7 +18,6 @@ import cern.japc.value.SimpleParameterValue;
 import cern.japc.value.Type;
 import cern.japc.value.ValueDescriptor;
 import cern.japc.core.ValueHeader;
-import cern.japc.value.ValueStatus;
 import cern.japc.value.ValueType;
 import cern.rade.datacoding.DataType;
 
@@ -94,7 +93,7 @@ public class AcquiredParameterParcer
 		}
 		else
 		{
-			throw new ParameterException("Unknown type of parameter. Type = " + type.toString());
+			throw new ParameterException(apv.getParameterName(), "Unknown type of parameter. Type = " + type.toString());
 		}
 	}
 
@@ -136,7 +135,7 @@ public class AcquiredParameterParcer
 		    //fieldData.setValue((int)simpleParameterValue.getEnumItem().getCode());
 		    
 		    
-		    EnumTypeBitSize enumBitSize = simpleParameterValue.getEnumItem().getEnumType().getBitSize();
+		    EnumRepresentation enumBitSize = simpleParameterValue.getEnumItem().getEnumType().getRepresentation();
 		    EnumItem eis = simpleParameterValue.getEnumItem();
 
 		    //fieldData.setFieldType(DataType.INT);
@@ -169,7 +168,7 @@ public class AcquiredParameterParcer
 		}
 		else if(vt.equals(ValueType.ENUM_SET_ARRAY)){
 			EnumItemSet[] enumItems = simpleParameterValue.getEnumItemSets();
-			switch(enumItems[0].getEnumType().getBitSize()){
+			switch(enumItems[0].getEnumType().getRepresentation()){
 					case BYTE:
 						setByteArray(fieldData, enumItems);
 						break;
@@ -193,7 +192,7 @@ public class AcquiredParameterParcer
 	    else if(vt.equals(ValueType.ENUM_SET))
 	    {
 			EnumItemSet eis = simpleParameterValue.getEnumItemSet();
-			EnumTypeBitSize enumBitSize = eis.getEnumType().getBitSize();
+			EnumRepresentation enumBitSize = eis.getEnumType().getRepresentation();
 
 
 			switch (enumBitSize) {
@@ -527,11 +526,9 @@ public class AcquiredParameterParcer
 			}
 		}
 
-		ValueStatus status = apv.getStatus();
-		if (status != null)
-		{
-			dataInfo.setStatus(status.toString());
-		}
+		// the JAPC LS3 baseline AcquiredParameterValue has no status any more (errors are thrown): "none" is what a
+		// value without problems has always reported
+		dataInfo.setStatus("none");
 
 		ParameterValue parameterValue = apv.getValue();
 		if (parameterValue != null) 
