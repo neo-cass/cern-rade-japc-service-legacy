@@ -129,3 +129,8 @@ java {
 tasks.withType(Javadoc).configureEach {
 	options.addStringOption('Xdoclint:none', '-quiet')
 }
+
+// Spring 6.1+ reads advice parameter names only from -parameters (the AspectJ advice in cern.rade.logging binds args(action, ..))
+tasks.withType(JavaCompile).configureEach {
+	options.compilerArgs << '-parameters'
+}
