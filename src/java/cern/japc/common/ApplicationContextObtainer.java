@@ -24,7 +24,6 @@ public class ApplicationContextObtainer {
     // private constructor restricted to this class itself 
     private ApplicationContextObtainer() 
     { 
-        System.out.println("########## Calling App Context ###########");
         ctx = new ClassPathXmlApplicationContext("classpath:japc-app.xml");
     } 
   

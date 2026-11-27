@@ -44,7 +44,6 @@ public class SubscriberTimeoutChecker implements Runnable
 			throws DipException
 	{
 		ConcurrentLinkedQueue<Subscription> subscribers = client.getSubscribers();
-		System.out.println("CHECKTOREMOVEEXPIREDSUBSCRIBERS");
 		for (Subscription subscriber : subscribers)
 		{
 			if (System.currentTimeMillis() - subscriber.getNotificationTime() > SUB_CHEKER_TIMEOUT)
@@ -57,10 +56,8 @@ public class SubscriberTimeoutChecker implements Runnable
 		// Fix for lvclient which exist without any subscriptons (in case of crash before creating a sub)
         if (subscribers.size() == 0)
         {
-            System.out.println("zero subscribers");
-
             if(client.isActivated()) {
-                System.out.println("client activated with 0 subscribers");
+                LOGGER.info("Removing LvClient " + client.getClientMachineName() + " ConnectionId: " + client.getConnectionId() + " (no subscriptions)");
 
                 client.diactivate();
                 subcriptionManager.getLvClientsManager().removeLvClient(client);
@@ -83,13 +80,13 @@ public class SubscriberTimeoutChecker implements Runnable
 			int clientsSize = clients.size();
 			if (clientsSize != 0) 
 			{
-			    LOGGER.info("SubscriberTimeoutChecker : Number of LVClients = " + clientsSize);
+			    LOGGER.debug("SubscriberTimeoutChecker : Number of LVClients = " + clientsSize);
 				for (LvClient client : clients)
 				{
 					if (client != null)
 					{
 						ConcurrentLinkedQueue<Subscription> subs = client.getSubscribers();
-						LOGGER.info("SubscriberTimeoutChecker: Machine "+ client.getClientMachineName() + " ConnectionId: " + client.getConnectionId() + " has this subscriptions = " + subs.size());
+						LOGGER.debug("SubscriberTimeoutChecker: Machine "+ client.getClientMachineName() + " ConnectionId: " + client.getConnectionId() + " has this subscriptions = " + subs.size());
 					}
 				}
 			}

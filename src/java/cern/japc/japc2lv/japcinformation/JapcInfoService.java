@@ -75,7 +75,6 @@ public class JapcInfoService extends HttpServlet
 				
 				    case GET_DEVICE_PROPERTIES:
     				{
-						System.out.println(containerWrapper);
     					japcInfoLvCaller.readDevicePopertyNames(containerWrapper, dataOutput);
     					dos = new DataOutputStream(os);
     					DataContainerEncoder.encodeAsArray(dataOutput, dos);

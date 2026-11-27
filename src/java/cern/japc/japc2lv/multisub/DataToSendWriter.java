@@ -123,7 +123,7 @@ public class DataToSendWriter
     public void writeBuffered(ConcurrentLinkedQueue<Subscription> subs, BufferedOutputStream bos, ByteArrayOutputStream baos) 
              throws IOException, ParameterException
     {
-        LOGGER.info("DataToSendWriter: Write Buffered data because it over than the maximum number of subscribers");
+        LOGGER.debug("DataToSendWriter: Write Buffered data because it over than the maximum number of subscribers");
         int dataQueueIter = 0;
         int buffIter = 0;
         for (Subscription subscriber : subs)
@@ -178,7 +178,6 @@ public class DataToSendWriter
                 if (apv != null) 
                 {
                     DataContainer outputData = new DataContainer(ContainerType.ARRAY);
-                    System.out.println(subscriber.connectionId);
                     writeApvToContainer(apv, subscriber, outputData);
                     ByteArrayOutputStream baos = new ByteArrayOutputStream();
                     DataOutputStream dos = new DataOutputStream(baos);

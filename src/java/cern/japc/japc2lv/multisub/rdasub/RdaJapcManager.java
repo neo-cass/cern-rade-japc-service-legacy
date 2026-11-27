@@ -57,7 +57,6 @@ public class RdaJapcManager
 			throws ParameterException 
 	{
 	    
-	    System.out.println("start sub"); 
 		String url = subscriber.getUrl();
 		String selector = subscriber.getSelector();
 		Mode mode = subscriber.getMode();
@@ -68,15 +67,10 @@ public class RdaJapcManager
 
 		SubscriptionHandle sh = p.createSubscription(sl, valueListener);
 
-		  System.out.println(p.getDeviceName());
-          System.out.println(p.getPropertyName());
-          System.out.println(sl.getId());
           
 		setDataDeliveryMode(mode, sh);
-	      System.out.println(sh.getDataDeliveryMode()); 
 
 		sh.startMonitoring();
-        System.out.println("start monitoring"); 
 
 		return sh;
 	}
@@ -122,7 +116,6 @@ public class RdaJapcManager
 			throws ParameterException
 	{
 
-	    System.out.println("start secure subscribe");
 		String userName = subscriber.getUserName();
 		String password = subscriber.getPassword();
 		int requiredTokenId = subscriber.getRequiredTokenId();
@@ -139,12 +132,10 @@ public class RdaJapcManager
         
 		Token token = RbacUserManager.getRequredToken(userName, password,requiredTokenId, RbacService.getRbacUserList());
         
-		 System.out.println("tekn" + token);
 		 MiddleTierRbaTokenHolder.set(token.getRbaToken());
 		SubscriptionHandle sh = null;
 		try
 		{
-		    System.out.println("start sub");
 		    
 			sh = startSubscription(subscriber, valueListener);
 		}

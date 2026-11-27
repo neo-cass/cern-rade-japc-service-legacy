@@ -480,7 +480,6 @@ public class DataContainer
 		TypeDescriptor elementTypeDescriptor = TypeDescriptorFactory.createSimpleTypeDescroptor(DataType.DOUBLE, null);
 		TypeDescriptor typeDescriptor = TypeDescriptorFactory.createArrayTypeDescriptor(DataType.DOUBLE_ARR, elementTypeDescriptor, fieldName);
 		DataCluster dataCluster = new DataCluster(fieldName, typeDescriptor, data);
-		System.out.print("WriteDouble: "  +dataCluster.getData());
 		dataClusters.add(dataCluster);
 	}
 

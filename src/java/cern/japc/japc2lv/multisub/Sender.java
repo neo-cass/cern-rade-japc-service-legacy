@@ -40,8 +40,7 @@ public class Sender implements Runnable
 			serverSocket.setSoTimeout(SERVER_SOCKET_TIMEOUT);
 			serverSocket.bind(new InetSocketAddress(0));
 			this.port = serverSocket.getLocalPort();
-			System.out.print("SENDER CREATED ON PORT : ");
-			System.out.println(this.port);
+			LOGGER.info("Sender created on port " + this.port);
 			this.subs = subs;
 			this.dataToSendWriter = dataToSendWriter;
 		} 

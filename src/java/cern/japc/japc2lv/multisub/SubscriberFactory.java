@@ -125,18 +125,15 @@ public class SubscriberFactory
     public RdaSecureSubscription createRdaSecureSubscription(DataContainer dataInput, String connectionId) 
             throws IOException,ParameterException 
     {
-        System.out.println("RDA: " + dataInput.toString());
         SubscriptionPrototype subPrototype = readSubBaseData(dataInput);
         
         String password = dataInput.getString(Japc2LvMethod.PASSWORD.getMethodName());
         int requiredTokenId = dataInput.getInt(Japc2LvMethod.TOKEN_ID.getMethodName());
         ConcurrentLinkedQueue<AcquiredParameterValue> dataToSend = new ConcurrentLinkedQueue<AcquiredParameterValue>();
 
-        System.out.println(dataToSend.toString());
         RdaSecureSubscription japcSecureSubscriber = new RdaSecureSubscription(subPrototype, dataToSend, password,
                 requiredTokenId);
         
-        System.out.println(connectionId);        
         japcSecureSubscriber.setConnectionId(connectionId);
         return japcSecureSubscriber;
     }

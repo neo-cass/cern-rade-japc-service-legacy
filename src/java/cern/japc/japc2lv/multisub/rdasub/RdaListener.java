@@ -147,7 +147,6 @@ public class RdaListener extends RdaListenerAbstract
 	@Override
 	public void activate() throws ParameterException
 	{
-	    System.out.println("ACTIVATION....");
 		if (sh == null) 
 		{
 			sh = RdaJapcManager.startSubscription(subscription, this);

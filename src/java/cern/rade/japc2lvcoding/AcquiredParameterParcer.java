@@ -162,7 +162,6 @@ public class AcquiredParameterParcer
                 fieldData.setFieldType(DataType.STRING);
                 break;
             default:
-                System.out.println("default");
             }
 			
 		}

@@ -76,16 +76,13 @@ public class RdaSecureListener extends RdaListener {
 
     @Override
     public void activate() throws ParameterException {
-        System.out.println("ACTIVATION OF SECURE RDA SUB");
         if (sh == null) {
             if(!isAuthenticateByLocation())
             {
-                System.out.println("not auth by location");
                 sh = RdaJapcManager.startSecureSubscribe(subscription, this);
             }
             else 
             {
-                System.out.println("ayth by locaiton");
                 sh = RdaJapcManager.startSecureSubscribeByLocation(subscription, this);
             }
         }

@@ -120,12 +120,9 @@ public class JapcService extends HttpServlet
                 ApplicationContextObtainer  aco = ApplicationContextObtainer.GetInstance();
                 ApplicationContext ctx = aco.ctx;
 //               ApplicationContext ctx = new ClassPathXmlApplicationContext("cern/japc-app.xml");
-                LOGGER.info("All spring");
         
                 // BeanFactoryReference bfr = bfl.useBeanFactory("cern.myapp");
-                LOGGER.info("cern my app");
         
-                LOGGER.info("bean done");
                 java2LvCaller = (Java2LvCaller) ctx.getBean("java2LvCallerBean");
                 SubscriptionManager subcriptionManager = initSubcriptionManager(java2LvCaller);
                 startSubscriberCheckerThred(subcriptionManager);
@@ -184,7 +181,7 @@ public class JapcService extends HttpServlet
                 } 
                 else
                 {
-                    LOGGER.info("Method: " + methodName);
+                    LOGGER.debug("Method: " + methodName);
 
                     switch(methodName)
                     {

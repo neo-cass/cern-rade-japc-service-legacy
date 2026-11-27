@@ -165,7 +165,6 @@ public class SubscriptionManager
 			throws ParameterException, DipException, IllegalArgumentException 
 	{
 	    
-	    System.out.println("STARTING SUBSCRIPTION");
 		LvClient lvClient = null;
 		if (subscriber == null) 
 		{
@@ -175,37 +174,27 @@ public class SubscriptionManager
 		{
 
 			DataListenerAbstract listener = listenersManager.findListener(subscriber);
-			System.out.println("listener ");
 			if (listener == null) 
 			{
-			    System.out.println("listener null");
 				listener = dataListenerFactory.getDataListener(subscriber);
 
 				listener.addObserver(subscriber);
-				System.out.println("listener added");
 				listener.activate();
-				System.out.println("listener activated");
 				listenersManager.addListener(listener);
 			} 
 			else 
 			{
-			    System.out.println("listener found");
 				listener.addObserver(subscriber);
-				System.out.println("listener added");
 			}
 
 			String clientMachineName = subscriber.getClientMachineName();
-			System.out.println(clientMachineName);
 			//String applicationName = subscriber.getApplicationName();
 			
 
 			String connectionId = subscriber.getConnectionId();
 
-			 System.out.println(connectionId);
 			lvClient = lvClientsManager.getLvClientActivated(connectionId);
-			 System.out.println("lv Cielent activated");
 			lvClient.addSubscriber(subscriber);
-			 System.out.println("subadded");
 		}
 		
 
@@ -220,7 +209,6 @@ public class SubscriptionManager
 	public void stopSubscription(SubscriptionPrototype subscriberPrototype)
 			throws DipException 
 	{
-	    System.out.println("STOP SUBSCRIPTION");
 		String connectionId = subscriberPrototype.getConnectionId();
 		LvClient lvClient = lvClientsManager.findClientNew(connectionId);
 		if (lvClient != null)
@@ -264,7 +252,6 @@ public class SubscriptionManager
 	public synchronized void removeSubscriber(Subscription subscriber,LvClient lvClient) 
 	        throws DipException
 	{
-	    System.out.println("CHECKING SUBSCIBERS TO REMOVE");
 		if (subscriber != null)
 		{
 			DataListenerAbstract listener = listenersManager.findListener(subscriber);
