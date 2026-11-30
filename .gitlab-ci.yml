@@ -25,12 +25,12 @@ buildWar:
 
 deploy:
   image:
-    name: registry.cern.ch/docker.io/library/ubuntu:22.04
+    name: gitlab-registry.cern.ch/linuxsupport/alma9-base:latest
   stage: deploy
   tags:
     - k8s-default
   before_script:
-    - 'command -v ssh-agent >/dev/null || ( apt-get update -y && apt-get install openssh-client -y )' #wget gnupg
+    - 'command -v ssh-agent >/dev/null || dnf install -y openssh-clients' #wget gnupg
     #- wget -qO- https://get.docker.com/gpg | apt-key add -
     - eval $(ssh-agent -s)
     - echo "$SSH_KEY_RADE1_PMA" | tr -d '\r' | ssh-add - #deletes \r from the key, then adds it to ssh agent
