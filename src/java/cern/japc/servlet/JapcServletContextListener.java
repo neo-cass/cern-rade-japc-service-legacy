@@ -32,5 +32,7 @@ public class JapcServletContextListener implements ServletContextListener {
         ServletContext context = event.getServletContext();
         String appId = context.getInitParameter(APP_ID_PARAM);
         LOG.info("Application {} is shut down", appId);
+        // flush the async log queues (Log4j disables its JVM shutdown hook inside a servlet container)
+        org.apache.logging.log4j.LogManager.shutdown();
     }
 }
