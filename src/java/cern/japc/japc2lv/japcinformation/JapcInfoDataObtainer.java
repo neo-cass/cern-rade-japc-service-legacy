@@ -89,7 +89,7 @@ public class JapcInfoDataObtainer
             if(propcs.get(k).getName().equals(property))
             {
                 
-                List<PropertyField> fields = propcs.get(k).getDataFields();
+                List<PropertyField> fields = allFields(propcs.get(k));
                 names = new String[fields.size()];
                 datatypes = new String[fields.size()];
                 
@@ -104,6 +104,17 @@ public class JapcInfoDataObtainer
         return Arrays.asList(names, datatypes);
 
      }
+
+    /**
+     * All fields of a property, as the removed CCDA getPropertyFields() returned them: the data fields plus the
+     * contextual fields (e.g. updateFlags, cycleName) that LabVIEW clients expect.
+     */
+    static List<PropertyField> allFields(DeviceClassProperty property)
+    {
+        List<PropertyField> fields = new ArrayList<PropertyField>(property.getDataFields());
+        fields.addAll(property.getContextualFields());
+        return fields;
+    }
 	/**
 	 * Gets active cycles
 	 * @param deviceName
