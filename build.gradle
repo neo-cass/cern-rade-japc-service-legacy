@@ -10,40 +10,35 @@ repositories {
     maven {
         url 'https://artifactory.cern.ch/release'
     }
-    // CERN LS3 baseline (Java 21, Spring 7, Jakarta EE 11) builds of the controls stack
-    maven {
-        url 'https://artifactory.cern.ch/baseline'
-    }
     mavenCentral()
 }
 
-// All versions are pinned (no :PRO) so that the build is reproducible before and after the PRO switch.
-// CERN libraries: LS3 baseline versions (artifactory.cern.ch/baseline, Jdk-Compatibility 21). Most of them are
-// still -SNAPSHOTs: replace them by the released versions once the baseline release is published.
+// CERN libraries use :PRO (the LS3 baseline, released 30 Nov 2026: Java 21 / Spring 7 / Jakarta EE 11).
+// Third-party libraries are pinned to the LS3 baseline versions.
 dependencies {
-	implementation("cern.japc:japc-svc-ccs:9.0.1-SNAPSHOT")
+	implementation("cern.japc:japc-svc-ccs:PRO")
 
-	implementation("cern.accsoft.security:rbac-client:11.0.0-SNAPSHOT")
-	implementation("cern.accsoft.security:rbac-util:11.0.0-SNAPSHOT")
+	implementation("cern.accsoft.security:rbac-client:PRO")
+	implementation("cern.accsoft.security:rbac-util:PRO")
 
-	implementation("cern.accsoft.commons:accsoft-commons-value:8.0.0-SNAPSHOT")
+	implementation("cern.accsoft.commons:accsoft-commons-value:PRO")
 
 	// replaces accsoft-timing-tgmserver, accsoft-timing-cbcmgserver and japc-ext-tgm (EOL for LS3)
-	implementation("cern.timing:timing-client:2.0.0-SNAPSHOT")
-	implementation("cern.accsoft.commons:accsoft-commons-domain:3.0.0-SNAPSHOT")
-	implementation("cern.japc:japc-svc-timing:3.0.0-SNAPSHOT")
+	implementation("cern.timing:timing-client:PRO")
+	implementation("cern.accsoft.commons:accsoft-commons-domain:PRO")
+	implementation("cern.japc:japc-svc-timing:PRO")
 
 	implementation("commons-beanutils:commons-beanutils:1.11.0")
 	implementation("commons-codec:commons-codec:1.21.0")
 	implementation("commons-collections:commons-collections:3.2.2")
 
-	implementation("cern.cmw:cmw-fwk:11.0.0-SNAPSHOT")
+	implementation("cern.cmw:cmw-fwk:PRO")
 
-	implementation("cern.japc:japc:9.0.1-SNAPSHOT")
-	implementation("cern.japc:japc-ext-remote:9.0.1-SNAPSHOT")
-	implementation("cern.japc:japc-ext-cmwrda3:9.0.1-SNAPSHOT")
-	implementation("cern.japc:fesa-japc-core:9.0.1-SNAPSHOT")
-	implementation("cern.japc:japc-value:9.0.1-SNAPSHOT")
+	implementation("cern.japc:japc:PRO")
+	implementation("cern.japc:japc-ext-remote:PRO")
+	implementation("cern.japc:japc-ext-cmwrda3:PRO")
+	implementation("cern.japc:fesa-japc-core:PRO")
+	implementation("cern.japc:japc-value:PRO")
 
 	implementation("org.springframework:spring-aop:7.0.8")
 	implementation("org.springframework:spring-context:7.0.8")
@@ -63,7 +58,7 @@ dependencies {
 	implementation("org.apache.logging.log4j:log4j-core:2.25.4")
 	implementation("org.apache.logging.log4j:log4j-slf4j2-impl:2.25.4")
 
-	implementation("cern.accsoft.ccda:accsoft-ccs-ccda-client:5.0.0-SNAPSHOT")
+	implementation("cern.accsoft.ccda:accsoft-ccs-ccda-client:PRO")
 
 	// Jakarta EE 11: the servlet API is provided by Tomcat 11
 	providedCompile("jakarta.servlet:jakarta.servlet-api:6.1.0")
